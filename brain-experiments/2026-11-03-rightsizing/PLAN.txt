@@ -1,0 +1,55 @@
+# Rightsizing skills and AGENTS.md for current models — pre-registration
+
+Written and committed before the first run. Board request #581. Builds on the frozen harness in
+`../2026-08-14-skill-effect/` (cases, scorer); only `run.sh` is generalised here so that an arm can
+append any lever file, not just the case's skill.
+
+## Cheap triage first (no model runs)
+
+Skills that carry knowledge the model cannot have (board commands, Brain layout, harness wrappers,
+local services, Sebastian's own data) are not ablation candidates: without them the task fails by
+construction, so a measurement could not change the keep decision. Ablation is reserved for
+process skills that restate how a capable model already works. `tdd` was refuted on 2026-08-14;
+the closest untested sibling is `diagnosing-bugs`, and the two bug-fix cases fit it directly. For
+AGENTS.md only the `## Working style` section is a process lever; the other sections encode
+authorisation, model choice and session duties that are Sebastian's decisions, not quality levers.
+
+## Design
+
+- Model: Opus 5.5 (`--model opus --effort medium`), headless `claude -p --safe-mode` in every arm.
+- Cases: `C1` (codemap bug fix) and `V1` (valuelens bug fix) from the frozen `cases.json`.
+- Arms, one lever each:
+  - `plain` — nothing appended.
+  - `ws` — `levers/working-style.txt`, the `## Working style` section of `~/.agents/AGENTS.md` at
+    commit e5ffa35 (sha256 e18c9840…), appended as global instructions.
+  - `dbug` — `~/.agents/skills/diagnosing-bugs/SKILL.md` (sha256 9a44206c…) with the same
+    non-interactive preamble the 2026-08-14 skill arm used.
+- Repetitions: 2. 12 runs. `codex`, `claude` and `pi` are shadowed by failing stubs inside the
+  agent's PATH in every arm, so no arm can spend another vendor's quota or nest a model call.
+- gpt-6.1-sol arms are **not** run now: the Codex weekly quota is at 6 % until 04.11. 20:22 and is
+  reserved for Market Digest. Stated as an open gap, not silently dropped.
+
+## Metric (unchanged from the frozen check)
+
+Primary: hidden test passes. Guardrail: base suite passes. Cost: USD, turns, wall-clock per run.
+
+## Decision rule
+
+Per lever, against `plain` on 4 runs each:
+
+- **harms** — primary or guardrail passes at least 2 fewer, or mean cost ≥ 2× with no quality gain.
+- **adds nothing** — quality ties (within 1 run); then the lever is a cut candidate, and the cost
+  ratio says how strongly.
+- **helps** — primary passes at least 2 more. At ceiling (plain 4/4) this cannot be shown; that is
+  a limit of these cases, and then the verdict is "no measurable gain", not "helps".
+
+What a verdict changes: `dbug` without gain → shorten `diagnosing-bugs` to the knowledge it adds
+beyond default behaviour or delete it, as with `tdd`. `ws` without gain → no deletion of
+Sebastian's dated rules on this evidence alone; rules that only restate default behaviour become
+shortening candidates proposed to him, and a cost penalty is reported.
+
+## Limits
+
+n=2 per cell detects only large effects. Two bug fixes are not the whole workload: the
+working-style rules mainly govern communication and coordination, which a hidden test does not
+see. Replayed history may be known to the model.

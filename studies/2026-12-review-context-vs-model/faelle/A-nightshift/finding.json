@@ -1,0 +1,20 @@
+{
+  "file": "lib/status_report.py",
+  "files": [
+    "lib/status_report.py",
+    "tests/test-status-report.sh"
+  ],
+  "type": "bug",
+  "symbol": "clutter",
+  "line_window": "L224-231",
+  "claim": "bin/status.sh's clutter check never reports a nightshift/* branch that harvest settled as `merged` through patch-equality or PR state (a squash or rebase merge) while its ref survives on origin. The ref is not an ancestor of base, so it fails the 'merged but not deleted' test at L226. The settled-verdict test at L228 accepts only dropped/wontfix/resolved and leaves out `merged`. So the leftover branch produces no clutter line at all. That contradicts ADR 0025's terminal set (merged/dropped/resolved/wontfix) and item_state, which treats `merged` as settled at L156. ADR 0025 L23-24 and L61-62 name this case: a squash-merged branch whose ref outlives the merge. Who is affected: the operator or agent writing the AGENTS.md §Operations 5-6 status reply, which must include the clutter check covering leftover nightshift/* branches. The reply silently omits these refs, so they stay on origin forever. The runner no longer counts them (settled) and the advisor skips them, so nothing else ever surfaces them.",
+  "verify": "1) Read lib/status_report.py L224-231. Confirm the only two reporting conditions are contains(repo, b, ref) and a latest verdict in ('dropped','wontfix','resolved') whose sha equals tip(). 2) Read bin/harvest.sh L108-142. Confirm reconcile echoes `merged` on `git cherry \"$base\" \"$sha\" | grep -q '^- '` (patch-equal, non-ancestor) and on PR state MERGED, and that the verdict row (L98-105) records branch and sha. 3) Read docs/adr/0025...md L40-43 (terminal set includes merged) and L23-24/L61-62 (a squash-merged ref may survive). 4) Read status_report.py item_state L156, which treats v=='merged' as settled. 5) Reproduce: in tests/test-status-report.sh, push a nightshift/squashed branch, cherry-pick its change onto main as a new commit (patch-equal, not an ancestor), and add ledger rows shipped + verdict merged at that branch's sha. Run status.sh and grep the Clutter section for 'nightshift/squashed'. It is absent today. Fix: add 'merged' to the L228 tuple and label it, e.g. 'was merged (by patch, not ancestry); deleting it needs the curator'. Add that fixture plus an expect line to tests/test-status-report.sh.",
+  "verifiability": "static",
+  "disposition": "fix",
+  "summary": "status.sh's clutter check misses squash/rebase-merged nightshift/* refs left on origin, because its settled-verdict set omits `merged` and those refs fail the ancestry test.",
+  "rank": 1,
+  "confidence": 0.85,
+  "fingerprint": "lib/status_report.py,tests/test-status-report.sh:bug:clutter",
+  "dimension": "general",
+  "code_sig": "04c08f755fb1"
+}

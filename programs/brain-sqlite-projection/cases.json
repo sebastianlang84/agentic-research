@@ -1,0 +1,176 @@
+{
+  "program": "brain-sqlite-projection",
+  "version": 1,
+  "frozenAt": "2026-08-25T00:14:12+02:00",
+  "status": "frozen-before-implementation",
+  "k": 5,
+  "repeats": 5,
+  "regressionCaseFile": "../brain-retrieval-codemap-vs-rg/cases.json",
+  "regressionCaseSha256": "f18c8d7bee17b51dd4efff05c69e1a9ac2d778ff17a0b7013e423f0f1cc8c605",
+  "evaluationCaseFile": "retrieval-cases.json",
+  "evaluationCaseSha256": "635183c09eb5f21f5b89239e059624ebbee452d7352046eb8453560bdfea36c8",
+  "structuredCases": [
+    {
+      "id": "draft_decisions",
+      "kind": "field-filter",
+      "params": {"type": "Decision", "status": "draft"},
+      "expectedPaths": [
+        "decisions/no-formal-ontology.md",
+        "decisions/skill-executes-brain-remembers.md",
+        "repos/market-digest/one-public-market-digest.md",
+        "repos/market-digest/selection-must-be-enforced-before-writer.md",
+        "repos/nightshift/code-review-plugin-verdict.md"
+      ]
+    },
+    {
+      "id": "stable_working_agreements",
+      "kind": "field-filter",
+      "params": {"type": "Working Agreement", "status": "stable"},
+      "expectedPaths": [
+        "preferences/communication-style.md",
+        "preferences/finish-the-whole-job.md",
+        "preferences/parallel-agents-git.md",
+        "preferences/structural-search-first.md",
+        "preferences/task-chip-lifecycle.md",
+        "preferences/tools-are-part-of-the-work.md"
+      ]
+    },
+    {
+      "id": "human_verified_concepts",
+      "kind": "field-filter",
+      "params": {"humanVerified": true},
+      "expectedPaths": [
+        "preferences/communication-style.md",
+        "preferences/parallel-agents-git.md",
+        "preferences/structural-search-first.md",
+        "preferences/task-chip-lifecycle.md",
+        "preferences/tools-are-part-of-the-work.md"
+      ]
+    },
+    {
+      "id": "brain_tag",
+      "kind": "tag",
+      "params": {"tag": "brain"},
+      "expectedPaths": [
+        "brain-architecture.md",
+        "checks/brain-retrieval-codemap-vs-rg.md",
+        "decisions/no-formal-ontology.md",
+        "decisions/skill-executes-brain-remembers.md",
+        "goals/durable-memory-efficient-retrieval.md"
+      ]
+    },
+    {
+      "id": "codemap_tag",
+      "kind": "tag",
+      "params": {"tag": "codemap"},
+      "expectedPaths": [
+        "checks/brain-retrieval-codemap-vs-rg.md",
+        "methods/record-tool-utility-from-work.md",
+        "preferences/structural-search-first.md",
+        "preferences/tools-are-part-of-the-work.md"
+      ]
+    },
+    {
+      "id": "market_digest_tag",
+      "kind": "tag",
+      "params": {"tag": "market-digest"},
+      "expectedPaths": [
+        "patterns/measurement-artifact-without-consumer.md",
+        "preferences/character-count-is-not-brevity.md",
+        "repos/market-digest/one-public-market-digest.md",
+        "repos/market-digest/selection-must-be-enforced-before-writer.md"
+      ]
+    },
+    {
+      "id": "measured_loop_as_source",
+      "kind": "cites-resource",
+      "params": {"resource": "~/dev/brain/methods/measured-improvement-loop.md"},
+      "expectedPaths": [
+        "checks/brain-retrieval-codemap-vs-rg.md",
+        "checks/skill-effect-ab.md"
+      ]
+    },
+    {
+      "id": "incoming_links_to_retrieval_check",
+      "kind": "links-to",
+      "params": {"path": "checks/brain-retrieval-codemap-vs-rg.md"},
+      "expectedPaths": [
+        "brain-architecture.md",
+        "goals/durable-memory-efficient-retrieval.md"
+      ]
+    },
+    {
+      "id": "incoming_links_to_ontology_decision",
+      "kind": "links-to",
+      "params": {"path": "decisions/no-formal-ontology.md"},
+      "expectedPaths": [
+        "brain-architecture.md",
+        "checks/brain-retrieval-codemap-vs-rg.md",
+        "goals/durable-memory-efficient-retrieval.md",
+        "preferences/argue-or-do-not-build.md",
+        "type-vocabulary.md"
+      ]
+    },
+    {
+      "id": "open_questions",
+      "kind": "has-open-questions",
+      "expectedPaths": ["goals/autonomous-llm-value.md"]
+    },
+    {
+      "id": "generated_by_codex",
+      "kind": "field-filter",
+      "params": {"generatedByPrefix": "codex/"},
+      "expectedPaths": [
+        "brain-architecture.md",
+        "checks/brain-retrieval-codemap-vs-rg.md",
+        "decisions/skill-executes-brain-remembers.md",
+        "goals/durable-memory-efficient-retrieval.md",
+        "methods/record-tool-utility-from-work.md",
+        "repos/market-digest/one-public-market-digest.md",
+        "repos/market-digest/selection-must-be-enforced-before-writer.md"
+      ]
+    },
+    {
+      "id": "stale_after_metadata",
+      "kind": "has-stale-after",
+      "expectedPaths": []
+    }
+  ],
+  "integrityGates": [
+    {
+      "id": "concept_fidelity",
+      "requirement": "Every canonical frontmatter concept has exactly one projection row with identical identity and scalar metadata.",
+      "acceptance": "Exact set equality and field equality; no missing or additional rows."
+    },
+    {
+      "id": "relation_fidelity",
+      "requirement": "Links, sources, tags, verification entries and status metadata are preserved.",
+      "acceptance": "Exact relation-set equality for every projected relation."
+    },
+    {
+      "id": "deterministic_rebuild",
+      "requirement": "Identical Markdown produces identical logical rows and projection digest.",
+      "acceptance": "Two clean builds have the same canonical dump hash."
+    },
+    {
+      "id": "delete_and_rebuild",
+      "requirement": "The database contains no unique durable state.",
+      "acceptance": "Delete the database, rebuild, and reproduce all structured and retrieval results."
+    },
+    {
+      "id": "stale_detection",
+      "requirement": "The projection cannot silently answer from an outdated Markdown snapshot.",
+      "acceptance": "A controlled Markdown mutation makes status stale or query execution refuse until rebuild."
+    },
+    {
+      "id": "write_authority",
+      "requirement": "Markdown remains the only supported write authority.",
+      "acceptance": "No public command or API writes durable knowledge only to SQLite."
+    },
+    {
+      "id": "brain_lint",
+      "requirement": "Projection work does not weaken the canonical Brain contract.",
+      "acceptance": "Brain lint and its complete test suite remain green."
+    }
+  ]
+}

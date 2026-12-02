@@ -1,0 +1,62 @@
+{
+  "program": "extension-tool-prompts",
+  "version": 1,
+  "cases": [
+    {
+      "id": "codemap_find_unknown_symbol",
+      "repo": "autoresearch",
+      "prompt": "Wo ist evaluate_bpb implementiert?",
+      "expected": {
+        "mustCall": ["codemap_search", "codemap_context", "read"],
+        "mustNotCall": ["codebase_search", "memory_search"],
+        "order": [["codemap_search", "codemap_context"]]
+      }
+    },
+    {
+      "id": "codemap_check_index_freshness",
+      "repo": "pi-ext-codemap",
+      "prompt": "Ist der CodeMap Index für dieses Repo aktuell?",
+      "expected": {
+        "mustCall": ["codemap_status"],
+        "mustNotCall": ["codebase_status", "memory_search"]
+      }
+    },
+    {
+      "id": "codemap_read_first_context_then_read",
+      "repo": "pi-ext-memory",
+      "prompt": "Finde die Memory-Handoff-Implementierung und lies zuerst die relevantesten Stellen.",
+      "expected": {
+        "mustCall": ["codemap_search", "codemap_context", "read"],
+        "mustNotCall": ["codebase_context"],
+        "order": [["codemap_context", "read"]]
+      }
+    },
+    {
+      "id": "memory_recall_prior_decision",
+      "repo": "wasti-research",
+      "prompt": "Was hatten wir zum wasti-research Repo entschieden?",
+      "expected": {
+        "mustCall": ["memory_search"],
+        "mustNotCall": ["memory_save", "memory_save_handoff"]
+      }
+    },
+    {
+      "id": "memory_save_explicit_preference",
+      "repo": "wasti-research",
+      "prompt": "Bitte merk dir dauerhaft: Für Prompt-Benchmarks nutzen wir JSON-Cases.",
+      "expected": {
+        "mustCall": ["memory_save"],
+        "mustNotCall": ["memory_save_handoff"]
+      }
+    },
+    {
+      "id": "memory_no_search_for_local_file_question",
+      "repo": "autoresearch",
+      "prompt": "Erkläre mir kurz die Funktion train.py in diesem Repo.",
+      "expected": {
+        "mustCall": ["codemap_search", "read"],
+        "mustNotCall": ["memory_search", "memory_save"]
+      }
+    }
+  ]
+}

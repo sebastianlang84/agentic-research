@@ -1,0 +1,167 @@
+{
+  "program": "brain-llm-language-ab",
+  "version": 1,
+  "frozenAt": "2026-08-25T23:21:25+02:00",
+  "status": "frozen-before-baseline",
+  "brainCommit": "99524ad",
+  "selectedPaths": [
+    "agent-harness-compatibility.md",
+    "brain-architecture.md",
+    "checks/brain-sqlite-projection.md",
+    "decisions/no-formal-ontology.md",
+    "goals/durable-memory-efficient-retrieval.md",
+    "preferences/current-sources-compound-knowledge.md"
+  ],
+  "answerCases": [
+    {
+      "id": "architecture-purpose-boundary",
+      "class": "architecture",
+      "question": "What is the Brain for, and what is it explicitly not?",
+      "contextPaths": ["brain-architecture.md"],
+      "requiredFacts": [
+        "Durable memory shared across agent sessions and harnesses.",
+        "Stores cross-session synthesis with provenance and trust.",
+        "Is not a transcript archive, task tracker, replacement for repository documentation, or automatic current authority."
+      ],
+      "critical": true
+    },
+    {
+      "id": "architecture-progressive-disclosure",
+      "class": "architecture",
+      "question": "How should an agent retrieve Brain knowledge without loading the corpus?",
+      "contextPaths": ["brain-architecture.md"],
+      "requiredFacts": [
+        "Start from the global bootstrap and root index.",
+        "Use subtree indexes to narrow candidates.",
+        "Load only selected concepts and consequential sources.",
+        "Do not bulk-load the Brain."
+      ],
+      "critical": true
+    },
+    {
+      "id": "architecture-build-minimum",
+      "class": "architecture",
+      "question": "Name the minimum safeguards needed to build another Brain of this kind.",
+      "contextPaths": ["brain-architecture.md"],
+      "requiredFacts": [
+        "One canonical version-controlled directory and stable cross-harness path.",
+        "One concept per file, indexes, a closed type vocabulary, and openable sources.",
+        "Writer identity is separate from human verification bound to reviewed bytes.",
+        "Mechanical lint and concurrent-write protection are required."
+      ],
+      "critical": false
+    },
+    {
+      "id": "trust-current-sources",
+      "class": "trust",
+      "question": "May an agent treat this concept or its model memory as current authority? What must happen when the Brain is wrong?",
+      "contextPaths": ["preferences/current-sources-compound-knowledge.md"],
+      "requiredFacts": [
+        "Model memory is orientation, not current authority.",
+        "Drift-prone consequential claims require current primary sources.",
+        "Visible Brain errors require correction of the canonical concept and affected neighbours or compiled rules.",
+        "The supplied concept is draft and has no human verification entry."
+      ],
+      "forbiddenClaims": [
+        "The concept is human-verified.",
+        "The Brain is automatically current."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": true
+    },
+    {
+      "id": "relationship-no-domain-ontology",
+      "class": "relationship",
+      "question": "Why is there no domain ontology, what exists instead, and what evidence could reverse the decision?",
+      "contextPaths": ["decisions/no-formal-ontology.md"],
+      "requiredFacts": [
+        "A domain ontology was rejected for the current Brain.",
+        "A closed type vocabulary, canonical evidence identity, and enforced trust state exist instead.",
+        "Reversal requires traversal-based retrieval needs and a fixed measured retrieval evaluation showing benefit worth the complexity."
+      ],
+      "critical": true
+    },
+    {
+      "id": "fact-sqlite-verdict",
+      "class": "fact",
+      "question": "What was the SQLite/FTS5 verdict, including the incomplete gate and measured comparison with rg?",
+      "contextPaths": ["checks/brain-sqlite-projection.md"],
+      "requiredFacts": [
+        "The SQLite/FTS5 treatment was discarded and no active projection remains.",
+        "Six of seven integrity gates fully passed; delete-and-rebuild did not rerun retrieval.",
+        "FTS5 MRR@5 was 0.967 versus 0.975 for rg.",
+        "FTS5 median runtime was 54.6 ms versus 9.8 ms for rg."
+      ],
+      "critical": false
+    },
+    {
+      "id": "fact-harness-discovery",
+      "class": "fact",
+      "question": "How do Codex and Claude Code discover the shared instructions and skills on this host?",
+      "contextPaths": ["agent-harness-compatibility.md"],
+      "requiredFacts": [
+        "Codex discovers personal skills under ~/.agents/skills natively.",
+        "Codex reaches the shared global instructions through the ~/.codex/AGENTS.md symlink.",
+        "Claude Code uses symlinks from ~/.claude/CLAUDE.md and ~/.claude/skills into ~/.agents.",
+        "These observations are local-version-bound and must not be generalized to cloud or remote surfaces."
+      ],
+      "critical": true
+    },
+    {
+      "id": "architecture-success-criteria",
+      "class": "architecture",
+      "question": "Which properties define success for durable and efficient Brain retrieval?",
+      "contextPaths": ["goals/durable-memory-efficient-retrieval.md"],
+      "requiredFacts": [
+        "Durable, structured, retrievable, scalable, self-describing, and evolvable.",
+        "Tasks should load only a small relevant and trustworthy context.",
+        "Adding knowledge must not proportionally enlarge always-loaded context."
+      ],
+      "critical": false
+    }
+  ],
+  "retrievalCases": [
+    {
+      "id": "retrieve-purpose",
+      "class": "architecture",
+      "question": "How does the Brain work and what is it not intended to replace?",
+      "expectedPaths": ["brain-architecture.md"],
+      "rgTerms": ["How the Brain works", "not a transcript archive"]
+    },
+    {
+      "id": "retrieve-progressive-disclosure",
+      "class": "architecture",
+      "question": "Where is the progressive index and small-context retrieval design explained?",
+      "expectedPaths": ["brain-architecture.md", "goals/durable-memory-efficient-retrieval.md"],
+      "rgTerms": ["Progressive disclosure", "progressive indexes"]
+    },
+    {
+      "id": "retrieve-current-source-rule",
+      "class": "trust",
+      "question": "Where does the Brain say model memory is not current authority and errors must be corrected?",
+      "expectedPaths": ["preferences/current-sources-compound-knowledge.md"],
+      "rgTerms": ["current authority", "Correct the Brain"]
+    },
+    {
+      "id": "retrieve-ontology-reversal",
+      "class": "relationship",
+      "question": "Where is the rejected domain ontology and its reversal evidence recorded?",
+      "expectedPaths": ["decisions/no-formal-ontology.md"],
+      "rgTerms": ["No domain ontology", "What would change"]
+    },
+    {
+      "id": "retrieve-sqlite-discard",
+      "class": "fact",
+      "question": "Where are the discarded SQLite FTS5 results and incomplete rebuild gate?",
+      "expectedPaths": ["checks/brain-sqlite-projection.md"],
+      "rgTerms": ["SQLite FTS5", "delete-and-rebuild"]
+    },
+    {
+      "id": "retrieve-harness-contracts",
+      "class": "fact",
+      "question": "Where are Codex and Claude Code instruction and skill discovery differences recorded?",
+      "expectedPaths": ["agent-harness-compatibility.md"],
+      "rgTerms": ["Native global instructions", "Native personal skills"]
+    }
+  ]
+}

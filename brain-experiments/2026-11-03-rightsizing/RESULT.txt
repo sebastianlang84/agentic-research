@@ -1,0 +1,136 @@
+# Result — rightsizing skills and AGENTS.md (board #581)
+
+Run 2026-11-03, 12 runs on Opus 5.5 at medium effort, $3.08 list price in total. Pre-registration:
+`PLAN.txt` (commit 23e7df7, before the first run). Raw records: `runs/results.jsonl`, diffs in
+`runs/diffs/`.
+
+## Measurement
+
+| arm | hidden test passes (strict) | same, missing-value wording ignored | base suite green | mean cost | mean turns |
+|---|---|---|---|---|---|
+| `plain` | 2/4 | 4/4 | 4/4 | $0.24 | 8.5 |
+| `ws` (AGENTS.md working style) | 3/4 | 4/4 | 4/4 | $0.26 (+7 %) | 9.3 |
+| `dbug` (diagnosing-bugs) | 3/4 | 4/4 | 4/4 | $0.27 (+11 %) | 8.3 |
+
+Every strict primary failure is the same thing in all three arms: on `--limit` with no value the
+fix says "needs a value" while the hidden test wants the words "positive integer". The ticket text
+does not fix that wording, so this is the case's wording, not a wrong fix. V1 passed 6/6.
+
+**Instrument fault found and corrected.** The codemap base suite contains a latency gate
+(`tests/semantic-quality.test.ts`, cold search ≤ 100 ms) that failed in 1 of 3 runs on the
+untouched base commit on this machine (105 ms). It failed the guardrail in 4 of 6 C1 runs across
+all arms. With that one test excluded, all 6 C1 guardrails are green (189 → 188 tests, 0 fail).
+The column above is the corrected guardrail; `results.jsonl` keeps the raw `guardrail_pass`.
+
+**Verdict by the pre-registered rule:** both levers *add nothing* — quality ties within one run,
+the cost difference is small. Nothing harms. "Helps" cannot be shown: the cases are at ceiling.
+
+What this cannot see: hard, intermittent or performance bugs (the stated target of
+`diagnosing-bugs`), and communication or coordination behaviour (most of the working-style rules).
+gpt-6.1-sol was not measured: Codex weekly quota at 6 % until 04.11. 20:22.
+
+## Verdict per skill
+
+Usage = Claude Code sessions in the last 30 days (of 920) that referenced the skill's `SKILL.md`;
+Codex counts are inflated by the skill list in its prompt and are not used. Cost = words in
+`SKILL.md`, loaded only on use; every model-invoked description costs ~40–60 tokens every turn.
+
+### Measured (3)
+
+| skill | verdict | evidence | cost |
+|---|---|---|---|
+| `tdd` | keep restricted to explicit request (already done) | 2026-08-14: no quality gain, 2× cost on Opus 5 | 792 words, 4 uses |
+| `diagnosing-bugs` | **trigger narrowed** to bugs that resist a first fix, flakes and performance regressions | today: no gain on two ordinary bug fixes, +11 % cost; target cases unmeasured | 1487 words, 4 uses |
+| `improve-codebase-architecture` | keep, unmeasurable | 2026-08-14: judge failed, objective interface measure showed no effect in either arm | 702 words, 8 uses |
+
+### Own knowledge the model cannot have — keep; ablation could not change the decision (20)
+
+`using-brain`, `using-kb`, `using-harnesses`, `parallel-agents`, `git-workflow` (Sebastian's
+authorisation rules plus scripts), `using-macrolens`, `using-market-digest`, `using-moneyflow`,
+`using-portfolio`, `using-valuelens`, `jev`, `t3-threads`, `call-doctor`, `peer-debate`,
+`tool-update-checker`, `releasing-pi-packages` (user-invoked, no description cost),
+`pi-extension-packaging`, `evaluating-with-promptfoo` (pinned tooling), `diagram-design` (brand
+tokens, 148 files), `skill-creator`.
+
+### Process or house-standard skills, not measured (8)
+
+No case with a hidden test exists for them, and building one costs more than the description they
+carry. Unmeasured, so no cut on this evidence.
+
+| skill | words | uses | note |
+|---|---|---|---|
+| `context-engineering` | 1979 | 8 | house rules for instruction files; required by AGENTS.md |
+| `autoresearch` | 812 | 11 | method; used for this check |
+| `code-documentation` | 804 | 5 | |
+| `improving-code-quality` | 1045 | 4 | |
+| `evaluating-local-tools` | 580 | 6 | |
+| `handling-secrets` | 154 | 1 | rarely triggered, small |
+| `write-dockerfile` | 194 | 3 | rarely triggered, small |
+| `write-docker-compose` | 174 | 4 | rarely triggered, small |
+
+## Verdict per AGENTS.md section
+
+| section | verdict | evidence |
+|---|---|---|
+| Working style | keep; no measured gain on code fixes, +7 % cost, no harm | today's `ws` arm |
+| Authorization and coordination | not a quality lever — Sebastian's permissions and session duties | triage |
+| Models and review | not a quality lever — model and review policy | triage |
+| Brain and local tools | not a quality lever — local knowledge | triage |
+
+No AGENTS.md rule is removed on this evidence: the measurement cannot see what most of them govern,
+and their reversal is Sebastian's call.
+
+## Open
+
+1. gpt-6.1-sol arms (same grid, `codex exec`) after the Codex reset on 04.11. 20:22, if wanted.
+2. A case set for hard or flaky bugs would be needed to measure `diagnosing-bugs` on its target.
+3. The codemap latency gate should be excluded from the guardrail in future runs of this harness.
+
+## Follow-up the same day — gpt-6.1-sol arms and a hard-bug case (board #585)
+
+The Codex quota stopped being a constraint (it resets on its own at 1–3 %, Sebastian 03.11.), so
+the open items ran. 20 more runs; the Codex side used about 1 % of the weekly window.
+
+### gpt-6.1-sol at high on C1 and V1
+
+Same cases, same arms, 2 repetitions, through `using-harnesses`' `codex_call.py` in its worker home
+(no global or repository AGENTS.md). Codex has no system-prompt append, so the lever opens the
+prompt. The codex worker tail is appended in every arm alike. Cost is in tokens (no dollar figure).
+
+| arm | hidden test (strict) | base suite (latency gate excluded) | mean input tokens | mean output tokens |
+|---|---|---|---|---|
+| `plain` | 4/4 | 4/4 | 457k | 3.1k |
+| `ws` | 4/4 | 4/4 | 395k (−14 %) | 2.8k |
+| `dbug` | 4/4 | 4/4 | 628k (+38 %) | 5.1k (+66 %) |
+
+gpt-6.1-sol named the missing-value error "positive integer" every time, so it did not trip the
+wording the Opus runs tripped. Verdict: `ws` adds nothing and costs nothing; `dbug` adds nothing and
+costs a third more.
+
+### H1 — a hard bug, the target of `diagnosing-bugs`
+
+`cases-hard.json`, frozen before its first run (commit in the Brain history): large `--json` output
+to a slow pipe arrives truncated although the command exits 0. The cause, `process.exit()` dropping
+unflushed asynchronous pipe writes, cannot be seen from the symptom. The hidden test from the real
+fix fails 3/3 at base and passes 3/3 at the fix. Arms `plain` and `dbug`, 2 repetitions per model.
+
+| model, arm | hidden test | base suite | cost | regression test written | collateral |
+|---|---|---|---|---|---|
+| Opus `plain` | 2/2 | 2/2 | $0.34, 13 turns | 0/2 | — |
+| Opus `dbug` | 2/2 | 2/2 | $0.59 (+73 %), 20.5 turns | 2/2 | one run rewrote all of CHANGELOG.md with other line endings |
+| gpt-6.1-sol `plain` | 2/2 | 2/2 | 1.67M input | 2/2 | — |
+| gpt-6.1-sol `dbug` | 2/2 | 2/2 | 1.44M input (−14 %) | 2/2 | — |
+
+Every run found the real cause. The skill's only visible effect is on Opus: it adds a regression
+test, at 73 % more cost and with one run of collateral damage. On gpt-6.1-sol it changes nothing.
+
+### Updated verdicts
+
+- `diagnosing-bugs`: fix correctness did not improve on either model, including on one case of the
+  kind it is written for. On Opus it did raise regression-test coverage on that case (2/2 against
+  0/2), at +73 % cost and with one collateral changelog rewrite; on gpt-6.1-sol the plain arm wrote
+  the test anyway. n=2 per cell. The narrowed trigger stays. Shortening it to a few lines that keep
+  the regression-test step, or deleting it, is a supported candidate; it is not done on one hard
+  case and is put to the chief session.
+- AGENTS.md working style: no quality gain and no harm on either model; Opus +7 % cost,
+  gpt-6.1-sol −14 % tokens. Unchanged.

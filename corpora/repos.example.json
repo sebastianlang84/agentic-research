@@ -1,0 +1,28 @@
+{
+  "repos": [
+    {
+      "id": "autoresearch",
+      "path": "~/dev/autoresearch",
+      "type": "small-python-markdown",
+      "notes": "Small corpus with README/program/train/prepare files."
+    },
+    {
+      "id": "pi-ext-codemap",
+      "path": "~/.pi/agent/git/github.com/sebastianlang84/pi-ext-codemap",
+      "type": "typescript-pi-extension",
+      "notes": "CodeMap extension, tool prompt metadata, search/ranking code."
+    },
+    {
+      "id": "pi-ext-memory",
+      "path": "~/.pi/agent/git/github.com/sebastianlang84/pi-ext-memory",
+      "type": "typescript-stateful-pi-extension",
+      "notes": "Memory extension, retrieval injection, tool prompt metadata."
+    },
+    {
+      "id": "agentic-research",
+      "path": "~/dev/agentic-research",
+      "type": "agent-evaluation-research",
+      "notes": "This repo; benchmark programs, cases, harnesses, and results."
+    }
+  ]
+}

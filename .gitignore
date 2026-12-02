@@ -1,0 +1,27 @@
+# Local traces and run artifacts
+traces/
+*.local.json
+
+# Dependencies
+node_modules/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+
+# Harness worktrees for task chips
+.claude/worktrees/
+
+# Python bytecode
+__pycache__/
+
+# Raw run outputs are not published
+results/*
+!results/README.md
+runs/
+laeufe/
+bewertung/
+*.log
+programs/*/candidates.jsonl

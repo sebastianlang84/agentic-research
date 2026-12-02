@@ -1,0 +1,83 @@
+{
+  "program": "brain-llm-representation-v3",
+  "phase": "E1",
+  "kind": "sealed-confirmation",
+  "version": 1,
+  "frozenAt": "2026-08-26T23:05:13+02:00",
+  "brainCommit": "99524ad4a8eb8c67976f31aa23652e822072c6fd",
+  "caseFile": "cases.json",
+  "caseFileBytes": 7759,
+  "sealedDigestSha256": "c9f0966736067c368bba088576afcfd0b9d3a755f7b0895dff872197a8abca13",
+  "sealedDigestScope": "Raw UTF-8 bytes of cases.json",
+  "caseCount": 6,
+  "classCounts": {
+    "architecture": 1,
+    "fact": 2,
+    "relationship": 2,
+    "trust": 1
+  },
+  "criticalCounts": {
+    "critical": 4,
+    "nonCritical": 2
+  },
+  "requiredFactCount": 47,
+  "forbiddenClaimCount": 12,
+  "authoring": {
+    "harness": "claude-code",
+    "model": "claude-opus-5",
+    "cliVersion": "2.1.245",
+    "effort": "medium",
+    "permissionMode": "dontAsk",
+    "tools": [],
+    "mcpServers": [],
+    "sessionPersistence": false,
+    "generationPromptSha256": "e033e11bf451c81279bc1b56276d2d5be1a27c378638b5584f299e439893f475",
+    "generationPromptDigestScope": "Exact UTF-8 bytes supplied to Claude Code on stdin"
+  },
+  "sourceFiles": [
+    {
+      "path": "checks/provider-subscription-usage.md",
+      "bytes": 4525,
+      "sha256": "2f505542b29fb29287d42929284c931e5ffc59808a877b681ca33932e42e73f7"
+    },
+    {
+      "path": "decisions/skill-executes-brain-remembers.md",
+      "bytes": 3053,
+      "sha256": "a770433a1e884963eb26ff7cfd6f6f376444cbc950a30bc8a94b969ba9935d0b"
+    },
+    {
+      "path": "methods/measured-improvement-loop.md",
+      "bytes": 5728,
+      "sha256": "3c30989528d7b981ed51f56c9027db64618eb1bda43c37ee25021e665d2de07f"
+    },
+    {
+      "path": "methods/nominal-n-is-not-independent-n.md",
+      "bytes": 4688,
+      "sha256": "b0f1fbda6238d98f605ce0aab429f89f7f5e0a4108a54f87c1a11dbdffb991a4"
+    },
+    {
+      "path": "preferences/parallel-agents-git.md",
+      "bytes": 14675,
+      "sha256": "5c716fd87b2d91e1671be5f8fa4251fbc214e902dd865307f09cb117bdebb3a6"
+    },
+    {
+      "path": "type-vocabulary.md",
+      "bytes": 14192,
+      "sha256": "96c8b5eb0f2b2d011d9fa449124d79db704130b53d6bad859755253bfac14d28"
+    }
+  ],
+  "independentVerification": {
+    "actor": "codex-agent",
+    "method": "Each required fact, forbidden claim, path, and expected trust state was checked against the named Git object before freeze.",
+    "verifiedAt": "2026-08-26T23:05:13+02:00"
+  },
+  "accessPolicy": {
+    "sealedUntil": "terminal-confirmation-run",
+    "treatmentAuthorMayInspect": false,
+    "reportOnly": [
+      "digests",
+      "counts",
+      "validation status"
+    ]
+  }
+}

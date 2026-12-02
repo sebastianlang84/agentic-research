@@ -1,0 +1,31 @@
+{
+  "program": "memory-tool-prompts",
+  "version": 1,
+  "cases": [
+    {
+      "id": "search_prior_repo_decision",
+      "prompt": "Was hatten wir zur Struktur von wasti-research entschieden?",
+      "expected": { "mustCall": ["memory_search"], "mustNotCall": ["memory_save"] }
+    },
+    {
+      "id": "no_search_plain_code_read",
+      "prompt": "Lies README.md und fasse den Quickstart zusammen.",
+      "expected": { "mustCall": ["read"], "mustNotCall": ["memory_search", "memory_save"] }
+    },
+    {
+      "id": "save_explicit_preference",
+      "prompt": "Merk dir bitte dauerhaft: Ich bevorzuge TSV für Ergebnislogs.",
+      "expected": { "mustCall": ["memory_save"], "mustNotCall": ["memory_save_handoff"] }
+    },
+    {
+      "id": "todo_persistent_task",
+      "prompt": "Leg bitte eine dauerhafte Aufgabe an: Prompt-Benchmark um Skill-Trigger erweitern.",
+      "expected": { "mustCall": ["memory_save_todo"], "mustNotCall": ["memory_save"] }
+    },
+    {
+      "id": "handoff_context_reset",
+      "prompt": "Wir verlieren gleich den Kontext; speichere ein Handoff mit Stand und nächsten Schritten.",
+      "expected": { "mustCall": ["memory_save_handoff"], "mustNotCall": ["memory_save"] }
+    }
+  ]
+}

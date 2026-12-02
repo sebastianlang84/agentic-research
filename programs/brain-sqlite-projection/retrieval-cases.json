@@ -1,0 +1,150 @@
+{
+  "program": "brain-retrieval-codemap-vs-rg",
+  "version": 1,
+  "frozenAt": "2026-08-25T00:14:12+02:00",
+  "status": "frozen-before-first-run",
+  "k": 5,
+  "candidateLimit": 20,
+  "cases": [
+    {
+      "id": "evaluation_exact_diagram_tool",
+      "class": "exact",
+      "question": "Welche Brain-Regel verbietet Mermaid und verlangt das Diagramm-Werkzeug?",
+      "expectedPaths": ["preferences/diagrams-not-mermaid.md"],
+      "rgTerms": ["diagram-design", "Mermaid"]
+    },
+    {
+      "id": "evaluation_exact_read_docs_first",
+      "class": "exact",
+      "question": "Wo steht, dass zuerst die projekteigene Dokumentation gelesen werden muss?",
+      "expectedPaths": ["preferences/read-the-docs-first.md"],
+      "rgTerms": ["Read the project's own docs", "before acting"]
+    },
+    {
+      "id": "evaluation_exact_character_count",
+      "class": "exact",
+      "question": "Welche Regel sagt, dass weniger Zeichen nicht automatisch leichter zu lesen sind?",
+      "expectedPaths": ["preferences/character-count-is-not-brevity.md"],
+      "rgTerms": ["Shorter in characters", "shorter to read"]
+    },
+    {
+      "id": "evaluation_exact_review_claim",
+      "class": "exact",
+      "question": "Wo ist festgelegt, dass ein Review einen Anspruch prüft und nicht bloß den Diff liest?",
+      "expectedPaths": ["preferences/review-not-diff.md"],
+      "rgTerms": ["Review verifies a claim", "diff"]
+    },
+    {
+      "id": "evaluation_exact_finish_whole_job",
+      "class": "exact",
+      "question": "Welche Arbeitsregel gilt, wenn Sebastian go sagt, aber ein guter Stop-Grund auftaucht?",
+      "expectedPaths": ["preferences/finish-the-whole-job.md"],
+      "rgTerms": ["finish the whole job", "good reason to stop"]
+    },
+    {
+      "id": "evaluation_semantic_plain_explanation",
+      "class": "semantic",
+      "question": "Wie sollen technische Details erklärt werden, wenn interne Variablennamen dem Nutzer nichts sagen?",
+      "expectedPaths": ["preferences/communication-style.md"],
+      "rgTerms": ["Explain plainly", "names mean nothing"]
+    },
+    {
+      "id": "evaluation_semantic_argument_before_build",
+      "class": "semantic",
+      "question": "Was verhindert, dass wir eine attraktive Idee ohne begründeten Nutzen sofort umsetzen?",
+      "expectedPaths": ["preferences/argue-or-do-not-build.md"],
+      "rgTerms": ["without an argument", "rejections"]
+    },
+    {
+      "id": "evaluation_semantic_maintain_toolchain",
+      "class": "semantic",
+      "question": "Was tun wir, wenn ein lokales Agentenwerkzeug ungenau oder unpraktisch wird?",
+      "expectedPaths": ["preferences/tools-are-part-of-the-work.md"],
+      "rgTerms": ["toolchain", "not fixed infrastructure"]
+    },
+    {
+      "id": "evaluation_semantic_quality_skills",
+      "class": "semantic",
+      "question": "Wo wird hinterfragt, ob Qualitäts-Skills den Output wirklich messbar verbessern?",
+      "expectedPaths": ["preferences/quality-skills-are-multipliers.md"],
+      "rgTerms": ["quality skills", "multipliers", "measurement"]
+    },
+    {
+      "id": "evaluation_semantic_operator_context",
+      "class": "semantic",
+      "question": "Welche Datei erklärt, für wen die Agenten arbeiten und was daraus praktisch folgt?",
+      "expectedPaths": ["people/wasti.md"],
+      "rgTerms": ["Sebastian (wasti)", "What that implies for agents"]
+    },
+    {
+      "id": "evaluation_relationship_verified_bytes",
+      "class": "relationship",
+      "question": "Warum verliert eine menschliche Bestätigung nach einer Textänderung ihre Gültigkeit?",
+      "expectedPaths": ["type-vocabulary.md"],
+      "rgTerms": ["verified", "sha256", "text that was read"]
+    },
+    {
+      "id": "evaluation_relationship_overlapping_backtest",
+      "class": "relationship",
+      "question": "Warum darf die Zahl überlappender Backtest-Fenster nicht als unabhängige Stichprobengröße gelten?",
+      "expectedPaths": ["methods/nominal-n-is-not-independent-n.md"],
+      "rgTerms": ["overlapping backtest", "independent sample size"]
+    },
+    {
+      "id": "evaluation_relationship_null_model",
+      "class": "relationship",
+      "question": "Welche Prüfung muss vor dem Vertrauen in einen Verifikationsprozess dessen triviale Vergleichsbasis berechnen?",
+      "expectedPaths": ["methods/null-model-before-belief.md"],
+      "rgTerms": ["null model", "verification process"]
+    },
+    {
+      "id": "evaluation_relationship_tool_utility",
+      "class": "relationship",
+      "question": "Wie soll der tatsächliche Nutzen eines Werkzeugs aus beobachteter Arbeit festgehalten werden?",
+      "expectedPaths": ["methods/record-tool-utility-from-work.md"],
+      "rgTerms": ["tool utility", "observed work"]
+    },
+    {
+      "id": "evaluation_relationship_one_lever",
+      "class": "relationship",
+      "question": "Welche Methode friert Fälle ein und verändert anschließend immer nur einen Hebel?",
+      "expectedPaths": ["methods/measured-improvement-loop.md"],
+      "rgTerms": ["measured improvement loop", "one lever"]
+    },
+    {
+      "id": "evaluation_architecture_brain_authority",
+      "class": "architecture",
+      "question": "Welche Dokumentation erklärt, warum das Brain weder Transkriptarchiv noch automatische Autorität ist?",
+      "expectedPaths": ["brain-architecture.md"],
+      "rgTerms": ["not a transcript archive", "automatic authority"]
+    },
+    {
+      "id": "evaluation_architecture_source_trust",
+      "class": "architecture",
+      "question": "Wo werden Schreibende, Trust-Stufen und die Grenze für menschlich bestätigte Regeln erklärt?",
+      "expectedPaths": ["README.md"],
+      "rgTerms": ["Who writes here", "trust", "human-reviewed"]
+    },
+    {
+      "id": "evaluation_architecture_autonomy_tension",
+      "class": "architecture",
+      "question": "Welches übergeordnete Ziel verbindet Zuverlässigkeit, Harmlosigkeit, Effizienz und Autonomie?",
+      "expectedPaths": ["goals/autonomous-llm-value.md"],
+      "rgTerms": ["reliably", "harmlessly", "efficiently autonomous"]
+    },
+    {
+      "id": "evaluation_architecture_public_digest",
+      "class": "architecture",
+      "question": "Welche Market-Digest-Entscheidung trennt die öffentliche Leser-Ausgabe vom internen Research-Gedächtnis?",
+      "expectedPaths": ["repos/market-digest/one-public-market-digest.md"],
+      "rgTerms": ["one public letter", "internal thesis memory"]
+    },
+    {
+      "id": "evaluation_architecture_nightshift_plugin",
+      "class": "architecture",
+      "question": "Welche Repo-Entscheidung begründet, warum Nightshift keinen allgemeinen Code-Review-Plugin-Workflow verwendet?",
+      "expectedPaths": ["repos/nightshift/code-review-plugin-verdict.md"],
+      "rgTerms": ["nightshift does not use", "/code-review plugin"]
+    }
+  ]
+}

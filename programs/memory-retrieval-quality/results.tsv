@@ -1,0 +1,2 @@
+date	system	commit	cases	recall_at_k	mrr_at_k	scope_mismatch_miss_rate	standing_preference_miss_rate	false_positive_rate	notes
+2026-05-12	trace-compatible-synthetic-harness	81feb9f+uncommitted	2	1	1	0	0	0	Initial executable harness validates repo-matching session handoff bridge and git shorthand standing-preference retrieval fixtures.

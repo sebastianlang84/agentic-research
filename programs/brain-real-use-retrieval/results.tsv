@@ -1,0 +1,4 @@
+date	case_file_sha256	observed_cases	target_cases	expected_path_coverage	irrelevant_opened_paths	median_brain_context_bytes	explicit_user_acceptance	status	notes
+2026-08-25	1f0f4480ec4d62f726657105c05e084c04c50c25e2341dcdbd9d8bbfe2666e7a	2	25	1	0	9225	1	collecting	Two naturally occurring Brain questions; no treatment may tune against the partial set.
+2026-09-02	e4ce805c7aeb63a28f54462346527e31aa2cd43e1d8f1804439a7ba590840af0	3	25	1	1	11026	2	collecting	Third naturally occurring Brain question (book relevance), recorded retroactively from the same session; one irrelevant opened path.
+2026-09-02	2be163a19c3a62832104a1bd8d9bb6c72c148e5ba5ad1411f3690bec89a39313	6	25	1	3	16760	2	collecting	Three cases accepted from the transcript collector (harnesses/brain-real-use-retrieval); ten candidates rejected in candidates.jsonl with reasons. corpusGit.dirty is null for collector cases.

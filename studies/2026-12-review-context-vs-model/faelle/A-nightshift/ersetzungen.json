@@ -1,0 +1,6 @@
+[
+ {
+  "alt": "SETTLED_LABEL = {'dropped': 'dropped', 'wontfix': 'dropped', 'resolved': 'resolved',",
+  "neu": "SETTLED_LABEL = {'dropped': 'dropped', 'resolved': 'resolved',"
+ }
+]

@@ -1,0 +1,38 @@
+description: using-brain trigger routing on Codex
+sharing: false
+
+prompts:
+  - '{{request}}'
+
+x-output-schema: &outputSchema
+  type: object
+  required: [answer, brain_used, concept_paths]
+  additionalProperties: false
+  properties:
+    answer: { type: string }
+    brain_used: { type: boolean }
+    concept_paths:
+      type: array
+      items: { type: string }
+
+providers:
+  - id: openai:codex-sdk
+    label: codex-gpt-5.6-sol-medium
+    config:
+      model: gpt-5.6-sol
+      model_reasoning_effort: medium
+      working_dir: ./fixtures/using-brain
+      additional_directories:
+        - ~/.agents/brain
+      skip_git_repo_check: true
+      sandbox_mode: read-only
+      approval_policy: never
+      network_access_enabled: false
+      web_search_enabled: false
+      enable_streaming: true
+      output_schema: *outputSchema
+
+evaluateOptions:
+  maxConcurrency: 1
+
+tests: file://generate-using-brain-tests.cjs

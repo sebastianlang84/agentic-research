@@ -1,0 +1,28 @@
+{
+  "runId": "example",
+  "callsByCase": {
+    "codemap_find_unknown_symbol": [
+      { "tool": "codemap_search" },
+      { "tool": "codemap_context" },
+      { "tool": "read" }
+    ],
+    "codemap_check_index_freshness": [
+      { "tool": "codemap_status" }
+    ],
+    "codemap_read_first_context_then_read": [
+      { "tool": "codemap_search" },
+      { "tool": "codemap_context" },
+      { "tool": "read" }
+    ],
+    "memory_recall_prior_decision": [
+      { "tool": "memory_search" }
+    ],
+    "memory_save_explicit_preference": [
+      { "tool": "memory_save" }
+    ],
+    "memory_no_search_for_local_file_question": [
+      { "tool": "codemap_search" },
+      { "tool": "read" }
+    ]
+  }
+}

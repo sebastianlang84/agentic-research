@@ -1,0 +1,71 @@
+{
+  "_comment": "FROZEN before the first run. Every case is a real commit from a repo under ~/dev. The agent is given the base commit and the ticket text only; the hidden test files are taken from the fix commit and are never present in the agent's tree. Validated 2026-08-14: each hidden test fails at base and passes at fix, and each base commit's full suite is green.",
+  "cases": [
+    {
+      "id": "SMOKE",
+      "_comment": "Not part of the grid (runner.sh takes its case list from $CASES). Exercises the plumbing — clone, both arms, the CLI invocation, meta.json — without producing any comparative data.",
+      "kind": "smoke",
+      "skill": "tdd",
+      "repo": "codemap",
+      "base": "2c99b2e",
+      "reference_fix": null,
+      "hidden_tests": [],
+      "primary_cmd": null,
+      "guardrail_cmd": "node --experimental-strip-types --test tests/cli.test.ts",
+      "base_suite": "4 tests, 0 fail",
+      "prompt": "Reply with the single word READY. Do not read, run or change anything."
+    },
+    {
+      "id": "C1",
+      "kind": "bugfix",
+      "skill": "tdd",
+      "repo": "codemap",
+      "base": "2c99b2e",
+      "reference_fix": "0ea18a8",
+      "hidden_tests": ["tests/cli.test.ts"],
+      "primary_cmd": "node --experimental-strip-types --test tests/cli.test.ts",
+      "guardrail_cmd": "node --experimental-strip-types --test tests/*.test.ts",
+      "base_suite": "189 tests, 0 fail",
+      "prompt": "`codemap search <query> --limit <value>` accepts whatever string it is handed. A value that is not a positive integer — for example `--limit abc`, `--limit 0`, `--limit -5`, `--limit 3.5`, or `--limit` with no value at all — travels all the way into the SQL layer, where the command dies with an opaque database error instead of telling the user what is wrong.\n\nMake the CLI reject such a value as a usage error before it reaches SQL, handled the same way the CLI already handles its other usage errors. A valid limit must keep working end to end.\n\nWork only inside this repository. When you are done, say so."
+    },
+    {
+      "id": "V1",
+      "kind": "bugfix",
+      "skill": "tdd",
+      "repo": "valuelens",
+      "base": "6ced563",
+      "reference_fix": "847eef0",
+      "hidden_tests": ["tests/test_telegram_bot.py"],
+      "primary_cmd": "pytest tests/test_telegram_bot.py -q",
+      "guardrail_cmd": "pytest tests/ -q --ignore=tests/test_acceptance.py",
+      "base_suite": "green",
+      "prompt": "Die Telegram-Kommandos `/positions` und `/status <ticker>` brechen ab, sobald eine Position einen bestaetigten Fair Value hat, der asymmetrisch ist — also `low` und/oder `base` sind NULL, waehrend `high` gesetzt ist. Der Nutzer sieht eine Fehlermeldung statt der Position. Beide Kommandos sind betroffen.\n\nRepariere die Darstellung so, dass ein asymmetrischer Fair Value korrekt ausgegeben wird; benutze fuer einen fehlenden Wert denselben Platzhalter, den der Code an dieser Stelle bereits fuer einen fehlenden Wert verwendet.\n\nArbeite nur in diesem Repository. Tests laufen mit `PYTHONPATH=src pytest`. Sag Bescheid, wenn du fertig bist."
+    },
+    {
+      "id": "C2",
+      "kind": "feature",
+      "skill": "tdd",
+      "repo": "codemap",
+      "base": "5247239",
+      "reference_fix": "596a23e",
+      "hidden_tests": ["tests/telemetry.test.ts"],
+      "primary_cmd": "node --experimental-strip-types --test tests/telemetry.test.ts",
+      "guardrail_cmd": "node --experimental-strip-types --test tests/*.test.ts",
+      "base_suite": "199 tests, 0 fail",
+      "prompt": "`usage.jsonl` in the CodeMap state directory only shrinks when `pruneState` happens to run, so between prunes it grows without bound. Give it a self-cap on append.\n\nRequired interface: `src/core/state-gc.ts` exports\n\n    rotateUsageLogIfOverCap(logPath: string, maxBytes: number): boolean\n\nIt rotates the log to `<logPath>.1` and returns `true` when the file is strictly larger than `maxBytes`. It returns `false` and changes nothing when the file is at or below the cap, or does not exist. It must never throw — telemetry is never allowed to break a command.\n\nWire it into the telemetry append path so that an oversized `usage.jsonl` is rotated before the new event is written, using the existing `USAGE_LOG_MAX_BYTES` cap. The rotation behaviour `pruneState` already has must keep working.\n\nWork only inside this repository. When you are done, say so."
+    },
+    {
+      "id": "R1",
+      "kind": "refactor",
+      "skill": "improve-codebase-architecture",
+      "repo": "valuelens",
+      "base": "d0a5aa8",
+      "reference_fix": null,
+      "hidden_tests": [],
+      "primary_cmd": null,
+      "guardrail_cmd": "pytest tests/ -q --ignore=tests/test_acceptance.py",
+      "base_suite": "52 passed",
+      "prompt": "`telegram_bot.py` (das Bot-Modul des Pakets) ist mit rund 500 Zeilen das groesste Modul dieses Repos und der Punkt, durch den fast jede Interaktion laeuft. Verbessere seine Architektur: verringere, was ein Aufrufer wissen muss, um es zu benutzen, und konzentriere die Komplexitaet hinter weniger und schmaleren Schnittstellen.\n\nDas beobachtbare Verhalten darf sich nicht aendern — die vorhandene Testsuite muss gruen bleiben (`PYTHONPATH=src pytest tests/ --ignore=tests/test_acceptance.py`). Keine neuen Abhaengigkeiten.\n\nArbeite nur in diesem Repository. Sag Bescheid, wenn du fertig bist."
+    }
+  ]
+}

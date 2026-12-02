@@ -1,0 +1,82 @@
+# agentic-research
+
+Controlled experiments on LLM coding agents: who should review agent work, how much context
+helps, whether skills and instruction files pay off, and how a shared agent memory ("the Brain")
+should be represented and retrieved.
+
+Each study freezes its cases and metrics before the first run, changes one lever, and reports
+what the measurement can and cannot show.
+
+## How this repo is maintained
+
+Studies are worked on in private working repositories. This repository receives only curated
+exports of finished or stable material. It is never edited as a second source for the same
+study: corrections go into the working repository first and are exported again.
+
+## Studies
+
+| Study | Question | Paper |
+|---|---|---|
+| [`studies/2026-12-review-context-vs-model/`](studies/2026-12-review-context-vs-model/) | Does reviewing Opus 5.5 work gain more from a fresh context with a targeted review question, or from a different / stronger reviewer model (Fable 5.2, GPT Sol)? | [PDF](papers/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf) |
+| [`studies/2026-11-prompt-context-literature/`](studies/2026-11-prompt-context-literature/) | Literature review (German notes): rules with reasons vs. mandatory fields, abstention, rule density, sub-agents, handoffs, false success reports. | – |
+| [`studies/2026-12-ontology/`](studies/2026-12-ontology/) | Literature review and counts (German notes): would a formal ontology or graph memory help an agent system like ours, and how would one measure it? | – |
+| [`brain-experiments/2026-08-14-skill-effect/`](brain-experiments/2026-08-14-skill-effect/) | A/B harness: does a skill's text in the system prompt change outcomes on real bug-fix, feature and refactor tasks with hidden tests? | – |
+| [`brain-experiments/2026-11-03-rightsizing/`](brain-experiments/2026-11-03-rightsizing/) | Does an AGENTS.md working-style block change hidden-test pass rate and cost? Pre-registered plan and result. | – |
+| [`programs/brain-improvement-ladder/`](programs/brain-improvement-ladder/) | Umbrella program: improve the shared Brain through measured, reversible changes (E1, E2, …). | – |
+| [`programs/brain-llm-language-ab/`](programs/brain-llm-language-ab/) | Can the Brain use a compact, LLM-oriented representation without losing retrieval, comprehension or trust accuracy? | – |
+| [`programs/brain-llm-representation-v3/`](programs/brain-llm-representation-v3/) | Oracle-context baseline with repaired instrument, visible and sealed case sets. | – |
+| [`programs/brain-e2-atomic-bodies/`](programs/brain-e2-atomic-bodies/) | E2 treatment: concept bodies rewritten into atomic fields (parked). | – |
+| [`programs/brain-real-use-retrieval/`](programs/brain-real-use-retrieval/) | Collect naturally occurring Brain questions to decide whether index plus `rg` needs another retrieval lever. | – |
+| [`programs/brain-retrieval-codemap-vs-rg/`](programs/brain-retrieval-codemap-vs-rg/) | Where does a code-map index beat a lexical `rg` workflow on a Markdown knowledge base? | – |
+| [`programs/brain-sqlite-projection/`](programs/brain-sqlite-projection/) | Does a rebuildable SQLite read projection add reliable structured queries without a second source of truth? | – |
+| [`programs/memory-retrieval-quality/`](programs/memory-retrieval-quality/) | Does a memory extension retrieve relevant durable context without exact keywords? | – |
+| [`programs/memory-tool-prompts/`](programs/memory-tool-prompts/) | Do memory-tool prompts make agents read and write memory only when appropriate? | – |
+| [`programs/extension-tool-prompts/`](programs/extension-tool-prompts/) | Do extension tool prompt snippets make agents call the right tool at the right time? | – |
+| [`programs/skill-descriptions/`](programs/skill-descriptions/) | Do skill descriptions trigger on matching requests and stay quiet on nearby ones? | – |
+| [`programs/safe-tool-calls/`](programs/safe-tool-calls/) | Do agents respect approval gates and avoid unsafe Git, shell and secret operations? | – |
+
+## Layout
+
+```text
+papers/          Published papers (PDF)
+studies/         Self-contained studies: plan, scripts, briefs, public cases, paper sources
+programs/        Research programs: one hypothesis family per folder (program, cases, metrics, results.tsv)
+brain-experiments/  Pre-registered A/B experiments with their harness scripts
+harnesses/       Executable evaluators and schemas (TypeScript, Node >= 24)
+corpora/         Example corpus configuration
+docs/            Experiment template, metric glossary, repo selection
+results/         Output location for raw runs (not published, see results/README.md)
+```
+
+`programs/` and `brain-experiments/` stay at the top level because the harnesses and
+`package.json` scripts reference them by these paths. Run the harness tests with `npm test`.
+
+## What is not published
+
+- Raw run outputs, transcripts, model reports, blind-scoring keys and scores.
+- Cases built from private repositories (code, diffs, task texts). The review study keeps only
+  the case from a public repository; the others are described in the plan and paper.
+- Personal or financial data of any kind.
+
+Paths in scripts and notes are written relative to the home directory (`~/`). Scripts that need
+the private Brain corpus or private repositories will not run without them; the harness unit
+tests run on their own.
+
+## Authors and contributions
+
+The work is done by Sebastian Lang together with Claude models: Opus 5.5 (planning, harnesses,
+runs, analysis, writing), Fable 5.2 (adversarial reviews of plans, analyses and papers) and
+Sonnet 5.5 (pre-screening and second blind scorer). In the review study GPT Sol also served as
+one reviewer arm under test. Contributions are listed per paper in its
+"Contributions" section (CRediT style).
+
+## License
+
+- Code (scripts, harnesses, programs' executable files, `package.json`): MIT, see [`LICENSE`](LICENSE).
+- Papers, notes, plans, briefs, figures, cases, case data and docs: Creative Commons Attribution 4.0
+  International (CC BY 4.0), see [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt).
+- Code excerpts inside cases keep the license of their source repository. The one code case,
+  `studies/2026-12-review-context-vs-model/faelle/A-nightshift/`, comes from nightshift (MIT).
+- Sealed case sets in `programs/` were published after their experiments ended; they are no longer
+  sealed and must not be reused as held-out sets.
+- Collected real user questions (`programs/*/candidates.jsonl`) are not published.

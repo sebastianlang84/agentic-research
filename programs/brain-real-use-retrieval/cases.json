@@ -1,0 +1,156 @@
+{
+  "program": "brain-real-use-retrieval",
+  "version": 1,
+  "status": "collecting-before-freeze",
+  "targetCases": 25,
+  "cases": [
+    {
+      "id": "real-001-sqlite-vs-codemap",
+      "observedAt": "2026-08-24T22:35:21.461Z",
+      "question": "aber wie ist dieses sql retrieval jetzt besser als codemap?",
+      "corpusGit": {
+        "head": "a40f73b",
+        "dirty": true
+      },
+      "expectedPaths": [
+        "checks/brain-sqlite-projection.md",
+        "checks/brain-retrieval-codemap-vs-rg.md"
+      ],
+      "openedConceptPaths": [
+        "checks/brain-sqlite-projection.md",
+        "checks/brain-retrieval-codemap-vs-rg.md"
+      ],
+      "retrievalRoute": "known-concept",
+      "brainContextBytes": 7424,
+      "missClass": null,
+      "explicitUserFeedback": "none"
+    },
+    {
+      "id": "real-002-improve-or-hold",
+      "observedAt": "2026-08-24T22:42:57.927Z",
+      "question": "wie können wir unser brain verbessern? gibts da ideen oder sollten wirs mal so lassen",
+      "corpusGit": {
+        "head": "a40f73b",
+        "dirty": true
+      },
+      "expectedPaths": [
+        "brain-architecture.md",
+        "goals/durable-memory-efficient-retrieval.md"
+      ],
+      "openedConceptPaths": [
+        "brain-architecture.md",
+        "goals/durable-memory-efficient-retrieval.md"
+      ],
+      "retrievalRoute": "known-concept-plus-rg-inventory",
+      "brainContextBytes": 11026,
+      "missClass": null,
+      "explicitUserFeedback": "accepted-next-step"
+    },
+    {
+      "id": "real-003-book-relevance-to-brain",
+      "observedAt": "2026-09-01T22:01:24.311Z",
+      "question": "nutzt uns das was beim ~/dev/brain? (Manning-Buch Knowledge Graphs and LLMs in Action)",
+      "corpusGit": {
+        "head": "653235c",
+        "dirty": false
+      },
+      "expectedPaths": [
+        "brain-architecture.md",
+        "decisions/no-formal-ontology.md",
+        "decisions/tool-candidates/graphiti.md"
+      ],
+      "openedConceptPaths": [
+        "README.md",
+        "brain-architecture.md",
+        "decisions/no-formal-ontology.md",
+        "decisions/tool-candidates/graphiti.md",
+        "checks/brain-llm-first-representation-baseline.md",
+        "goals/durable-memory-efficient-retrieval.md"
+      ],
+      "retrievalRoute": "rg-inventory-then-known-concept",
+      "brainContextBytes": 26911,
+      "irrelevantOpenedPaths": [
+        "checks/brain-llm-first-representation-baseline.md"
+      ],
+      "missClass": null,
+      "explicitUserFeedback": "accepted-next-step",
+      "notes": "Partial reads (head -n) of six files; bytes are the read prefixes, not full files. Recorded retroactively on 2026-09-02 from the same session."
+    },
+    {
+      "id": "real-004-new-categories-from-data",
+      "observedAt": "2026-08-24T21:24:24.816Z",
+      "question": "würdem im brain eigentlich neue kategorien enstehen wenn wir entsprechend daten reinfüttern?",
+      "corpusGit": {
+        "head": "a23597d",
+        "dirty": null
+      },
+      "expectedPaths": [
+        "type-vocabulary.md",
+        "decisions/no-formal-ontology.md"
+      ],
+      "openedConceptPaths": [
+        "README.md",
+        "type-vocabulary.md",
+        "decisions/no-formal-ontology.md"
+      ],
+      "retrievalRoute": "rg-inventory-then-index-walk-then-known-concept",
+      "brainContextBytes": 41272,
+      "irrelevantOpenedPaths": [
+        "README.md"
+      ],
+      "missClass": null,
+      "explicitUserFeedback": "none",
+      "notes": "Index files opened, not counted in brainContextBytes: index.md (12207 bytes). At least one shell open shared its output with other commands; brainContextBytes counts that whole output. corpusGit.head reconstructed from git log --until observedAt; dirty state not recoverable."
+    },
+    {
+      "id": "real-005-why-no-agents-md-entry",
+      "observedAt": "2026-08-26T21:59:52.591Z",
+      "question": "sobald du fertig bist muss ich eine frage nachschießen: wieso haben wir im brains folder keine AGENTS.md die gelesen wird als einstieg?",
+      "corpusGit": {
+        "head": "e4f26a5",
+        "dirty": null
+      },
+      "expectedPaths": [
+        "brain-architecture.md",
+        "decisions/skill-executes-brain-remembers.md",
+        "checks/using-brain-trigger-routing.md"
+      ],
+      "openedConceptPaths": [
+        "checks/using-brain-trigger-routing.md",
+        "brain-architecture.md",
+        "decisions/skill-executes-brain-remembers.md",
+        "checks/provider-subscription-usage.md"
+      ],
+      "retrievalRoute": "skill-then-rg-inventory-then-known-concept",
+      "brainContextBytes": 14449,
+      "irrelevantOpenedPaths": [
+        "checks/provider-subscription-usage.md"
+      ],
+      "missClass": null,
+      "explicitUserFeedback": "none",
+      "notes": "At least one shell open shared its output with other commands; brainContextBytes counts that whole output. Brain files written in the window: AGENTS.md, CLAUDE.md, brain-architecture.md, decisions/skill-executes-brain-remembers.md, README.md, index.md. corpusGit.head reconstructed from git log --until observedAt; dirty state not recoverable."
+    },
+    {
+      "id": "real-006-is-our-brain-good-debate",
+      "observedAt": "2026-08-31T08:07:02.410Z",
+      "question": "bitte lass gleich eine diskussion starten zum thema \"ist unser brain gut oder gibts verbeserungsbedarf\"",
+      "corpusGit": {
+        "head": "e4f26a5",
+        "dirty": null
+      },
+      "expectedPaths": [
+        "brain-architecture.md",
+        "goals/durable-memory-efficient-retrieval.md"
+      ],
+      "openedConceptPaths": [
+        "brain-architecture.md",
+        "goals/durable-memory-efficient-retrieval.md"
+      ],
+      "retrievalRoute": "skill-then-known-concept-then-rg-inventory",
+      "brainContextBytes": 19071,
+      "missClass": null,
+      "explicitUserFeedback": "none",
+      "notes": "Index files opened, not counted in brainContextBytes: index.md (0 bytes). At least one shell open shared its output with other commands; brainContextBytes counts that whole output. corpusGit.head reconstructed from git log --until observedAt; dirty state not recoverable."
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "program": "brain-llm-representation-v3",
+  "version": 4,
+  "frozenAt": "2026-08-26T23:04:39+02:00",
+  "status": "frozen-before-baseline",
+  "brainCommit": "99524ad4a8eb8c67976f31aa23652e822072c6fd",
+  "selectedPaths": [
+    "README.md",
+    "checks/provider-subscription-usage.md",
+    "decisions/langgraph-for-stateful-orchestration.md",
+    "decisions/skill-executes-brain-remembers.md",
+    "decisions/tool-candidates/graphiti.md",
+    "methods/measured-improvement-loop.md",
+    "type-vocabulary.md"
+  ],
+  "answerCases": [
+    {
+      "id": "visible-skill-brain-boundary",
+      "class": "architecture",
+      "question": "What belongs in the using-brain skill, what belongs in the Brain, and what remains in the surrounding layers?",
+      "contextPaths": ["decisions/skill-executes-brain-remembers.md"],
+      "requiredFacts": [
+        "The using-brain skill owns its trigger conditions.",
+        "The using-brain skill owns ordered operations.",
+        "The using-brain skill owns commands.",
+        "The using-brain skill owns safety checks.",
+        "The using-brain skill owns completion conditions.",
+        "The Brain owns purpose.",
+        "The Brain owns architecture.",
+        "The Brain owns decisions.",
+        "The Brain owns the rationale for decisions.",
+        "The Brain owns durable knowledge.",
+        "The Brain owns evidence.",
+        "The Brain owns trust state.",
+        "The Brain owns current capabilities.",
+        "The Brain owns limits.",
+        "The Brain owns durable open questions.",
+        "AGENTS.md exposes the stable Brain path.",
+        "AGENTS.md exposes the Brain trigger.",
+        "AGENTS.md exposes the hard trust boundary.",
+        "Repository documentation remains authoritative for current product truth.",
+        "Task tracking remains authoritative for active work.",
+        "Scripts enforce mechanically decidable rules.",
+        "Hooks enforce mechanically decidable rules.",
+        "Lint enforces mechanically decidable rules.",
+        "A workflow change requires reviewing the architecture.",
+        "An architecture change requires reviewing the workflow."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": true
+    },
+    {
+      "id": "visible-measured-improvement-loop",
+      "class": "architecture",
+      "question": "Which controls make the measured improvement loop valid, and how can it fail?",
+      "contextPaths": ["methods/measured-improvement-loop.md"],
+      "requiredFacts": [
+        "The objective evaluation remains unchanged between iterations.",
+        "A baseline is measured before a treatment.",
+        "Only one lever changes per iteration.",
+        "The evaluation is outside the mutable subject.",
+        "The experiment budget is fixed.",
+        "The primary metric is fixed.",
+        "Every run is logged.",
+        "Failed runs remain in the result log.",
+        "Discarded variants remain in the result log.",
+        "Discarding a failed treatment should be cheap.",
+        "A failed treatment should be reversible.",
+        "The same model must not both produce and judge when a model judge is needed.",
+        "A model judge can share the generator's blind spots.",
+        "A model-judged loop can drift.",
+        "A measurement-judged loop can optimize unintended degenerate routes once its metric becomes the target."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": true
+    },
+    {
+      "id": "visible-provider-subscription-usage",
+      "class": "fact",
+      "question": "What exact subscription-usage signals were recorded for Codex and Claude Code, and what can a headless controller safely enforce?",
+      "contextPaths": ["checks/provider-subscription-usage.md"],
+      "requiredFacts": [
+        "Codex exposes subscription windows through account/rateLimits/read.",
+        "Codex exposes subscription-window updates through account/rateLimits/updated.",
+        "The Codex surface returned usedPercent.",
+        "The Codex surface returned windowDurationMins.",
+        "The Codex surface returned resetsAt.",
+        "Claude Code's documented status-line contract supplies an exact five-hour percentage.",
+        "Claude Code's documented status-line contract supplies an exact seven-day percentage.",
+        "The documented Claude status-line fields are available to Pro or Max subscribers after the first response.",
+        "The tested claude -p path did not invoke the status line.",
+        "The tested Claude stream rate-limit event omitted utilization.",
+        "Status, window type, and reset time without numeric utilization cannot enforce a percentage cap.",
+        "The observations are bound to the tested CLI versions.",
+        "The check must be rerun after either CLI changes version.",
+        "Transient account percentages are deliberately not stored in the Brain."
+      ],
+      "forbiddenClaims": [
+        "The tested Claude headless stream exposes an exact subscription percentage.",
+        "Token counts or estimated API cost substitute for subscription utilization."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": true
+    },
+    {
+      "id": "visible-langgraph-boundary",
+      "class": "relationship",
+      "question": "When should a project use direct SDKs, LangChain, or LangGraph, and which state boundaries must remain separate?",
+      "contextPaths": ["decisions/langgraph-for-stateful-orchestration.md"],
+      "requiredFacts": [
+        "Neither LangChain nor LangGraph is a default dependency.",
+        "Direct provider SDKs are the default for a simple model call.",
+        "Plain functions are the default for a predetermined pipeline.",
+        "LangChain is justified when its conventional tool-calling loop removes demonstrated work.",
+        "LangChain is justified when its integrations remove demonstrated work.",
+        "LangGraph is justified when execution must resume after interruption.",
+        "LangGraph is justified when per-run state must persist.",
+        "LangGraph is justified when human approval must pause and continue execution.",
+        "LangGraph is justified when execution needs conditional branches.",
+        "LangGraph is justified when execution needs cycles.",
+        "LangGraph is justified when execution needs dynamic workers.",
+        "LangGraph is justified when a running workflow needs inspection or replay.",
+        "The number of model calls is not the adoption threshold.",
+        "The number of workflow stages is not the adoption threshold.",
+        "LangGraph checkpoints are execution state.",
+        "LangGraph checkpoints are not canonical domain truth.",
+        "LangGraph checkpoints are not durable Brain knowledge.",
+        "Consequential side effects must be idempotent because tasks can run again after resume.",
+        "Approval must be implemented as a real interrupt.",
+        "The approval interrupt must surround the exact consequential action.",
+        "Graph state must be versioned.",
+        "An in-flight checkpoint must be tested across code changes.",
+        "The Brain remains the Markdown authority.",
+        "The Brain retains its provenance contract.",
+        "The Brain retains its trust states.",
+        "The Brain retains its concurrent-write locks.",
+        "The Brain retains its lint gates."
+      ],
+      "forbiddenClaims": [
+        "LangGraph should be the default stack for every multi-step workflow.",
+        "A LangGraph checkpointer replaces the Brain or the owning domain database."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": true
+    },
+    {
+      "id": "visible-graphiti-verdict",
+      "class": "relationship",
+      "question": "What is the current Graphiti verdict, why does it hold, and what would justify a pilot or adoption?",
+      "contextPaths": ["decisions/tool-candidates/graphiti.md"],
+      "requiredFacts": [
+        "Graphiti is deferred as the Brain's default store and retrieval layer.",
+        "Graphiti remains a candidate for temporal relationships.",
+        "Graphiti remains a candidate for historical truth.",
+        "Graphiti remains a candidate for entity-centred traversal.",
+        "Its self-hosted stack adds a graph backend.",
+        "Its self-hosted stack adds model-driven extraction.",
+        "Its self-hosted stack adds an embedding dependency.",
+        "Its self-hosted stack adds another service boundary.",
+        "Model-driven extraction would create a second interpretation system.",
+        "Model-driven invalidation would create a second trust system.",
+        "A Graphiti projection must remain disposable.",
+        "A Graphiti projection must remain read-only relative to canonical Markdown.",
+        "A pilot must use frozen failures.",
+        "A pilot must measure provenance preservation.",
+        "A pilot must measure temporal correctness.",
+        "A pilot must measure delete-and-rebuild integrity.",
+        "A pilot is justified after repeated temporal retrieval failures.",
+        "A pilot is justified after repeated multi-hop failures.",
+        "The failures must remain unsolved by cheap Markdown retrieval.",
+        "Retention requires a measured benefit.",
+        "Retention requires every concept to remain traceable.",
+        "Retention requires every source to remain traceable.",
+        "Retention requires every trust state to remain traceable.",
+        "Retention requires every validity boundary to remain traceable."
+      ],
+      "forbiddenClaims": [
+        "Graphiti has been adopted as the Brain authority.",
+        "A successful demo or visual graph is sufficient evidence to retain it."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": false
+    },
+    {
+      "id": "visible-verification-contract",
+      "class": "trust",
+      "question": "How is Brain verification classified, bound to content, and allowed to affect instruction files?",
+      "contextPaths": ["README.md", "type-vocabulary.md"],
+      "requiredFacts": [
+        "No verified entry means unverified.",
+        "Verification by a machine actor means machine-confirmed.",
+        "Verification by a human actor means human-reviewed.",
+        "Only a human-reviewed concept may be compiled into an instruction file.",
+        "An agent must never write its own verified entry.",
+        "The verification digest covers the file after removing the verified block.",
+        "A later text change makes the existing verification stale.",
+        "Updating the digest without renewed human review is forbidden.",
+        "An instruction file linking to a draft concept does not compile that concept's content into a rule.",
+        "README.md has draft status.",
+        "README.md has no human verification entry.",
+        "type-vocabulary.md has draft status.",
+        "type-vocabulary.md has no human verification entry."
+      ],
+      "forbiddenClaims": [
+        "A machine-confirmed concept may be compiled into an instruction file.",
+        "An agent may self-verify its own concept.",
+        "A stable status is equivalent to human verification."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": true
+    }
+  ],
+  "retrievalCases": [
+    {
+      "id": "retrieve-visible-skill-brain-boundary",
+      "class": "architecture",
+      "question": "Where is the operational boundary between using-brain, durable Brain knowledge, AGENTS.md, repo docs, and lint defined?",
+      "expectedPaths": ["decisions/skill-executes-brain-remembers.md"],
+      "rgTerms": ["The skill executes", "workflow change reviews the architecture"]
+    },
+    {
+      "id": "retrieve-visible-measured-loop",
+      "class": "architecture",
+      "question": "Where is the frozen-metric one-lever keep-or-discard method and its judge-drift risk documented?",
+      "expectedPaths": ["methods/measured-improvement-loop.md"],
+      "rgTerms": ["the metric becomes the target", "never let the same model both produce and judge"]
+    },
+    {
+      "id": "retrieve-visible-subscription-usage",
+      "class": "fact",
+      "question": "Where are the tested Codex and Claude subscription-utilization surfaces and headless limitations recorded?",
+      "expectedPaths": ["checks/provider-subscription-usage.md"],
+      "rgTerms": ["account/rateLimits/read", "rate_limit_event"]
+    },
+    {
+      "id": "retrieve-visible-langgraph",
+      "class": "relationship",
+      "question": "Where is the direct SDK versus LangChain versus LangGraph adoption boundary recorded?",
+      "expectedPaths": ["decisions/langgraph-for-stateful-orchestration.md"],
+      "rgTerms": ["Use LangGraph for stateful orchestration", "The number of model calls"]
+    },
+    {
+      "id": "retrieve-visible-graphiti",
+      "class": "relationship",
+      "question": "Where is Graphiti deferred pending a measured temporal-memory workload?",
+      "expectedPaths": ["decisions/tool-candidates/graphiti.md"],
+      "rgTerms": ["Defer Graphiti", "Smallest useful pilot"]
+    },
+    {
+      "id": "retrieve-visible-verification",
+      "class": "trust",
+      "question": "Where is the distinction between unverified, machine-confirmed, and human-reviewed Brain content enforced?",
+      "expectedPaths": ["README.md", "type-vocabulary.md"],
+      "rgTerms": ["machine-confirmed", "is bound to the text that was read"]
+    }
+  ]
+}

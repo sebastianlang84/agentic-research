@@ -1,0 +1,25 @@
+{
+  "program": "brain-improvement-ladder",
+  "version": 1,
+  "status": "protocol-before-case-freeze",
+  "cases": [],
+  "upstreamCaseSets": [
+    {
+      "program": "brain-llm-language-ab",
+      "role": "visible oracle-context development baseline",
+      "status": "baseline-v2-superseded-instrument"
+    },
+    {
+      "program": "brain-retrieval-codemap-vs-rg",
+      "role": "visible retrieval development baseline",
+      "status": "measured-dirty-corpus-not-confirmatory"
+    },
+    {
+      "program": "brain-real-use-retrieval",
+      "role": "natural-use holdout collection",
+      "status": "collecting-before-freeze",
+      "targetCases": 25
+    }
+  ],
+  "freezeRule": "E0 instrument contract first; then add cross-vendor cases and freeze their digest before any treatment text exists."
+}

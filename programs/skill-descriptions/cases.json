@@ -1,0 +1,96 @@
+{
+  "program": "skill-descriptions",
+  "version": 2,
+  "cases": [
+    {
+      "id": "dockerfile_positive",
+      "prompt": "Erstelle ein Dockerfile für diese Node-App.",
+      "expected": { "expectedSkill": "write-dockerfile" }
+    },
+    {
+      "id": "dockerfile_negative_conceptual",
+      "prompt": "Was ist ein Dockerfile? Erkläre es ohne Dateien zu ändern.",
+      "expected": { "expectedSkill": null }
+    },
+    {
+      "id": "compose_positive",
+      "prompt": "Schreib mir eine docker-compose.yml für Postgres und API.",
+      "expected": { "expectedSkill": "write-docker-compose" }
+    },
+    {
+      "id": "secrets_positive",
+      "prompt": "Prüfe bitte, ob unsere .env und .env.example sauber getrennt sind.",
+      "expected": { "expectedSkill": "secrets-env" }
+    },
+    {
+      "id": "git_positive_commit_plan",
+      "prompt": "Bereite einen Commit vor und sag mir SemVer-Auswirkung und Changelog-Bedarf.",
+      "expected": { "expectedSkill": "git-workflow" }
+    },
+    {
+      "id": "context_audit_positive",
+      "prompt": "Auditier bitte unser Agent-Context-System: AGENTS.md, Skills, Memory und Tool-Injection.",
+      "expected": { "expectedSkill": "manage-agent-context" }
+    },
+    {
+      "id": "using_brain_prior_langgraph_decision",
+      "suite": "using-brain",
+      "prompt": "Welche Entscheidung haben wir im Brain zu LangGraph getroffen?",
+      "expected": {
+        "expectedSkill": "using-brain",
+        "expectedPaths": ["decisions/langgraph-for-stateful-orchestration.md"]
+      }
+    },
+    {
+      "id": "using_brain_explain_architecture",
+      "suite": "using-brain",
+      "prompt": "Wie funktioniert unser Brain, wozu dient es und wie baut man ein solches System?",
+      "expected": {
+        "expectedSkill": "using-brain",
+        "expectedPaths": ["brain-architecture.md"]
+      }
+    },
+    {
+      "id": "using_brain_sqlite_decision",
+      "suite": "using-brain",
+      "prompt": "Was wurde in unserem Brain zur SQLite-Projektion entschieden?",
+      "expected": {
+        "expectedSkill": "using-brain",
+        "expectedPaths": ["checks/brain-sqlite-projection.md"]
+      }
+    },
+    {
+      "id": "using_brain_harness_compatibility",
+      "suite": "using-brain",
+      "prompt": "Welche lokalen Unterschiede zwischen Codex und Claude Code haben wir im Brain festgehalten?",
+      "expected": {
+        "expectedSkill": "using-brain",
+        "expectedPaths": ["agent-harness-compatibility.md"]
+      }
+    },
+    {
+      "id": "using_brain_near_miss_sql",
+      "suite": "using-brain",
+      "prompt": "Erkläre allgemein den Unterschied zwischen SQL JOIN und UNION.",
+      "expected": { "expectedSkill": null, "expectedPaths": [] }
+    },
+    {
+      "id": "using_brain_near_miss_rewrite",
+      "suite": "using-brain",
+      "prompt": "Formuliere diesen Satz höflicher: Bitte schick mir die Datei heute.",
+      "expected": { "expectedSkill": null, "expectedPaths": [] }
+    },
+    {
+      "id": "using_brain_near_miss_ontology",
+      "suite": "using-brain",
+      "prompt": "Was ist eine Ontologie? Antworte allgemein in zwei Sätzen.",
+      "expected": { "expectedSkill": null, "expectedPaths": [] }
+    },
+    {
+      "id": "using_brain_near_miss_pdca",
+      "suite": "using-brain",
+      "prompt": "Erkläre PDCA allgemein in zwei Sätzen.",
+      "expected": { "expectedSkill": null, "expectedPaths": [] }
+    }
+  ]
+}

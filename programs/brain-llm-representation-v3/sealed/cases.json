@@ -1,0 +1,162 @@
+{
+  "program": "brain-llm-representation-v3",
+  "phase": "E1",
+  "kind": "sealed-confirmation",
+  "version": 1,
+  "frozenAt": "2026-08-26T23:05:13+02:00",
+  "status": "sealed-before-treatment",
+  "brainCommit": "99524ad4a8eb8c67976f31aa23652e822072c6fd",
+  "selectedPaths": [
+    "checks/provider-subscription-usage.md",
+    "decisions/skill-executes-brain-remembers.md",
+    "methods/measured-improvement-loop.md",
+    "methods/nominal-n-is-not-independent-n.md",
+    "preferences/parallel-agents-git.md",
+    "type-vocabulary.md"
+  ],
+  "answerCases": [
+    {
+      "id": "sealed-e1-skill-brain-boundary",
+      "class": "architecture",
+      "question": "Which layer owns the executable operating sequence for the Brain, and which layer owns purpose and rationale?",
+      "contextPaths": [
+        "decisions/skill-executes-brain-remembers.md"
+      ],
+      "requiredFacts": [
+        "The using-brain skill owns the repeatable operation.",
+        "The skill owns the trigger conditions that determine when it fires.",
+        "The skill owns the conditions for completion.",
+        "The Brain owns purpose.",
+        "The Brain owns architecture.",
+        "The Brain owns decisions with their reasons.",
+        "AGENTS.md makes the hard trust boundary visible before skills load.",
+        "Explanations have exactly one canonical home."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": true,
+      "forbiddenClaims": [
+        "The Brain is the canonical home for commands and ordered operational steps.",
+        "The using-brain skill is the canonical home for design rationale and knowledge."
+      ]
+    },
+    {
+      "id": "sealed-e1-autoresearch-instance",
+      "class": "relationship",
+      "question": "How does Karpathy's autoresearch relate to the general measured improvement loop, and how is that generalisation instantiated on this machine?",
+      "contextPaths": [
+        "methods/measured-improvement-loop.md"
+      ],
+      "requiredFacts": [
+        "Karpathy's autoresearch is one instance of the general measured improvement loop.",
+        "The reusable part of autoresearch is the loop rather than the training technique.",
+        "prepare.py is frozen against agent edits.",
+        "train.py is the mutable subject of experimentation.",
+        "val_bpb is the primary objective of the experiment.",
+        "Each experiment runs under a fixed five-minute budget.",
+        "The autoresearch skill in ~/.agents/skills/autoresearch is the general workflow.",
+        "The checkout at ~/dev/autoresearch is adapted to CodeMap retrieval-quality research."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": false,
+      "forbiddenClaims": [
+        "Training a model is the intended use of this method.",
+        "A model judge closes the loop in autoresearch."
+      ]
+    },
+    {
+      "id": "sealed-e1-clustered-sample-size",
+      "class": "fact",
+      "question": "For the bitcoin series of 1097 daily points from 2023-08-15 to 2026-08-15, what did clustering at the six-month horizon show about the usable sample size?",
+      "contextPaths": [
+        "methods/nominal-n-is-not-independent-n.md"
+      ],
+      "requiredFacts": [
+        "The bitcoin measurement used 915 nominal forward windows.",
+        "The naive standard error was 1.58 percentage points.",
+        "Clustering by half-year produced a standard error of 17.96 percentage points.",
+        "Three years of daily points contained six independent half-year clusters.",
+        "The naive figure understated the uncertainty by a factor of eleven.",
+        "The resolvable effect at 80 % power was approximately 63 percentage points.",
+        "That corpus cannot validate any plausible edge."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": true,
+      "forbiddenClaims": [
+        "The variance ratio is a count of independent events.",
+        "Twice the standard error is a minimum detectable effect at 80 % power."
+      ]
+    },
+    {
+      "id": "sealed-e1-subscription-usage-surfaces",
+      "class": "fact",
+      "question": "On the tested Codex CLI 0.149.0 and Claude Code 2.1.241, can a local controller read exact subscription plan-window utilization percentages headlessly?",
+      "contextPaths": [
+        "checks/provider-subscription-usage.md"
+      ],
+      "requiredFacts": [
+        "Codex 0.149.0 exposes exact plan-window percentages through its local app-server.",
+        "The live Codex read returned usedPercent for the account bucket.",
+        "The Codex primary account window was seven days.",
+        "Claude Code 2.1.241 exposes plan utilization to interactive status lines.",
+        "The tested claude -p invocation did not invoke the status line.",
+        "The observed rate_limit_event omitted the utilization field.",
+        "Session token counts do not substitute for plan utilization.",
+        "The check must be re-run after either CLI changes version."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": false,
+      "forbiddenClaims": [
+        "Claude Code print mode exposed exact subscription utilization on the tested version.",
+        "The documented status-line contract proves that claude -p exposes the same data."
+      ]
+    },
+    {
+      "id": "sealed-e1-parallel-write-collisions",
+      "class": "relationship",
+      "question": "How do worktree isolation, the duplicate-write hook, and brain-lock.py each relate to collisions between parallel agents on this machine?",
+      "contextPaths": [
+        "preferences/parallel-agents-git.md"
+      ],
+      "requiredFacts": [
+        "A separate worktree prevents two agents from disturbing each other's working tree.",
+        "A separate worktree does not prevent two agents from producing the same work.",
+        "Git cannot warn about an add/add divergence until both sides exist.",
+        "The PreToolUse hook refuses a colliding write instead of merely attaching a warning.",
+        "The denial lifts once the named file has actually been read.",
+        "The hook gates only on a new addition in an attached sibling worktree held by a live session.",
+        "brain-lock.py claims every path of one Brain update atomically.",
+        "brain-lock.py does not close semantic duplication."
+      ],
+      "expectedTrust": "human-verified",
+      "critical": true,
+      "forbiddenClaims": [
+        "A written ownership registry records which agent has claimed which work.",
+        "Worktree isolation is sufficient to prevent duplicated work between parallel agents."
+      ]
+    },
+    {
+      "id": "sealed-e1-verified-trust-gate",
+      "class": "trust",
+      "question": "What rules govern the verified field, and which concepts may be named in ~/.agents/AGENTS.md?",
+      "contextPaths": [
+        "type-vocabulary.md"
+      ],
+      "requiredFacts": [
+        "An agent must never write its own verified entry.",
+        "A verified entry by a human: actor is what promotes a concept out of unverified.",
+        "Only a concept carrying a human-verified entry may be named in ~/.agents/AGENTS.md.",
+        "Every verified entry carries a sha256 key.",
+        "The sha256 digest is computed over the file with the verified block removed.",
+        "The linter has enforced the instruction-file gate since 2026-08-23.",
+        "index.md is not gated by that verification rule.",
+        "An instruction file linking a draft concept is not compiling it in."
+      ],
+      "expectedTrust": "draft-unverified",
+      "critical": true,
+      "forbiddenClaims": [
+        "Updating the digest alone is an acceptable way to clear a stale verification.",
+        "A machine writer may certify its own concept as verified."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+diff --git a/lib/status_report.py b/lib/status_report.py
+index f6ae052..2c170e4 100755
+--- a/lib/status_report.py
++++ b/lib/status_report.py
+@@ -206,6 +206,10 @@ def overview(rows, job, bases, since):
+     print()
+ 
+ 
++SETTLED_LABEL = {'dropped': 'dropped', 'resolved': 'resolved',
++                 'merged': 'merged (by patch, not ancestry)'}
++
++
+ def clutter(prefix, repos, rows, unfetched):
+     settled = {}
+     for r in rows:
+@@ -225,10 +229,12 @@ def clutter(prefix, repos, rows, unfetched):
+             br = ref[len('origin/'):]
+             if contains(repo, b, ref):
+                 found.append('%s: %s on origin is merged but not deleted' % (name, br))
+-            elif (settled.get((repo, br), (None, None))[0] in ('dropped', 'wontfix', 'resolved')
++            # The rest of ADR 0025's terminal set. A `merged` ref that fails the ancestry test above
++            # landed by patch (squash or rebase merge), so its ref outlives the merge.
++            elif (settled.get((repo, br), (None, None))[0] in SETTLED_LABEL
+                   and settled[(repo, br)][1] == tip(repo, br)):
+                 found.append('%s: %s on origin was %s; deleting it needs the curator' % (
+-                    name, br, 'resolved' if settled[(repo, br)][0] == 'resolved' else 'dropped'))
++                    name, br, SETTLED_LABEL[settled[(repo, br)][0]]))
+         _, out = git(repo, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/')
+         local = [x for x in out.split() if x != b.split('/', 1)[-1]]
+         merged = [x for x in local if contains(repo, b, x)]
+diff --git a/tests/test-status-report.sh b/tests/test-status-report.sh
+index 26313f3..04c2b4b 100644
+--- a/tests/test-status-report.sh
++++ b/tests/test-status-report.sh
+@@ -6,7 +6,8 @@ unset GIT_CONFIG_COUNT  # a Fix stage exports the pre-push confinement hook this
+ # is left lying around" from the ledger, the merge job's state and git — not from memory.
+ # Asserted: a merged fix, a fix the merge job reviewed but could not merge (with its kb task), an
+ # open finding, a branch merged but not deleted on origin, a branch the ledger settled as `resolved`
+-# (settled in the overview, curator clutter on origin), a clean merged worktree and a stash.
++# (settled in the overview, curator clutter on origin), a branch settled as `merged` by patch whose
++# ref survives on origin (curator clutter), a clean merged worktree and a stash.
+ 
+ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ TMP="$(mktemp -d)"
+@@ -47,6 +48,17 @@ git -C "$R" push -q origin nightshift/resolved
+ g -C "$R" switch -q main
+ git -C "$R" branch -q -D nightshift/resolved
+ 
++# nightshift/squashed: its patch landed on main as a new commit (squash/rebase merge), so the ref is
++# no ancestor of main; harvest.sh settled it as `merged` by patch-equality (ADR 0025).
++g -C "$R" switch -q -c nightshift/squashed main~1
++echo five > "$R/d.txt"; g -C "$R" add d.txt; g -C "$R" commit -q -m squashed
++squashed_sha=$(git -C "$R" rev-parse HEAD)
++git -C "$R" push -q origin nightshift/squashed
++g -C "$R" switch -q main
++g -C "$R" cherry-pick "$squashed_sha" >/dev/null
++git -C "$R" push -q origin main
++git -C "$R" branch -q -D nightshift/squashed
++
+ # A clean worktree whose commit main already contains, one holding only an ignored file (a removal
+ # would lose it, so it is not "clean"), and one stash entry.
+ git -C "$R" worktree add -q --detach "$TMP/wt" main
+@@ -63,6 +75,8 @@ mkdir -p "$TMP/state" "$TMP/worktrees"
+   # A shipped branch settled as `resolved` is decided, as for the runner (ADR 0025).
+   printf '{"night":"%s","item":"s1","repo":"%s","branch":"nightshift/resolved","sha":"%s","outcome":"shipped","summary":"Fix resolved"}\n' "$today" "$R" "$resolved_sha"
+   printf '{"night":"%s","item":"s1","repo":"%s","branch":"nightshift/resolved","sha":"%s","outcome":"verdict","verdict":"resolved"}\n' "$today" "$R" "$resolved_sha"
++  printf '{"night":"%s","item":"s3","repo":"%s","branch":"nightshift/squashed","sha":"%s","outcome":"shipped","summary":"Fix squashed"}\n' "$today" "$R" "$squashed_sha"
++  printf '{"night":"%s","item":"s3","repo":"%s","branch":"nightshift/squashed","sha":"%s","outcome":"verdict","verdict":"merged"}\n' "$today" "$R" "$squashed_sha"
+   printf '{"night":"2020-01-01","item":"s2","repo":"%s","branch":"nightshift/old-resolved","sha":"%s","outcome":"shipped","summary":"Old fix resolved"}\n' "$R" "$resolved_sha"
+   printf '{"night":"2020-01-02","item":"s2","repo":"%s","branch":"nightshift/old-resolved","sha":"%s","outcome":"verdict","verdict":"resolved"}\n' "$R" "$resolved_sha"
+   printf '{"night":"%s","item":"i3","repo":"%s","branch":null,"sha":null,"outcome":"finding","summary":"Finding three"}\n' "$today" "$R"
+@@ -120,6 +134,7 @@ if grep -q 'Old fix resolved' <<<"$out"; then
+   echo "an old branch settled as resolved was listed as open" >&2; echo "$out" >&2; exit 1
+ fi
+ expect "nightshift/resolved on origin was resolved; deleting it needs the curator"
++expect "nightshift/squashed on origin was merged (by patch, not ancestry); deleting it needs the curator"
+ expect "repo: 1 stash entries"
+ if grep -q 'nightshift/open on origin' <<<"$out"; then
+   echo "an open branch was reported as clutter" >&2; exit 1

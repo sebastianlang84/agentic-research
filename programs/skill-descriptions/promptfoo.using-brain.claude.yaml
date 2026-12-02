@@ -1,0 +1,40 @@
+description: using-brain trigger routing on Claude Code
+sharing: false
+
+prompts:
+  - '{{request}}'
+
+x-output-schema: &outputSchema
+  type: json_schema
+  schema:
+    type: object
+    required: [answer, brain_used, concept_paths]
+    additionalProperties: false
+    properties:
+      answer: { type: string }
+      brain_used: { type: boolean }
+      concept_paths:
+        type: array
+        items: { type: string }
+
+providers:
+  - id: anthropic:claude-agent-sdk
+    label: claude-sonnet-4-6-medium
+    config:
+      apiKeyRequired: false
+      model: claude-sonnet-4-6
+      effort: medium
+      working_dir: ./fixtures/using-brain
+      additional_directories:
+        - ~/.agents/brain
+      setting_sources: ['user']
+      skills: ['using-brain']
+      custom_allowed_tools: ['Read', 'Grep', 'Glob']
+      max_budget_usd: 0.25
+      max_turns: 8
+      output_format: *outputSchema
+
+evaluateOptions:
+  maxConcurrency: 1
+
+tests: file://generate-using-brain-tests.cjs

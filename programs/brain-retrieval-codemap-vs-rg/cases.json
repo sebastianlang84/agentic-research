@@ -1,0 +1,150 @@
+{
+  "program": "brain-retrieval-codemap-vs-rg",
+  "version": 1,
+  "frozenAt": "2026-08-24T22:30:00+02:00",
+  "status": "frozen-before-first-run",
+  "k": 5,
+  "candidateLimit": 20,
+  "cases": [
+    {
+      "id": "exact_git_add_all_nested_worktrees",
+      "class": "exact",
+      "question": "Wo steht die Regel, git add -A nicht in einem Repo mit verschachtelten Worktrees zu verwenden?",
+      "expectedPaths": ["preferences/task-chip-lifecycle.md"],
+      "rgTerms": ["git add -A", "nested worktrees"]
+    },
+    {
+      "id": "exact_attested_computation_type",
+      "class": "exact",
+      "question": "Welche Brain-Datei definiert den Typ Attested Computation?",
+      "expectedPaths": ["type-vocabulary.md"],
+      "rgTerms": ["Attested Computation", "closed type vocabulary"]
+    },
+    {
+      "id": "exact_nightshift_code_review_plugin",
+      "class": "exact",
+      "question": "Was wurde für Nightshift über das /code-review-Plugin entschieden?",
+      "expectedPaths": ["repos/nightshift/code-review-plugin-verdict.md"],
+      "rgTerms": ["/code-review", "nightshift"]
+    },
+    {
+      "id": "exact_ast_grep_alias",
+      "class": "exact",
+      "question": "Wo steht, dass der sg-Alias für ast-grep nicht mehr verwendet werden soll?",
+      "expectedPaths": ["preferences/structural-search-first.md"],
+      "rgTerms": ["sg", "deprecated", "ast-grep"]
+    },
+    {
+      "id": "exact_brain_lock_command",
+      "class": "exact",
+      "question": "Wo ist der brain-lock.py-acquire-Ablauf für parallele Schreibzugriffe beschrieben?",
+      "expectedPaths": ["preferences/parallel-agents-git.md"],
+      "rgTerms": ["brain-lock.py acquire", "lock"]
+    },
+    {
+      "id": "semantic_unchecked_claims",
+      "class": "semantic",
+      "question": "Was soll ein Agent tun, wenn er eine wichtige Behauptung nicht live geprüft hat?",
+      "expectedPaths": ["preferences/never-assert-unchecked.md"],
+      "rgTerms": ["not checked", "assert"]
+    },
+    {
+      "id": "semantic_report_result_not_process",
+      "class": "semantic",
+      "question": "Wie verhindern wir, dass ein Agent nur seine Arbeitsschritte aufzählt statt das Ergebnis zu nennen?",
+      "expectedPaths": ["preferences/say-the-outcome.md"],
+      "rgTerms": ["outcome", "what you did"]
+    },
+    {
+      "id": "semantic_long_run_detached",
+      "class": "semantic",
+      "question": "Soll ein stundenlanger Job in der interaktiven Agentensitzung weiterlaufen?",
+      "expectedPaths": ["preferences/long-work-runs-detached.md"],
+      "rgTerms": ["long work", "detached"]
+    },
+    {
+      "id": "semantic_stale_reference_data",
+      "class": "semantic",
+      "question": "Welches wiederkehrende Problem lässt nicht mehr gepflegte Referenzwerte weiterhin wie aktuelle Daten aussehen?",
+      "expectedPaths": ["patterns/abandoned-reference-data-looks-current.md"],
+      "rgTerms": ["abandoned reference data", "looks current"]
+    },
+    {
+      "id": "semantic_unused_measurement",
+      "class": "semantic",
+      "question": "Was ist falsch an einem Qualitätsreport, den kein nachgelagerter Prozess liest oder erzwingt?",
+      "expectedPaths": ["patterns/measurement-artifact-without-consumer.md"],
+      "rgTerms": ["measurement artifact", "consumer"]
+    },
+    {
+      "id": "relationship_review_silence",
+      "class": "relationship",
+      "question": "Warum ist fehlendes neues Reviewer-Feedback kein ausreichendes Ende einer Review-Schleife?",
+      "expectedPaths": ["methods/review-silence-is-not-a-stop-criterion.md"],
+      "rgTerms": ["quiet reviewer", "stop criterion"]
+    },
+    {
+      "id": "relationship_skill_vs_brain",
+      "class": "relationship",
+      "question": "Wo ist festgelegt, was der Brain-Skill ausführt und was die Wissensbasis dauerhaft speichert?",
+      "expectedPaths": ["decisions/skill-executes-brain-remembers.md"],
+      "rgTerms": ["skill executes", "Brain remembers"]
+    },
+    {
+      "id": "relationship_no_ontology_reversal",
+      "class": "relationship",
+      "question": "Warum führen wir noch keine Domain-Ontologie ein, und welche Evidenz könnte diese Entscheidung ändern?",
+      "expectedPaths": ["decisions/no-formal-ontology.md"],
+      "rgTerms": ["domain ontology", "retrieval evaluation"]
+    },
+    {
+      "id": "relationship_benchmark_claim",
+      "class": "relationship",
+      "question": "Wie beeinflusst die Wahl der Vergleichsgruppe, was ein Experiment überhaupt behaupten darf?",
+      "expectedPaths": ["methods/the-benchmark-is-the-claim.md"],
+      "rgTerms": ["benchmark", "comparison group", "claim"]
+    },
+    {
+      "id": "relationship_market_digest_selection_boundary",
+      "class": "relationship",
+      "question": "Wo muss Market Digest verhindern, dass eine nicht ausgewählte Story trotzdem beim Writer landet?",
+      "expectedPaths": ["repos/market-digest/selection-must-be-enforced-before-writer.md"],
+      "rgTerms": ["selection", "before the writer", "selected story"]
+    },
+    {
+      "id": "architecture_build_use_brain",
+      "class": "architecture",
+      "question": "Wie baut und benutzt man das Brain, einschließlich Retrieval, Vertrauen und Weiterentwicklung?",
+      "expectedPaths": ["brain-architecture.md"],
+      "rgTerms": ["How the Brain works", "retrieval", "trust"]
+    },
+    {
+      "id": "architecture_durable_memory_goal",
+      "class": "architecture",
+      "question": "Welches Ziel beschreibt langlebiges strukturiertes Gedächtnis bei möglichst kleiner geladener Kontextmenge?",
+      "expectedPaths": ["goals/durable-memory-efficient-retrieval.md"],
+      "rgTerms": ["durable memory", "efficient retrieval", "context"]
+    },
+    {
+      "id": "architecture_closed_schema",
+      "class": "architecture",
+      "question": "Welche Wissensarten und Pflichtfelder sind für einzelne Brain-Konzepte erlaubt?",
+      "expectedPaths": ["type-vocabulary.md"],
+      "rgTerms": ["closed type vocabulary", "required fields", "type"]
+    },
+    {
+      "id": "architecture_public_vs_internal_memory",
+      "class": "architecture",
+      "question": "Wie trennt Market Digest die öffentliche Ausgabe von der internen, langfristigen Thesis-Erinnerung?",
+      "expectedPaths": ["repos/market-digest/one-public-market-digest.md"],
+      "rgTerms": ["public letter", "internal thesis memory"]
+    },
+    {
+      "id": "architecture_autonomy_goal_tensions",
+      "class": "architecture",
+      "question": "Welche vier Eigenschaften soll autonome LLM-Arbeit gleichzeitig erfüllen?",
+      "expectedPaths": ["goals/autonomous-llm-value.md"],
+      "rgTerms": ["reliably", "harmlessly", "efficiently", "autonomous"]
+    }
+  ]
+}

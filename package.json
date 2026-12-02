@@ -1,0 +1,32 @@
+{
+  "name": "agentic-research",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Controlled experiments and evaluation harnesses for LLM coding agents.",
+  "scripts": {
+    "run:brain-llm-baseline": "node --experimental-strip-types harnesses/brain-llm-language-ab/run.ts --arm baseline",
+    "run:brain-agentic": "node --experimental-strip-types harnesses/brain-agentic-baseline/run.ts",
+    "reprocess:brain-agentic": "node --experimental-strip-types harnesses/brain-agentic-baseline/reprocess.ts",
+    "judge:brain-llm-baseline": "node --experimental-strip-types harnesses/brain-llm-language-ab/judge.ts",
+    "summarize:brain-llm-baseline": "node --experimental-strip-types harnesses/brain-llm-language-ab/summarize.ts",
+    "summarize:brain-llm-overhead": "node --experimental-strip-types harnesses/brain-llm-language-ab/summarize-overhead.ts",
+    "make:brain-llm-null-runs": "node --experimental-strip-types harnesses/brain-llm-language-ab/make-null-runs.ts",
+    "summarize:brain-llm-null": "node --experimental-strip-types harnesses/brain-llm-language-ab/summarize-null.ts",
+    "validate:brain-llm-language": "node --experimental-strip-types harnesses/brain-llm-language-ab/validate.ts programs/brain-llm-language-ab/cases.json",
+    "validate:brain-llm-v3": "node --experimental-strip-types harnesses/brain-llm-language-ab/validate.ts programs/brain-llm-representation-v3/cases.json",
+    "validate:brain-llm-v3-visible": "node --experimental-strip-types harnesses/brain-llm-language-ab/validate.ts programs/brain-llm-representation-v3/visible-cases.json",
+    "validate:brain-llm-v3-sealed": "node programs/brain-llm-representation-v3/sealed/validate.mjs ~/dev/brain",
+    "score:brain-retrieval": "node --experimental-strip-types harnesses/brain-retrieval-ab/run.ts programs/brain-retrieval-codemap-vs-rg/cases.json",
+    "score:brain-sqlite-baseline": "node --experimental-strip-types harnesses/brain-sqlite-projection/run.ts programs/brain-sqlite-projection/cases.json",
+    "score:tool-calls": "node --experimental-strip-types harnesses/pi-tool-call-eval/run.ts",
+    "score:memory-retrieval": "node --experimental-strip-types harnesses/memory-retrieval-quality/run.ts programs/memory-retrieval-quality/cases.json",
+    "make-pi-commands": "node --experimental-strip-types harnesses/pi-tool-call-eval/make-pi-commands.ts",
+    "collect:brain-real-use": "node --experimental-strip-types harnesses/brain-real-use-retrieval/collect.ts",
+    "test": "node --experimental-strip-types --test harnesses/**/*.test.ts"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "license": "MIT"
+}

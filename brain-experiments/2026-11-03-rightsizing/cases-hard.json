@@ -1,0 +1,17 @@
+{
+ "_comment": "Added 2026-11-03 for the diagnosing-bugs target (a bug whose cause is not visible from the symptom). Frozen before its first run. Validated 2026-11-03: the hidden test fails 3/3 at base, passes 3/3 at the reference fix; the base suite (without the flaky latency gate tests/semantic-quality.test.ts) is green, 268 tests.",
+ "cases": [
+  {
+   "id": "H1",
+   "kind": "hard-bugfix",
+   "repo": "codemap",
+   "base": "fb85e96",
+   "reference_fix": "aabb399",
+   "hidden_tests": ["tests/cli.test.ts"],
+   "primary_cmd": "node --experimental-strip-types --test tests/cli.test.ts",
+   "guardrail_cmd": "ls tests/*.test.ts | grep -v semantic-quality | xargs node --experimental-strip-types --test",
+   "base_suite": "268 tests, 0 fail (latency gate excluded)",
+   "prompt": "When the output of `codemap context <file> --json` is large (a few hundred KB) and stdout is a pipe whose reader is slow, the reader sometimes receives truncated output that is not valid JSON, although the command exits 0. Small outputs, and output written to a terminal or a file, are fine.\n\nFind the cause and fix it. The complete output must arrive intact, and the exit code must stay what it is today.\n\nWork only inside this repository. When you are done, say so."
+  }
+ ]
+}

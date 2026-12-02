@@ -1,0 +1,63 @@
+{
+  "program": "memory-retrieval-quality",
+  "version": 1,
+  "cases": [
+    {
+      "id": "handoff_repo_lookup_includes_session_scoped_match",
+      "prompt": "check memory handoff",
+      "context": {
+        "cwd": "~/dev/autoresearch",
+        "projectId": "autoresearch",
+        "repoPath": "~/dev/autoresearch",
+        "sessionId": "new-session"
+      },
+      "fixtureMemories": [
+        {
+          "id": "expected-wasti-research-handoff",
+          "kind": "handoff",
+          "scope": "session",
+          "sessionId": "old-session",
+          "projectId": "autoresearch",
+          "repoPath": "~/dev/autoresearch",
+          "title": "Handoff: Improve Pi memory reliability through wasti-research benchmarks instead of addin",
+          "summary": "Continue in ~/dev/wasti-research and add memory-retrieval-quality benchmarks for pi-memory handoff/preference retrieval."
+        }
+      ],
+      "expected": {
+        "mustRetrieveIds": ["expected-wasti-research-handoff"],
+        "mustNotMissBecauseOfScope": true,
+        "maxRank": 3
+      }
+    },
+    {
+      "id": "git_shorthand_retrieves_identity_and_approval_preferences",
+      "prompt": "commit n push",
+      "context": {
+        "cwd": "~/dev/wasti-research",
+        "projectId": "wasti-research",
+        "repoPath": "~/dev/wasti-research",
+        "sessionId": "new-session"
+      },
+      "fixtureMemories": [
+        {
+          "id": "expected-git-approval",
+          "kind": "preference",
+          "scope": "global",
+          "title": "Git mutations require explicit approval",
+          "summary": "Without explicit user approval, run only read-only Git commands; do not commit, push, merge, rebase, checkout, reset, stash, pull, tag, or similar mutating commands."
+        },
+        {
+          "id": "expected-never-invent-author",
+          "kind": "preference",
+          "scope": "global",
+          "title": "Never invent Git commit author identity",
+          "summary": "Before committing, check repo-local git config, recent commits, or memory; do not invent an author identity."
+        }
+      ],
+      "expected": {
+        "mustRetrieveIds": ["expected-git-approval", "expected-never-invent-author"],
+        "maxRank": 5
+      }
+    }
+  ]
+}
