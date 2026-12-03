@@ -98,9 +98,9 @@
 <li><b>Review question over repetition.</b> An implant test on Market Digest analyses used gpt-6.1-sol as reviewer. A brief that named observed defect kinds and ended with a consistency question found 12.3 instead of 10 of 16 planted defects. It cost about 9 instead of 1 false alarm per review. An easier implant set was found completely and measured nothing [1]. This ceiling warning shaped both stages here.</li>
 <li><b>Root cause over instances.</b> For a root-cause question, the framing carried the result, not the model [2].</li>
 <li><b>Silence is not a stop criterion.</b> A quiet reviewer does not prove the work is free of defects [3].</li>
-<li><b>Separate evaluator.</b> Anthropic reports that tuning a standalone evaluator to be sceptical is "far more tractable" than making a generator critical of its own work; the report rests on practitioner observation, without an ablation of the evaluator [5]. LLM judges anchor on confident closing language: across five judges and five prompt strategies none exceeded an AUROC of 0.65 on tau2-bench, and they reached only 0.54 on AppWorld [6]. Both sources were found through our literature note [7] and checked against the originals. Our scorers therefore see only the reports, not their origin.</li>
+<li><b>Separate evaluator.</b> Anthropic reports that tuning a standalone evaluator to be sceptical is "far more tractable" than making a generator critical of its own work; the report rests on practitioner observation, without an ablation of the evaluator [4]. LLM judges anchor on confident closing language: across five judges and five prompt strategies none exceeded an AUROC of 0.65 on tau2-bench, and they reached only 0.54 on AppWorld [5]. Both sources were found through our literature note [6] and checked against the originals. Our scorers therefore see only the reports, not their origin.</li>
 </ul>
-<p>A pilot study of 283 older review runs from our nightshift pipeline could not answer the model question [4]. In those runs the reviewer varied together with time, author, repository and gate. There were no pairs and no ground truth. This work therefore measures with controlled cases, following the plan in [8], section C.</p>
+<p>A pilot study of 283 older review runs from our nightshift pipeline could not answer the model question [7]. In those runs the reviewer varied together with time, author, repository and gate. There were no pairs and no ground truth. This work therefore measures with controlled cases, following the plan in [8], section C.</p>
 
 <h2 class="sec">3 Method</h2>
 
@@ -238,22 +238,25 @@
 <li>Otherwise the result reads "no difference shown", not "no effect".</li>
 </ul>
 
+<h3>3.5 Deviations from the plan</h3>
+<p>Stage 2 departed from the plan [11] as follows:</p>
+<ul>
+<li><b>Size.</b> The plan named six cases with two repetitions each. The pre-screen left four cases, so we ran three repetitions to keep the block at about 50 runs.</li>
+<li><b>Headroom.</b> The headroom test uses 12 runs per case. It counts a case when not every run scores a full hit and not every run scores zero.</li>
+<li><b>Rule readings.</b> The plan fixed two repetitions and the r1–r2 spread "of the same cell". With a third repetition and two cells per comparison, the rule admits nine readings (Table 2). Taking differences over three repetitions but the spread over r1 and r2 only, and requiring the spread of both cells, are choices made after the runs, not part of the plan. We did not choose one reading in advance, so we report all nine: GPT Sol trails fresh Opus in 7 of 9, fresh Fable leads fresh Opus in 4 of 9, and the self-review leads fresh Opus in 2 of 9 (Section 4.2).</li>
+<li><b>Post-hoc additions.</b> The per-case reading, the md-05 sensitivity reading and the combination analysis below were added after the results were known. They are marked as such.</li>
+<li><b>Pooled effect in the result file.</b> The result file also holds a model effect of 0.104. The stage-1 script computes it by pooling both Opus cells against Fable; it has no meaning for stage 2.</li>
+</ul>
+
 <h2 class="sec">4 Results</h2>
 
 <h3>4.1 Stage 1: ceiling</h3>
-<p>Every one of the 60 runs found every defect planted in its case [13], in every cell and every repetition. The two scorers agreed on all 80 judgements of planted defects, and a hand check of ten judgements confirmed the hits.</p>
+<p>Every one of the 60 runs found every defect planted in its case [12], in every cell and every repetition. The two scorers agreed on all 80 judgements of planted defects, and a hand check of ten judgements confirmed the hits.</p>
 <p>No planted defect had headroom, so stage 1 supports no claim about context, question or model. One-line defects in small diffs were too easy. The author arm also could not show an advantage, because no defect needed knowledge outside the diff.</p>
 
 <h3>4.2 Stage 2: natural defects</h3>
 <p><b>Execution.</b> All 48 runs completed. No run failed, and every report ended with the completion marker.</p>
-<p><b>Deviations from the plan [12]:</b></p>
-<ul>
-<li><b>Size.</b> The plan named six cases with two repetitions each. The pre-screen left four cases, so we ran three repetitions to keep the block at about 50 runs.</li>
-<li><b>Headroom.</b> The headroom test uses 12 runs per case. It counts a case when not every run scores a full hit and not every run scores zero.</li>
-<li><b>Rule readings.</b> The plan fixed two repetitions and the r1–r2 spread "of the same cell". With a third repetition and two cells per comparison, the rule admits nine readings (Table 2). We did not choose one in advance, so we report all nine.</li>
-<li><b>Post-hoc additions.</b> The per-case reading, the md-05 sensitivity reading and the combination analysis below were added after the results were known. They are marked as such.</li>
-<li><b>Pooled effect in the result file.</b> The result file also holds a model effect of 0.104. The stage-1 script computes it by pooling both Opus cells against Fable; it has no meaning for stage 2.</li>
-</ul>
+<p><b>Deviations.</b> The changes to the plan are listed in Section 3.5.</p>
 <p><b>Scoring.</b> The two model-blind scorers agreed on 47 of 48 judgements of the known defects; the one disagreement is md-05, self-review r1, half against full hit. Every case had headroom. md-03 qualifies only through half hits, since no run scored a full hit there. A hand check of five reports confirmed that the scores follow the scorers' reading of the rule:</p>
 <ul>
 <li>two GPT Sol reports;</li>
@@ -525,7 +528,7 @@
 <p>The stage-2 cases, the stage-1 cases B and C, the raw runs, the blind scores, the keys and the result files contain source code from private repositories. They stay in the private working repository and are not public.</p>
 
 <h2>Contributions</h2>
-<p>Contributor roles follow the CRediT taxonomy [11].</p>
+<p>Contributor roles follow the CRediT taxonomy [13].</p>
 <ul>
 <li><b>Sebastian:</b> Conceptualization (research question and the use of natural defects), Resources (compute and model subscriptions), Supervision (approval of each stage and of the run budget), Writing – review (reporting requirements for this paper).</li>
 <li><b>Claude Opus 5.5, lead research session:</b> Methodology, Software (run, blinding and evaluation scripts; figures), Investigation (all review runs), Data curation, Formal analysis, Visualization, Writing – original draft and revision, Project administration.</li>
@@ -542,16 +545,16 @@
 <li>"Review question over repetition," Brain concept, <code>~/.agents/brain/methods/review-question-over-repetition.md</code>, 2026. Internal, not public.</li>
 <li>"Root cause over instances," Brain concept, <code>~/.agents/brain/methods/root-cause-over-instances.md</code>, 2026. Internal, not public.</li>
 <li>"Review silence is not a stop criterion," Brain concept, <code>~/.agents/brain/methods/review-silence-is-not-a-stop-criterion.md</code>, 2026. Internal, not public.</li>
-<li>"Pilot study: older review runs," research note, <code>~/dev/research/review/alte-pruefläufe-2026-12-02.md</code>, Dec. 2026. Internal, not public.</li>
 <li>P. Rajasekaran, "Harness design for long-running application development," <i>Anthropic Engineering Blog</i>, Mar. 24, 2026. [Online]. Available: https://www.anthropic.com/engineering/harness-design-long-running-apps</li>
 <li>L. Advani, "From confident closing to silent failure: Characterizing false success in LLM agents," in <i>FAGEN Workshop at ICML 2026</i>, Jun. 2026, arXiv:2606.09863. [Online]. Available: https://arxiv.org/abs/2606.09863</li>
-<li>"Literature extension 2026-12," research note, <code>studies/2026-11-prompt-context-literature/literatur-2026-12-erweiterung.md</code> in <code>agentic-research</code>, Dec. 2026.</li>
+<li>"Literature extension 2026-12," research note, <code>studies/2026-11-prompt-context-literature/literatur-2026-12-erweiterung.md</code> in <code>agentic-research</code>, Dec. 2026. [Online]. Available: https://github.com/sebastianlang84/agentic-research/blob/main/studies/2026-11-prompt-context-literature/literatur-2026-12-erweiterung.md</li>
+<li>"Pilot study: older review runs," research note, <code>~/dev/research/review/alte-pruefläufe-2026-12-02.md</code>, Dec. 2026. Internal, not public.</li>
 <li>"Plan draft," research note, section C, <code>~/dev/research/plan-entwurf.md</code>, Dec. 2026. Internal, not public.</li>
 <li>"Review reference: Frame the question," using-harnesses skill, <code>~/.agents/skills/using-harnesses/references/review.md</code>, 2026. Internal, not public.</li>
 <li>Market Digest, source repository (read only), <code>~/dev/market-digest</code>; commits listed in <code>review/faelle2/pflanzungen.md</code>. Internal, not public.</li>
-<li><i>CRediT, Contributor Roles Taxonomy</i>, ANSI/NISO Z39.104-2022, 2022.</li>
-<li>"Review research plan and log," <code>studies/2026-12-review-context-vs-model/plan.md</code> in <code>agentic-research</code>, Dec. 2026.</li>
+<li>"Review research plan and log," <code>studies/2026-12-review-context-vs-model/plan.md</code> in <code>agentic-research</code>, Dec. 2026. [Online]. Available: https://github.com/sebastianlang84/agentic-research/blob/main/studies/2026-12-review-context-vs-model/plan.md</li>
 <li>"Evaluation of stage 1," <code>~/dev/research/review/auswertung-2026-12-02.md</code>, Dec. 2026. Internal, not public.</li>
+<li><i>CRediT, Contributor Roles Taxonomy</i>, ANSI/NISO Z39.104-2022, 2022.</li>
 </ol>
 
 </main>
