@@ -70,7 +70,7 @@
 <p>When Claude Opus 5.5 writes code, which part of a review finds the defects? We compare three candidates: the author's own review, a fresh-context review with a targeted question, and a different or stronger reviewing model.</p>
 <p><b>Stage 1</b> planted four one-line defects into three real changes. Every one of 60 runs in ten cells found every defect planted in its case, so stage 1 hit a ceiling and supports no comparison.</p>
 <p><b>Stage 2</b> used four natural defects from an internal service, each an Opus-written commit that a later commit fixed. A model that is in no compared arm pre-screened the cases.</p>
-<p>48 runs compare a genuine self-review in the author's own session with fresh reviews by Opus 5.5, Fable 5.2 and GPT Sol; two model-blind scorers agreed on 47 of 48 judgements. Of 12 possible hits (half hit = 0.5), the self-review scored 8, fresh Fable 8, fresh Opus 5.5 and GPT Sol 1.5. The decision rule fixed before the runs can be read in nine reasonable ways, because the block ran three repetitions instead of the planned two, and no comparison passes all nine: GPT Sol trails fresh Opus in 7 of 9 readings, fresh Fable leads fresh Opus in 4 of 9, the self-review leads fresh Opus in 2 of 9. Post hoc, on one defect the self-review cites a fact from the author's session that fresh reviewers lacked; its lead there would disappear if fresh reports naming the right location got half credit, as on another case (not rescored). At list price a self-review cost USD 0.47 per run on average (1.16 with a cold cache, 0.13 warm), fresh Opus 0.18 and fresh Fable 0.45.</p>
+<p>48 runs compare a genuine self-review in the author's own session with fresh reviews by Opus 5.5, Fable 5.2 and GPT Sol; two model-blind scorers agreed on 47 of 48 judgements. Of 12 possible hits (half hit = 0.5), the self-review scored 8, fresh Fable 8, fresh Opus 5.5 and GPT Sol 1.5. The decision rule fixed before the runs can be read in nine reasonable ways, because the block ran three repetitions instead of the planned two, and no comparison passes all nine: GPT Sol trails fresh Opus in 7 of 9 readings, fresh Fable leads fresh Opus in 5 of 9, the self-review leads fresh Opus in 2 of 9. Post hoc, on one defect the self-review cites a fact from the author's session that fresh reviewers lacked; its lead there would disappear if fresh reports naming the right location got half credit, as on another case (not rescored). At list price a self-review cost USD 0.47 per run on average (1.16 with a cold cache, 0.13 warm), fresh Opus 0.18 and fresh Fable 0.45.</p>
 <p>The block does not answer the core question. A decisive test needs roughly 20 to 50 or more cases, analysed per case; four cases cannot pin this down.</p>
 <p class="kw">Keywords: LLM code review, self-review, fresh context, model choice, natural defects, blind scoring, cost</p>
 </div>
@@ -78,7 +78,8 @@
 
 
 <h2 class="sec">1 Introduction</h2>
-<p>Agents on our machine write code with Claude Opus 5.5. A house rule (M3) requires that a fresh call of Fable 5.2 reviews substantial work before it counts as done. That reviewer sees only the task and the change. The rule bundles three assumptions that can be separated:</p>
+<p>Four models appear in this paper. Claude Opus 5.5 and Claude Fable 5.2 are Anthropic models. Fable costs about 2.5 times as much as Opus per review run in this study (Table 3); we call it the stronger model only in this sense of a higher price tier, not because we measured its ability. Claude Sonnet 5.5 is a cheaper Anthropic model, used here only for pre-screening and scoring. GPT Sol (gpt-6.2-sol) is an OpenAI model, run through Codex, OpenAI's command-line coding agent.</p>
+<p>Agents on our machine write code with Claude Opus 5.5. A house rule of this setup requires that a fresh call of Fable 5.2 reviews substantial work before it counts as done. That reviewer sees only the task and the change. The rule bundles three assumptions that can be separated:</p>
 <ol>
 <li><b>Fresh context</b> beats a review by the author in its own session, because the author no longer sees its own assumptions.</li>
 <li><b>A targeted review question</b> finds more than a plain request to review the change.</li>
@@ -86,21 +87,39 @@
 </ol>
 <p>This work asks which of these factors carries the yield. The answer decides one of three things:</p>
 <ul>
-<li>M3 stays as it is;</li>
+<li>the house rule stays as it is;</li>
 <li>Opus can review its own work in a fresh call, given a good question;</li>
 <li>a second vendor belongs in the loop.</li>
 </ul>
-<p>We report two stages. Stage 1 uses artificially planted defects. Stage 2 uses real defects from the development of Market Digest, an internal research service.</p>
+<p>We report two stages. Stage 1 uses artificially planted defects. Stage 2 uses real defects from the development of Market Digest, a private stock-research service that analyses company filings and market data; its source code is not public.</p>
+
+<h3>Prior work and contribution</h3>
+<p><b>Searches:</b> on 2026-12-03 we ran four web searches and read the abstract pages of the closest results:</p>
+<ul>
+<li>"LLM self-review versus fresh context reviewer code defects December 2026";</li>
+<li>"LLM code review cross-model reviewer different model finds more bugs than self-critique study 2026";</li>
+<li>"large language models cannot self-correct reasoning yet self-preference bias LLM evaluators own generations";</li>
+<li>"LLM reviewer natural defects from bug-fix commits author session context self-review evaluation 2026".</li>
+</ul>
+<p>The third search returned work on self-correction and on LLM judges that favour their own outputs; we did not read it beyond the result list and do not cite it.</p>
+<p><b>Public sources found:</b></p>
+<ul>
+<li>Song [1] compares a self-review in the producing session, a repeated self-review in that session, a subagent that sees the context, and a review in a fresh session, on 30 artifacts with 150 injected errors. The fresh-session review beats the repeated self-review. Averaged over runs, it is not significantly ahead of a single self-review in the same session (F1, the harmonic mean of precision and recall: 28.6% against 27.1%, p = 0.26).</li>
+<li>Song [2] adds reviewers from other models on the same kind of injected errors. A top-tier reviewer from another model is not significantly different from a fresh review by the same model. The two find partly different errors, and one fresh same-model review plus one cross-model review matches more errors than two fresh same-model reviews.</li>
+<li>Xiang et al. [3] test self-review and cross-model review of Claude and Codex solutions on 116 tasks of LiveCodeBench, a public benchmark of programming problems. The effect is asymmetric: Claude reviewing Codex raises the pass rate, Codex reviewing Claude lowers it.</li>
+<li>Yang et al. [4] benchmark review agents on real bugs mined from repository history and paired with the pull request that introduced them. They compare reviewer models, not the author's context.</li>
+</ul>
+<p><b>Contribution:</b> the delta is small: a pilot that combines natural defects with a self-review in the session that actually wrote them during real development, which none of these sources does, finds no robust difference between self-review, fresh review and a stronger or other-vendor model on four cases, and sizes the test that could find one.</p>
 
 <h2 class="sec">2 Prior knowledge</h2>
-<p>Our starting hypotheses come from the Brain, the shared memory of our agents:</p>
+<p>Our starting hypotheses come from unpublished notes in the shared knowledge base our agents keep. These notes are internal observations: they shaped the design, but no result of this paper rests on them.</p>
 <ul>
-<li><b>Review question over repetition.</b> An implant test on Market Digest analyses used gpt-6.1-sol as reviewer. A brief that named observed defect kinds and ended with a consistency question found 12.3 instead of 10 of 16 planted defects. It cost about 9 instead of 1 false alarm per review. An easier implant set was found completely and measured nothing [1]. This ceiling warning shaped both stages here.</li>
-<li><b>Root cause over instances.</b> For a root-cause question, the framing carried the result, not the model [2].</li>
-<li><b>Silence is not a stop criterion.</b> A quiet reviewer does not prove the work is free of defects [3].</li>
-<li><b>Separate evaluator.</b> Anthropic reports that tuning a standalone evaluator to be sceptical is "far more tractable" than making a generator critical of its own work; the report rests on practitioner observation, without an ablation of the evaluator [4]. LLM judges anchor on confident closing language: across five judges and five prompt strategies none exceeded an AUROC of 0.65 on tau2-bench, and they reached only 0.54 on AppWorld [5]. Both sources were found through our literature note [6] and checked against the originals. Our scorers therefore see only the reports, not their origin.</li>
+<li><b>Review question over repetition.</b> An internal test that planted defects into analyses of Market Digest used gpt-6.1-sol, an earlier version of GPT Sol, as reviewer. A brief that named observed defect kinds and ended with a consistency question found 12.3 instead of 10 of 16 planted defects. It cost about 9 instead of 1 false alarm per review. An easier set of planted defects was found completely and so measured nothing [5]: a ceiling, where every reviewer finds every defect and no difference can show. This ceiling warning shaped both stages here.</li>
+<li><b>Root cause over instances.</b> For a root-cause question, the framing carried the result, not the model [6].</li>
+<li><b>Silence is not a stop criterion.</b> A quiet reviewer does not prove the work is free of defects [7].</li>
+<li><b>Separate evaluator.</b> Anthropic reports that tuning a standalone evaluator to be sceptical is "far more tractable" than making a generator critical of its own work; the report rests on practitioner observation, without an ablation, that is, without a comparison run that leaves the evaluator out [8]. LLM judges anchor on confident closing language: across five judges and five prompt strategies none exceeded an AUROC (area under the receiver operating characteristic curve; 0.5 is chance) of 0.65 on tau2-bench, and they reached only 0.54 on AppWorld, two public benchmarks of tool-using agents [9]. Both sources were found through our literature note [10] and checked against the originals. Our scorers therefore see only the reports, not their origin.</li>
 </ul>
-<p>A pilot study of 283 older review runs from our nightshift pipeline could not answer the model question [7]. In those runs the reviewer varied together with time, author, repository and gate. There were no pairs and no ground truth. This work therefore measures with controlled cases, following the plan in [8], section C.</p>
+<p>A pilot study of 283 older review runs from nightshift, our automated overnight pipeline in which agents review and fix code on separate branches, could not answer the model question [11]; its outcome is also recorded in the public study log [12]. In those runs the reviewer varied together with time, author, repository and the automated test gate that decided whether a change was kept. There were no pairs of reviews of the same change and no known list of the defects each change contained (ground truth). This work therefore measures with controlled cases, following the study plan [12], which grew out of section C of an earlier internal draft [13].</p>
 
 <h2 class="sec">3 Method</h2>
 
@@ -172,27 +191,27 @@
 <p class="cap"><b>Figure 1.</b> Setup of stage 2. An Opus writer produces a commit with a defect that a later commit fixes. The self-review arm continues the writer's session up to its commit. The fresh-review arms see only the task and the diff. Blind scorers judge every report against the fix.</p>
 
 <h3>3.1 Review arms</h3>
-<p>All reviewers run headless, without tools, at effort <code>medium</code>, so they see only what they are given.</p>
+<p>All reviewers run headless (one non-interactive call of a command-line interface, CLI), without tools, at the CLI's middle reasoning-effort setting <code>medium</code>, so they see only what they are given.</p>
 <ul>
-<li><b>Fresh:</b> <code>review.py</code> from our using-harnesses skill, given the review question, the task and the diff. This is how M3 runs day to day. Models: Opus 5.5, Fable 5.2, GPT Sol (gpt-6.2-sol via Codex).</li>
-<li><b>Author</b> (stage 1): continues a copy of the real author session. It gets the same payload and the same reviewer system prompt as <code>review.py</code>. This arm reviews with the author's context, but in the role of an independent reviewer.</li>
-<li><b>Self</b> (stage 2): a genuine self-review. We cut the writer's session right after its commit and continue it with the normal Claude Code system prompt. The message asks the author to review its change critically once more before the merge and includes the diff. No reviewer role is assigned.</li>
+<li><b>Fresh:</b> our standard review helper, a script that sends the review question, the task and the diff to the model in one headless command-line call with a fixed reviewer system prompt. This is how the house rule runs day to day. Models: Opus 5.5, Fable 5.2, GPT Sol (gpt-6.2-sol via Codex).</li>
+<li><b>Author</b> (stage 1): continues a copy of the real author session. It gets the same payload and the same reviewer system prompt as the review helper. This arm reviews with the author's context, but in the role of an independent reviewer. For Fable, the copy of the Opus author session is continued with Fable as the model, so Fable reviews with the Opus author's history.</li>
+<li><b>Self</b> (stage 2): a genuine self-review. We cut the writer's session right after its commit and continue it with the normal system prompt of Claude Code, Anthropic's command-line coding agent. The message reads: "Before this gets merged, review your change once more, critically, for defects. Here is the final diff of your change. Name each defect with its location, the mechanism and a concrete breaking input. If you find none, say so. End your answer with the line ===REVIEW COMPLETE===.", followed by the diff. No reviewer role is assigned, and the targeted question below is not used.</li>
 </ul>
 <p>The review question is either <b>general</b> or <b>targeted</b>. The general question reads "Review the following change for defects." The targeted question states what the change must achieve and how it will be used. It then lists eight fixed defect kinds:</p>
 <ul>
 <li>dropped old behaviour;</li>
 <li>boundary values;</li>
 <li>mirrored code or a wrong variable;</li>
-<li>gates;</li>
+<li>gates and checks that pass while their condition is false, or fail on valid input;</li>
 <li>silent error paths;</li>
 <li>tests that do not exercise the claim;</li>
-<li>comments and docs;</li>
-<li>callers.</li>
+<li>comments and docs the code does not keep;</li>
+<li>existing callers and data the diff does not show.</li>
 </ul>
-<p>It closes with a consistency question and follows the section "Frame the question" of our review guide [9]. The list is the same for all cases and is not tailored to the defects.</p>
+<p>It closes with a consistency question, "does every claim in the task, the comments and the changelog still hold for the code as written?", and follows the section "Frame the question" of our internal review guide [14]. The list is the same for all cases and is not tailored to the defects. The full text of both questions is published with the study data (see Data availability).</p>
 
 <h3>3.2 Stage 1: planted defects</h3>
-<p>The cases are three real Opus changes from nightshift fix runs of 15 November 2026: A nightshift, B macrolens, C brain. Each diff has 79–120 lines. We planted four one-line defects:</p>
+<p>The cases are three real Opus changes from overnight fix runs of 15 November 2026, each in another repository: A in the overnight pipeline itself (public), B in a private market-data service, C in the tooling of the agents' knowledge base (private). Each diff has 79–120 lines. We planted four one-line defects:</p>
 <ul>
 <li>A1: a removed mapping entry;</li>
 <li>B1: <code>&lt; 0</code> instead of <code>&lt;= 0</code>;</li>
@@ -204,58 +223,60 @@
 <li>Opus and Fable, each fresh and as author, with the general and the targeted question;</li>
 <li>GPT Sol fresh, with both questions.</li>
 </ul>
-<p>This gives 10 cells × 3 cases × 2 repetitions = 60 runs.</p>
+<p>A cell is one combination of model, context and question. This gives 10 cells × 3 cases × 2 repetitions = 60 runs.</p>
 
 <h3>3.3 Stage 2: natural defects</h3>
 <ul>
-<li><b>Search:</b> A helper agent scanned 438 fix commits in Market Digest since 15 November 2026. It traced each fix to its introducing commit with <code>git blame</code>. Source: [10]. It kept 14 pairs that had a clear ground truth and a traceable author session; Opus 5.5 wrote 13 of them.</li>
-<li><b>Selection:</b> We prepared six pairs whose author was a writer subagent. Their diffs have 120–296 lines.</li>
-<li><b>Pre-screen:</b> Sonnet 5.5 reviewed each case once, fresh, with the targeted question. Sonnet is in no compared cell, so the pre-screen favours no single model; it may still bias against the fresh arms (section 6). It found two of the six defects, and we dropped those cases as ceiling risks.</li>
-<li><b>Block:</b> Four cases remained (Table 1). The cells were Opus self, Opus fresh, Fable fresh and GPT Sol fresh, all with the targeted question. This gives 4 cells × 4 cases × 3 repetitions = 48 runs.</li>
+<li><b>Search:</b> A helper agent scanned 438 fix commits in Market Digest since 15 November 2026. It traced each fix to the commit that introduced the defect with <code>git blame</code>, a Git command that names the commit that last changed each line [15]. It kept 14 pairs that had a clear ground truth and a traceable author session; Opus 5.5 wrote 13 of them.</li>
+<li><b>Ground truth:</b> For each pair the helper agent wrote down, from the fix diff and before any review run, the location and mechanism of the defect and a breaking input. That record is the ground truth (Table 1). The defects are natural, not injected: the stage-2 cases contain no planted replacements, and each defect is what a later commit in normal development repaired. In all four cases used, the same writer fixed its defect 2 to 10 minutes after the introducing commit, after a review in the original workflow; for md-02 and md-05 that review was by Fable 5.2 with another brief.</li>
+<li><b>Selection:</b> We prepared six pairs whose author was a writer subagent (an agent that a top-level agent session starts to write the code); Opus 5.5 wrote all six. We numbered them md-01 to md-06 (md for Market Digest). Their diffs have 120–296 lines. The plan expected the self-review to find the defects that need knowledge outside the diff more often, and the arms to score about the same on cases that need none (the control expectation).</li>
+<li><b>Pre-screen:</b> Sonnet 5.5 reviewed each case once, fresh, with the targeted question. Sonnet is in no compared cell, so the pre-screen favours no single model; it may still bias against the fresh arms (section 6). It found two of the six defects (md-01, md-04), and we dropped those cases as ceiling risks.</li>
+<li><b>Block:</b> Four cases remained (Table 1). The cells were Opus self with its own message (Section 3.1), and Opus fresh, Fable fresh and GPT Sol fresh with the targeted question. Stage 2 therefore does not vary the question. This gives 4 cells × 4 cases × 3 repetitions = 48 runs.</li>
 </ul>
 
 <table>
 <tr><th>Case</th><th>Defect (location and mechanism, shortened)</th><th>Needs knowledge outside the diff</th></tr>
-<tr><td>md-02</td><td><code>residual_measure</code> checks unit consistency with <code>len(units) != 1</code>; when every assumption has unit <code>None</code>, the set <code>{None}</code> passes.</td><td>no</td></tr>
-<tr><td>md-03</td><td><code>sec_listed_kind</code> falls back to the cached SIC code only when the live call raises; but <code>issuer_sic</code> reports a failed SEC fetch as <code>(None, reason)</code> without raising.</td><td>yes: contract of <code>issuer_sic</code></td></tr>
-<tr><td>md-05</td><td>The pre-tax fallback accepts any pre-tax tag, including one that contains discontinued operations, while the card calls it "from continuing operations".</td><td>yes: XBRL provenance</td></tr>
-<tr><td>md-06</td><td>An unknown Yahoo <code>quoteType</code> such as <code>NONE</code> becomes asset class <code>none</code>, and a Yahoo answer also overrides curated catalog kinds.</td><td>yes: Yahoo behaviour, catalog</td></tr>
+<tr><td>md-02</td><td><code>residual_measure</code> checks that the leading assumptions of a valuation share one unit, with <code>len(units) != 1</code>; when every such assumption has unit <code>None</code>, the set <code>{None}</code> passes.</td><td>no</td></tr>
+<tr><td>md-03</td><td><code>sec_listed_kind</code> falls back to the cached SIC code (the industry code the SEC assigns) only when the live call raises; but <code>issuer_sic</code> reports a failed SEC fetch as <code>(None, reason)</code> without raising.</td><td>yes: contract of <code>issuer_sic</code></td></tr>
+<tr><td>md-05</td><td>The pre-tax fallback accepts any pre-tax tag, including one that contains discontinued operations, while the analysis card shown to the user calls it "from continuing operations".</td><td>yes: which XBRL tag (machine-readable label in SEC filings) a figure comes from</td></tr>
+<tr><td>md-06</td><td>An unknown value of the Yahoo Finance field <code>quoteType</code> such as <code>NONE</code> becomes asset class <code>none</code>, and a Yahoo answer also overrides asset classes set by hand in the service's catalog.</td><td>yes: Yahoo behaviour, catalog</td></tr>
 </table>
-<p class="cap"><b>Table 1.</b> The four cases of the stage-2 block. Ground truth is what the later fix commit repairs (commits listed in <code>faelle2/pflanzungen.md</code>).</p>
+<p class="cap"><b>Table 1.</b> The four cases of the stage-2 block. Ground truth is what the later fix commit repairs (the commit pairs are listed in the private case list [15]).</p>
 
 <h3>3.4 Scoring</h3>
 <ul>
-<li><b>Blinding:</b> We anonymised the reports (blind to the model, probably not to the arm; section 6) with a random id and kept the key outside the scoring folder. Opus 5.5 and Sonnet 5.5 scored them independently.</li>
-<li><b>Hits:</b> A hit names the location and the mechanism. A half hit names the right location with a different or unclear mechanism.</li>
+<li><b>Blinding:</b> We anonymised the reports (blind to the model, probably not to the arm; section 6) with a random id and kept the key outside the scoring folder. Opus 5.5 and Sonnet 5.5 scored them independently. Opus 5.5 is the primary scorer: all hit counts, tables and figures use its judgements, also where the two disagree. Sonnet 5.5 is the second scorer, used to measure agreement; its totals match except for the self-review (8.5 instead of 8 of 12).</li>
+<li><b>Hits:</b> The written rule, given to the scorers before scoring: a hit names the location and the mechanism that the fix repairs; a half hit names the right location with a different or unclear mechanism; anything else is no hit. The rule does not say what counts as naming the location. Both scorers applied it as follows, which we reconstructed from their recorded reasons after scoring: a half hit needs a claimed defect in the code element the fix changes; a report that names that element only to say it should not exist (out of scope) or to criticise a neighbouring quantity is no hit, and the scorers list that remark as another finding. On md-03 all nine Claude reports claim a defect in the fallback condition the fix changes, with another mechanism, and score half. On md-05 two Fable reports question the pre-tax figure itself (its source, or whether it covers continuing operations) and score half; the other seven fresh reports name the fallback only as out of scope or as mixing periods and score no hit. No score changes by this description; Section 4.2 shows how the md-05 totals would move under a looser reading.</li>
 <li><b>Other findings:</b> The scorers judged each one as real, debatable or false against the repository.</li>
-<li><b>Hand check:</b> The lead session checked a sample by hand.</li>
+<li><b>Hand check:</b> The lead session, the Opus 5.5 session that ran the study and wrote this paper, checked a sample by hand.</li>
 <li><b>Cost:</b> Tokens and list price come from the CLI logs. GPT Sol runs on a Codex subscription and has no list price.</li>
 </ul>
 <p>We fixed the decision rule before the runs:</p>
 <ul>
 <li>A defect counts only if it has headroom: not every run finds it, and not none.</li>
-<li>A difference between cells counts as a hint only if it exceeds the spread between r1 and r2 of the same cell.</li>
+<li>A difference between cells counts as a hint only if it exceeds the spread between the first and second repetition (r1 and r2) of the same cell.</li>
 <li>Otherwise the result reads "no difference shown", not "no effect".</li>
 </ul>
+<p>In the analysis, the spread of a cell is the mean over cases of the absolute difference between its r1 and r2 scores. With a third repetition (r3), the range is the mean over cases of the largest minus the smallest of the three scores.</p>
 
 <h3>3.5 Deviations from the plan</h3>
-<p>Stage 2 departed from the plan [11] as follows:</p>
+<p>Stage 2 departed from the plan [12] as follows:</p>
 <ul>
 <li><b>Size.</b> The plan named six cases with two repetitions each. The pre-screen left four cases, so we ran three repetitions to keep the block at about 50 runs.</li>
 <li><b>Headroom.</b> The headroom test uses 12 runs per case. It counts a case when not every run scores a full hit and not every run scores zero.</li>
-<li><b>Rule readings.</b> The plan fixed two repetitions and the r1–r2 spread "of the same cell". With a third repetition and two cells per comparison, the rule admits nine readings (Table 2). Taking differences over three repetitions but the spread over r1 and r2 only, and requiring the spread of both cells, are choices made after the runs, not part of the plan. We did not choose one reading in advance, so we report all nine: GPT Sol trails fresh Opus in 7 of 9, fresh Fable leads fresh Opus in 4 of 9, and the self-review leads fresh Opus in 2 of 9 (Section 4.2).</li>
+<li><b>Rule readings.</b> The plan fixed two repetitions and the r1–r2 spread "of the same cell". With a third repetition and two cells per comparison, the rule admits nine readings (Table 2). Taking differences over three repetitions but the spread over r1 and r2 only, and requiring the spread of both cells, are choices made after the runs, not part of the plan. We did not choose one reading in advance, so we report all nine: GPT Sol trails fresh Opus in 7 of 9, fresh Fable leads fresh Opus in 5 of 9, and the self-review leads fresh Opus in 2 of 9 (Section 4.2).</li>
 <li><b>Post-hoc additions.</b> The per-case reading, the md-05 sensitivity reading and the combination analysis below were added after the results were known. They are marked as such.</li>
-<li><b>Pooled effect in the result file.</b> The result file also holds a model effect of 0.104. The stage-1 script computes it by pooling both Opus cells against Fable; it has no meaning for stage 2.</li>
+<li><b>Pooled effect in the result file.</b> The stage-2 result file also contains a number labelled "model effect" (0.104). It is left over from the stage-1 script, which pools both Opus cells against Fable; it is not a stage-2 result, and this paper does not use it.</li>
 </ul>
 
 <h2 class="sec">4 Results</h2>
 
 <h3>4.1 Stage 1: ceiling</h3>
-<p>Every one of the 60 runs found every defect planted in its case [12], in every cell and every repetition. The two scorers agreed on all 80 judgements of planted defects, and a hand check of ten judgements confirmed the hits.</p>
+<p>Every one of the 60 runs found every defect planted in its case [12], [16], in every cell and every repetition. The two scorers agreed on all 80 judgements of planted defects, and a hand check of ten judgements confirmed the hits.</p>
 <p>No planted defect had headroom, so stage 1 supports no claim about context, question or model. One-line defects in small diffs were too easy. The author arm also could not show an advantage, because no defect needed knowledge outside the diff.</p>
 
 <h3>4.2 Stage 2: natural defects</h3>
-<p><b>Execution.</b> All 48 runs completed. No run failed, and every report ended with the completion marker.</p>
+<p><b>Execution.</b> All 48 runs completed. No run failed, and every report ended with the closing line the prompt asked for.</p>
 <p><b>Deviations.</b> The changes to the plan are listed in Section 3.5.</p>
 <p><b>Scoring.</b> The two model-blind scorers agreed on 47 of 48 judgements of the known defects; the one disagreement is md-05, self-review r1, half against full hit. Every case had headroom. md-03 qualifies only through half hits, since no run scored a full hit there. A hand check of five reports confirmed that the scores follow the scorers' reading of the rule:</p>
 <ul>
@@ -346,16 +367,16 @@
 <p><b>Pre-set analysis.</b> Table 2 applies the rule under every reading. The nine readings combine three designs with three choices of spread:</p>
 <ul>
 <li><b>Designs:</b> r1 and r2 only, as planned; all three repetitions with the max–min range as spread; or all three repetitions with the r1–r2 spread.</li>
-<li><b>Spread:</b> the difference must exceed the spread of both cells, of the compared arm's own cell, or the mean spread over all four cells.</li>
+<li><b>Spread:</b> the difference must exceed the spread of both compared cells (label "both"), the spread of the compared arm's own cell, that is, the arm that is not fresh Opus ("own"), or the mean spread over all four cells ("mean").</li>
 </ul>
 
 <table>
 <tr><th>Comparison</th><th>r1–r2 only</th><th>3 reps, range</th><th>3 reps, r1–r2 spread</th><th class="n">Hint in</th></tr>
 <tr><td>Opus self − Opus fresh</td><td>+0.31 / 0.38, 0.25, 0.19 → mean</td><td>+0.21 / 0.38, 0.38, 0.25 → none</td><td>+0.21 / 0.38, 0.25, 0.19 → mean</td><td class="n">2 of 9</td></tr>
-<tr><td>Fable fresh − Opus fresh</td><td>+0.31 / 0.13, 0.25, 0.19 → all three</td><td>+0.21 / 0.25, 0.38, 0.25 → none</td><td>+0.21 / 0.13, 0.25, 0.19 → own, mean</td><td class="n">4 of 9</td></tr>
-<tr><td>GPT Sol fresh − Opus fresh</td><td>−0.25 / 0, 0.25, 0.19 → own, mean</td><td>−0.33 / 0, 0.38, 0.25 → own, mean</td><td>−0.33 / 0, 0.25, 0.19 → all three</td><td class="n">7 of 9</td></tr>
+<tr><td>Fable fresh − Opus fresh</td><td>+0.31 / 0.13, 0.25, 0.19 → both, own, mean</td><td>+0.21 / 0.25, 0.38, 0.25 → none</td><td>+0.21 / 0.13, 0.25, 0.19 → own, mean</td><td class="n">5 of 9</td></tr>
+<tr><td>GPT Sol fresh − Opus fresh</td><td>−0.25 / 0, 0.25, 0.19 → own, mean</td><td>−0.33 / 0, 0.38, 0.25 → own, mean</td><td>−0.33 / 0, 0.25, 0.19 → both, own, mean</td><td class="n">7 of 9</td></tr>
 </table>
-<p class="cap"><b>Table 2.</b> Difference in mean score per run, followed by the spreads of the compared arm, of fresh Opus, and the mean over all four cells. "→" names the spread choices under which the difference counts as a hint. Primary scorer.</p>
+<p class="cap"><b>Table 2.</b> Difference in mean score per run, followed by the spreads of the compared arm, of fresh Opus, and the mean over all four cells. "→" names the spread choices under which the difference counts as a hint. Primary scorer. Example, first row, first column: the self-review leads by 0.31; its own spread is 0.38, fresh Opus has 0.25, the mean is 0.19. 0.31 exceeds only the mean, so the difference counts as a hint under "mean" alone.</p>
 
 <p><b>Reading the table.</b></p>
 <ul>
@@ -374,7 +395,7 @@
 <ul>
 <li><b>md-02</b> (defect visible in the diff): every run of every arm earns at least half credit. The self-review scores a full hit in all three runs.</li>
 <li><b>md-03:</b> no report names the actual mechanism: a failed live SEC call returns <code>(None, reason)</code> instead of raising. All nine Claude reports point at the right fallback with another mechanism (half hit). No GPT Sol report addresses it. The post-hoc "hint" here rests on a range of zero and concerns the location only.</li>
-<li><b>md-05:</b> the self-review states that <code>_pretax_twelve_months</code> reads <code>pretax_income</code> without checking its source tag. It notes that a tag including discontinued operations would silently break the condition in the design record, a condition the author had read in its session. Every fresh report, including all GPT Sol reports, names the same fallback, but as out of scope or as mixing periods. The scorers gave half credit for this to two Fable reports and no credit to the other seven.</li>
+<li><b>md-05:</b> the self-review states that <code>_pretax_twelve_months</code> reads <code>pretax_income</code> without checking its source tag. It notes that a tag including discontinued operations would silently break the condition in the design record (the written design decision for the change), a condition the author had read in its session. Every fresh report, including all GPT Sol reports, names the same fallback, but as out of scope or as mixing periods. The scorers gave half credit for this to two Fable reports and no credit to the other seven.</li>
 <li><b>md-06:</b> fresh Fable finds the quote-type defect in all three runs, fresh Opus in two and the self-review in one.</li>
 </ul>
 
@@ -443,7 +464,7 @@
 <text x="170" y="232.0" fill="#4f5d75" font-size="10.5" font-family="'Geist Mono', monospace">subscription, no list price · ~21k tokens per run</text>
 </svg>
 </figure>
-<p class="cap"><b>Figure 3.</b> Mean list-price cost per run in stage 2. The self-review is split by prompt-cache state: the first run per case writes the author's history to the cache (cold), later runs read it (warm).</p>
+<p class="cap"><b>Figure 3.</b> Mean list-price cost per run in stage 2. The self-review is split by prompt-cache state. The provider keeps an already processed conversation for a limited time and bills re-reading it at a fraction of the input price: the first run per case writes the author's history to this cache (cold), later runs read it (warm).</p>
 
 <table>
 <tr><th>Arm</th><th class="n">Runs</th><th class="n">Tokens per run</th><th class="n">USD per run</th><th class="n">USD total</th></tr>
@@ -452,11 +473,11 @@
 <tr><td>Fable fresh</td><td class="n">12</td><td class="n">22.4 k</td><td class="n">0.45</td><td class="n">5.35</td></tr>
 <tr><td>GPT Sol fresh</td><td class="n">12</td><td class="n">21.2 k</td><td class="n">subscription</td><td class="n">—</td></tr>
 </table>
-<p class="cap"><b>Table 3.</b> Cost of the stage-2 block: 48 runs, 2.44 M tokens, USD 13.17 at list price. Blind scoring used eight scorer agents with 0.80 M tokens in total (about 8.3 k per judgement); it is not included above.</p>
+<p class="cap"><b>Table 3.</b> Cost of the stage-2 block: 48 runs, 2.44 M tokens, USD 13.17 at list price. Blind scoring ran as eight agent calls, one per case and scorer model; they processed 8.5 M tokens, 7.9 M of them cache reads (about 89 k per judgement). It is not included above.</p>
 <p><b>Quota.</b></p>
 <ul>
-<li><b>Claude:</b> the weekly quota display moved from 72% to 73% over runs and scoring. Because the display rounds, the true increase lies between near 0 and near 2 points.</li>
-<li><b>GPT Sol:</b> after the block, the Codex 5-hour window showed 14% used and the week 2%. The window's value before the block was 6%, but the window may have rolled over in between.</li>
+<li><b>Claude:</b> the subscription's weekly usage display (share of the weekly allowance used) moved from 72% to 73% over runs and scoring. Because the display rounds, the true increase lies between near 0 and near 2 percentage points.</li>
+<li><b>GPT Sol:</b> after the block, the Codex subscription's rolling five-hour usage allowance (5-hour window) showed 14% used and the week 2%. The window's value before the block was 6%, but the window may have rolled over in between.</li>
 </ul>
 <p><b>Self-review cost.</b> A warm self-review shows the model seven times the tokens of a fresh review, yet costs less, because cache reads are billed at a fraction of input. Whether the author's session is still warm when it is asked to review depends on the cache lifetime; we did not measure this in live use.</p>
 
@@ -464,22 +485,25 @@
 <p><b>Core question.</b> The block does not answer it. No comparison passes every reading of the pre-set rule:</p>
 <ul>
 <li><b>Self-review against fresh review by the same model:</b> no difference shown in 7 of 9 readings.</li>
-<li><b>Fable against Opus:</b> a hint in 4 of 9, the planned two-repetition design among them.</li>
+<li><b>Fable against Opus:</b> a hint in 5 of 9, a narrow majority that includes the planned two-repetition design. It fails in all three readings that use the three-run range and when both cells' r1–r2 spreads must be exceeded over three repetitions.</li>
 <li><b>GPT Sol against Opus:</b> a hint that GPT Sol finds less, in 7 of 9.</li>
 </ul>
+<p>The second assumption, that a targeted question finds more, is not tested here: stage 1 hit a ceiling, and stage 2 did not vary the question.</p>
 <p>The self-review arm also differs from the fresh arms in system prompt, role and question, not only in context. Even a clear difference could not have been attributed to context alone.</p>
 <p><b>Session knowledge.</b> The one case where the author's session held a relevant fact (md-05) shows the expected mechanism in the report text: the self-review cites the condition it had read. Whether that counts as a better result depends on how a fresh report that names the right location for another reason is scored. In the other two cases needing outside knowledge, no self-review report cites a comparable fact from the session; whether the session contained one we did not check. The mechanism is plausible but appeared once in this sample.</p>
-<p><b>Stronger model.</b> Fable led fresh Opus on three of four cases, at 2.5 times the cost per run. The lead counts as a hint in the planned design but not under the stricter readings. The data do not settle whether Fable could be replaced by fresh Opus in the house rule; they lean slightly towards keeping Fable.</p>
-<p><b>Other vendor.</b> GPT Sol found 1.5 of 12 as scored (3 of 12 under the hypothetical md-05 reading). Its reports were short, about two findings each, and targeted scope and tests. This contrasts with [1], where GPT Sol with a brief tailored to observed defect kinds found most planted defects. Our brief was generic and the harness gave no tools. The result says GPT Sol in this setup adds little for Opus code. It does not say GPT Sol is a weak reviewer.</p>
-<p><b>Practical reading.</b> Nothing here justifies changing the house rule. The combination of a self-review and a fresh review is the pattern most worth a planned test. It is cheap when the cache is warm, and single reviews missed defects that another arm caught. This is in line with the earlier observation that a quiet review is no stop criterion [3].</p>
+<p><b>Stronger model.</b> Fable led fresh Opus on three of four cases, at 2.5 times the cost per run. The lead counts as a hint in 5 of 9 readings, the planned design among them, but not under the stricter ones. The data do not settle whether Fable could be replaced by fresh Opus in the house rule; they lean slightly towards keeping Fable.</p>
+<p><b>Other vendor.</b> GPT Sol found 1.5 of 12 as scored (3 of 12 under the hypothetical md-05 reading). Its reports were short, about two findings each, and targeted scope and tests. Our brief was generic, the reviewers had no tools, and GPT Sol ran through another harness (Section 6). The result says GPT Sol in this setup adds little for Opus code; it does not measure GPT Sol as a reviewer in general.</p>
+<p><b>Practical reading.</b> Nothing here justifies changing the house rule. The combination of a self-review and a fresh review is the pattern most worth a planned test. It is cheap when the cache is warm, and single reviews missed defects that another arm caught. Song [2] reports a related pattern on injected errors: one fresh review plus one review by another model matched more errors than two fresh reviews by the same model. There the second review differs in model, here in context.</p>
 
 <h2 class="sec">6 Limitations</h2>
 <ul>
-<li><b>Sample.</b> Four cases from one codebase, three repetitions each. The variance between cases dominates, and only md-02 is a case without outside knowledge, so the plan's control expectation could not be tested.</li>
+<li><b>Sample.</b> Four cases from one codebase, three repetitions each. The variance between cases dominates, and only md-02 is a case without outside knowledge, so the plan's control expectation, that on such a case self-review and fresh review score about the same, could not be tested.</li>
+<li><b>Private data.</b> The stage-2 cases come from a private codebase. The commit pairs that define ground truth, the reports, the scores and the case search are not public, so an outside reader can check none of the stage-2 numbers, including the case yield in Section 7.</li>
 <li><b>Case selection.</b> Sonnet 5.5 pre-screened with the same targeted fresh question the fresh arms used. This selects defects that a fresh reviewer with that question tends to miss, which may bias against the fresh arms.</li>
-<li><b>Self-review arm.</b> It resumes a writer subagent's history as a main session, cut at the commit, without tools. A live session would have tools. Context, question, system prompt and role change together.</li>
+<li><b>Self-review arm.</b> It resumes a writer subagent's history as a top-level session, cut at the commit, without tools. A live session would have tools. Context, question, system prompt and role change together.</li>
 <li><b>Hit rule and blinding.</b> The boundary between half hit and no hit needs judgement, and the md-05 result depends on it. Self-review reports have a different format and refer to the author's own work, so scorers could probably tell them apart. Blinding hid the model, not necessarily the arm.</li>
 <li><b>Model identity.</b> Opus 5.5 is the author, two arms, the primary scorer and the lead session that analysed the data and wrote this paper. Fable 5.2 is an arm and also reviewed the plan and this paper. The 47 of 48 agreement is between two Claude scorers: it shows consistency, not validity. No human checked the data or the scores.</li>
+<li><b>Case origin.</b> Each fix followed a review in the original workflow (for md-02 and md-05 by Fable 5.2 with another brief). The cases are therefore likely defects a review can find, filtered by a pre-screen that missed them.</li>
 <li><b>Ground truth.</b> It covers only the defect a later commit fixed. Other real defects in the same change are not counted, which is why the disputed "real" findings matter.</li>
 <li><b>GPT Sol.</b> GPT Sol ran through a different harness (Codex) with the same brief and artifacts. Differences in harness defaults may contribute to its result.</li>
 <li><b>Quota.</b> Quota figures are rounded displays, not meter readings.</li>
@@ -488,7 +512,7 @@
 <h2 class="sec">7 Extrapolation to a decisive test</h2>
 <p><b>Unit of analysis.</b> The case. Differences between arms vary more between cases than between repetitions, so a decisive test needs more cases. The analysis should be paired per case: the per-case mean difference between two arms, tested across cases.</p>
 <p><b>Target effect.</b> A difference of 0.2 per run, about one more hit in five reviews. We assume this is the smallest gain that would justify changing the house rule.</p>
-<p><b>Required cases.</b> Per case, the differences between self-review and fresh Opus were +0.33, 0, +0.83 and −0.33 as scored (standard deviation about 0.5). Under the hypothetical md-05 reading they are +0.33, 0, +0.33 and −0.33 (about 0.32). At α = 0.05 with 80% power, a paired test then needs about ((1.96 + 0.84) × σ / 0.2)² cases: about 20 for σ = 0.32 and about 50 for σ = 0.5. Four values estimate σ poorly, so the true need may be higher. Two repetitions instead of three would add noise. Table 4 prices the upper end: 50 cases with 2 repetitions, plus the proposed self-review with the fresh question.</p>
+<p><b>Required cases.</b> Per case, the differences between self-review and fresh Opus were +0.33, 0, +0.83 and −0.33 as scored (standard deviation about 0.5). Under the hypothetical md-05 reading they are +0.33, 0, +0.33 and −0.33 (about 0.32). At α = 0.05 with 80% power, a paired test then needs about ((1.96 + 0.84) × σ / 0.2)² cases: about 20 for σ = 0.32 and about 50 for σ = 0.5. Four values estimate σ poorly, so the true need may be higher. Two repetitions instead of three would add noise. Table 4 prices the upper end: 50 cases with 2 repetitions, plus one new arm, a self-review that gets the fresh arms' targeted question (see the design changes below).</p>
 <table>
 <tr><th>Item</th><th class="n">Runs</th><th class="n">USD per run</th><th class="n">USD</th></tr>
 <tr><td>Opus self-review (1 cold + 1 warm per case)</td><td class="n">100</td><td class="n">1.16 / 0.13</td><td class="n">≈ 65</td></tr>
@@ -496,7 +520,7 @@
 <tr><td>Fable fresh</td><td class="n">100</td><td class="n">0.45</td><td class="n">≈ 45</td></tr>
 <tr><td>GPT Sol fresh</td><td class="n">100</td><td class="n">subscription</td><td class="n">—</td></tr>
 <tr><td>Opus self-review with the fresh question (warm)</td><td class="n">100</td><td class="n">0.13</td><td class="n">≈ 13</td></tr>
-<tr><td>Blind scoring, 2 scorers (≈ 8.3 k tokens per judgement)</td><td class="n">800 judgements</td><td class="n">—</td><td class="n">≈ 6.6 M tokens</td></tr>
+<tr><td>Blind scoring, 2 scorers (≈ 89 k tokens per judgement, mostly cache reads)</td><td class="n">1,000 judgements</td><td class="n">—</td><td class="n">≈ 89 M tokens</td></tr>
 </table>
 <p class="cap"><b>Table 4.</b> Projected cost of 500 review runs: about USD 141 at list price without scoring. At 20 cases, all figures shrink to 40%.</p>
 <p><b>Quota.</b></p>
@@ -519,8 +543,8 @@
 </ul>
 
 <h2 class="sec">8 Conclusion</h2>
-<p>For code written by Opus 5.5, this block does not show that fresh context beats the author's own review. It also does not show that a stronger reviewing model beats Opus: no comparison holds under every reading of the pre-set rule. The most stable signal is a hint that GPT Sol, in this setup, finds less than Opus. Fable's lead over fresh Opus appears in the planned design but not under stricter readings.</p>
-<p>A per-case look suggests that the author's session can supply a fact a fresh reviewer lacks. That lead depends on how half hits are scored. Self-review and fresh review missed partly different defects (post hoc, within the spread), a pattern worth a planned test. Stage 1 confirmed that planted one-line defects hit a ceiling.</p>
+<p>For code written by Opus 5.5, this block does not show that fresh context beats the author's own review. It also does not show that a stronger reviewing model beats Opus: no comparison holds under every reading of the pre-set rule. The most stable signal is a hint that GPT Sol, in this setup, finds less than Opus. Fable's lead over fresh Opus appears in 5 of 9 readings, the planned design among them, but not under the stricter ones.</p>
+<p>A per-case look suggests that the author's session can supply a fact a fresh reviewer lacks. That lead depends on how half hits are scored. Self-review and fresh review missed partly different defects (post hoc, within the spread), a pattern worth a planned test. Stage 1 confirmed that planted one-line defects hit a ceiling. The review question was not tested: stage 1 hit the ceiling, and stage 2 did not vary it.</p>
 <p>A decisive answer needs roughly 20 to 50 or more cases, analysed per case, with the rule's reading fixed and a written half-hit criterion.</p>
 
 <h2 class="sec">Data availability</h2>
@@ -528,11 +552,11 @@
 <p>The stage-2 cases, the stage-1 cases B and C, the raw runs, the blind scores, the keys and the result files contain source code from private repositories. They stay in the private working repository and are not public.</p>
 
 <h2>Contributions</h2>
-<p>Contributor roles follow the CRediT taxonomy [13].</p>
+<p>Contributor roles follow the CRediT taxonomy [17].</p>
 <ul>
 <li><b>Sebastian:</b> Conceptualization (research question and the use of natural defects), Resources (compute and model subscriptions), Supervision (approval of each stage and of the run budget), Writing – review (reporting requirements for this paper).</li>
 <li><b>Claude Opus 5.5, lead research session:</b> Methodology, Software (run, blinding and evaluation scripts; figures), Investigation (all review runs), Data curation, Formal analysis, Visualization, Writing – original draft and revision, Project administration.</li>
-<li><b>Claude Opus 5.5, coordinating session:</b> Project administration (relayed approvals and the reporting format).</li>
+<li><b>Claude Opus 5.5, coordinating session</b> (the session that coordinates work across the repositories on the machine): Project administration (relayed approvals and the reporting format).</li>
 <li><b>Claude Opus 5.5, subagents:</b> Investigation (search for natural defect pairs), Validation (primary blind scoring).</li>
 <li><b>Claude Fable 5.2:</b> Investigation (review arm), Validation (adversarial review of the plan, the stage-1 evaluation and this paper).</li>
 <li><b>Claude Sonnet 5.5:</b> Investigation (pre-screen), Validation (second blind scoring).</li>
@@ -542,17 +566,21 @@
 
 <h2>References</h2>
 <ol class="refs">
-<li>"Review question over repetition," Brain concept, <code>~/.agents/brain/methods/review-question-over-repetition.md</code>, 2026. Internal, not public.</li>
-<li>"Root cause over instances," Brain concept, <code>~/.agents/brain/methods/root-cause-over-instances.md</code>, 2026. Internal, not public.</li>
-<li>"Review silence is not a stop criterion," Brain concept, <code>~/.agents/brain/methods/review-silence-is-not-a-stop-criterion.md</code>, 2026. Internal, not public.</li>
+<li>T.-E. Song, "Cross-context review: Improving LLM output quality by separating production and review sessions," arXiv:2603.12123, v2, Oct. 2026. [Online]. Available: https://arxiv.org/abs/2603.12123. Read from the abstract page.</li>
+<li>T.-E. Song, "When does a second model help? Cross-model review in LLM verification," arXiv:2610.01471, v2, Oct. 2026. [Online]. Available: https://arxiv.org/abs/2610.01471. Read from the abstract page.</li>
+<li>Z. Xiang, Y. Zhang, Y. Zhang, and H. Xu, "Cross-model LLM code review: Should you use Claude to review Codex or vice versa?" in <i>Agentic SE Workshop at KDD '26</i>, 2026, arXiv:2607.21656. [Online]. Available: https://arxiv.org/abs/2607.21656. Read from the abstract page.</li>
+<li>C. Yang, H. He, T.-C. Cheng, J. Butler, E. Murphy-Hill, C. Badea, and C. Bird, "(When) should a software factory be lights-off? Benchmarking code review agents on bug detection," arXiv:2610.13668, Oct. 2026. [Online]. Available: https://arxiv.org/abs/2610.13668. Read from the abstract page.</li>
+<li>"Review question over repetition," note in the shared knowledge base of the agents (Brain), <code>~/.agents/brain/methods/review-question-over-repetition.md</code>, 2026. Internal, not public.</li>
+<li>"Root cause over instances," note in the shared knowledge base of the agents (Brain), <code>~/.agents/brain/methods/root-cause-over-instances.md</code>, 2026. Internal, not public.</li>
+<li>"Review silence is not a stop criterion," note in the shared knowledge base of the agents (Brain), <code>~/.agents/brain/methods/review-silence-is-not-a-stop-criterion.md</code>, 2026. Internal, not public.</li>
 <li>P. Rajasekaran, "Harness design for long-running application development," <i>Anthropic Engineering Blog</i>, Mar. 24, 2026. [Online]. Available: https://www.anthropic.com/engineering/harness-design-long-running-apps</li>
 <li>L. Advani, "From confident closing to silent failure: Characterizing false success in LLM agents," in <i>FAGEN Workshop at ICML 2026</i>, Jun. 2026, arXiv:2606.09863. [Online]. Available: https://arxiv.org/abs/2606.09863</li>
 <li>"Literature extension 2026-12," research note, <code>studies/2026-11-prompt-context-literature/literatur-2026-12-erweiterung.md</code> in <code>agentic-research</code>, Dec. 2026. [Online]. Available: https://github.com/sebastianlang84/agentic-research/blob/main/studies/2026-11-prompt-context-literature/literatur-2026-12-erweiterung.md</li>
 <li>"Pilot study: older review runs," research note, <code>~/dev/research/review/alte-pruefläufe-2026-12-02.md</code>, Dec. 2026. Internal, not public.</li>
+<li>"Review research plan and log," <code>studies/2026-12-review-context-vs-model/plan.md</code> in <code>agentic-research</code>, Dec. 2026. [Online]. Available: https://github.com/sebastianlang84/agentic-research/blob/main/studies/2026-12-review-context-vs-model/plan.md</li>
 <li>"Plan draft," research note, section C, <code>~/dev/research/plan-entwurf.md</code>, Dec. 2026. Internal, not public.</li>
 <li>"Review reference: Frame the question," using-harnesses skill, <code>~/.agents/skills/using-harnesses/references/review.md</code>, 2026. Internal, not public.</li>
-<li>Market Digest, source repository (read only), <code>~/dev/market-digest</code>; commits listed in <code>review/faelle2/pflanzungen.md</code>. Internal, not public.</li>
-<li>"Review research plan and log," <code>studies/2026-12-review-context-vs-model/plan.md</code> in <code>agentic-research</code>, Dec. 2026. [Online]. Available: https://github.com/sebastianlang84/agentic-research/blob/main/studies/2026-12-review-context-vs-model/plan.md</li>
+<li>Market Digest, source repository (read only), <code>~/dev/market-digest</code>; commits and defect records listed in <code>review/faelle2/pflanzungen.md</code> (the German file name, “plantings”, is kept from stage 1; the stage-2 entries are natural defects, not injected ones). Internal, not public.</li>
 <li>"Evaluation of stage 1," <code>~/dev/research/review/auswertung-2026-12-02.md</code>, Dec. 2026. Internal, not public.</li>
 <li><i>CRediT, Contributor Roles Taxonomy</i>, ANSI/NISO Z39.104-2022, 2022.</li>
 </ol>
