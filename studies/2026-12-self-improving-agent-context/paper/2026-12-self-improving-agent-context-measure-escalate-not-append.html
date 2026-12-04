@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Measure, Escalate, Don't Append: A Closed Loop for Self-Improving Agent Instructions</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 20mm 18mm 22mm 18mm; }
+  :root { --paper:#ffffff; --ink:#2d3142; --muted:#4f5d75; --soft:#5a6580; --accent:#bf4520; --rule:rgba(45,49,66,0.15); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif;
+         font-size: 10.5pt; line-height: 1.45; }
+  main { max-width: 172mm; margin: 0 auto; padding: 12mm 0; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 24pt; line-height: 1.12; margin: 0 0 4mm; letter-spacing: -0.01em; }
+  .sub { font-family: 'Geist', sans-serif; font-size: 9pt; color: var(--muted); margin-bottom: 6mm; line-height: 1.5; }
+  .sub b { color: var(--ink); font-weight: 600; }
+  .abstract { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 3mm 0 3mm; margin-bottom: 6mm; }
+  .abstract h2 { margin-top: 0; }
+  .abstract p { margin: 0 0 2mm; text-align: justify; hyphens: auto; }
+  .kw { font-family: 'Geist', sans-serif; font-size: 8.5pt; color: var(--muted); }
+  h2 { font-family: 'Geist', sans-serif; font-size: 11.5pt; font-weight: 600; margin: 7mm 0 2mm; }
+  h3 { font-family: 'Geist', sans-serif; font-size: 10pt; font-weight: 600; margin: 4mm 0 1.5mm; }
+  p { margin: 0 0 2.5mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 3mm 5mm; padding-left: 4mm; }
+  li { margin-bottom: 1mm; }
+  code { font-family: 'Geist Mono', monospace; font-size: 8.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 1.5mm; font-family: 'Geist', sans-serif; font-size: 8.5pt; }
+  th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--ink); padding: 1.2mm 1.5mm; }
+  td { border-bottom: 1px solid var(--rule); padding: 1.1mm 1.5mm; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .cap { font-family: 'Geist', sans-serif; font-size: 8.5pt; color: var(--muted); margin: 0 0 5mm; }
+  .cap b { color: var(--ink); }
+  figure { margin: 4mm 0 2mm; break-inside: avoid; }
+  figure svg { width: 100%; height: auto; display: block; }
+  table, .cap { break-inside: avoid; }
+  .refs { font-size: 9pt; padding-left: 9mm; list-style: none; counter-reset: ref; }
+  .refs li { counter-increment: ref; position: relative; }
+  .refs li::before { content: "[" counter(ref) "]"; position: absolute; left: -9mm; }
+  .refs li { margin-bottom: 1.2mm; }
+  h2, h3 { break-after: avoid; }
+</style>
+
+</head>
+<body>
+<main>
+<h1>Measure, Escalate, Don't Append: A Closed Loop for Self-Improving Agent Instructions</h1>
+<div class="sub"><b>Sebastian Lang</b> · <b>Claude Opus 5.5</b> (Anthropic; lead research session) · <b>Claude Opus 5.5</b> (Anthropic; literature subagent) · <b>Claude Fable 5.2</b> (Anthropic; reviewer of the paper)<br>Research report · December 2026</div>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>Coding agents read instruction files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>) and skills on every start. We ask how such a context can keep improving itself: add what is missing, delete what is bad, change what is weak, without bloat, drift from the user's intent, or gaming its own measure. We study one real single-user setup with a global rule file, 34 global skills, a weekly diagnosis job and a shared ticket board.</p>
+<ul>
+<li><b>The existing loop detects but does not close.</b> Over six weekly reports the diagnosis job produced 71 items. 32 of them (45 %) were "model behaviour": the rule was loaded and broken. None of these was filed. Of the 39 findings, 36 reached the board: 12 opened a ticket, 18 were attached to open tickets, and 6 went to a decision request that has been open for 35 days. No change was ever checked for its effect.</li>
+<li><b>Whether a fix worked cannot be read off the reports.</b> All nine problem themes appeared in 3 to 5 of 6 reports, fixed or not. A simulation shows why: at the observed rates, a check of one rule's findings from the diagnosis job ends in "too little data" in nearly every case. Transcript signals do not rescue the check at this volume. The frozen rule counts sessions to resist bursts. Under it, a true halving is caught in 30 % of cases for a theme signal in peak weeks and 6 % in normal weeks. The broad correction pattern is caught in only 2 % of cases, because 95 % of sessions contain a correction word.</li>
+<li><b>The rule file grew in a sawtooth.</b> 117 commits took it from 2.9 KB to a 25.1 KB peak. It was cut by more than 1 KB five times and is now 16.5 KB.</li>
+<li><b>Corrections did not fall.</b> In 4,527 messages from human-driven sessions, the share with correction words stayed at 10.5–12.5 % per week through W42–W47. It rose to 17.0 % and 21.2 % in W48–W49, the weeks when rule rewriting peaked. The data cannot say which caused which.</li>
+</ul>
+<p>We propose a small closed loop on top of the existing job:</p>
+<ul>
+<li>Tag every finding with the rule it concerns.</li>
+<li>Record every change with a commit trailer, enforced by a hook.</li>
+<li>Check each change's effect on frozen transcript signals.</li>
+<li>Escalate a recurrence from text, to a mechanism (hook or check), to a question to the user, instead of adding sentences.</li>
+</ul>
+<p>Rules whose origin is the user's own words change only with his approval. The file has a size budget. A theme-level replay over the six real weeks counts what the loop would have asked for:</p>
+<ul>
+<li>at most 9 new lines;</li>
+<li>9 mechanism steps;</li>
+<li>17 user decisions (1 to 4 a week).</li>
+</ul>
+<p>Autonomous appending would have added 17 to 49 lines to the global file, about the growth actually observed. The replay counts actions; it does not show that the loop reduces recurrence. An eight-week forward test can decide process measures only. Whether the loop reduces recurrence stays undecided at the observed rates.</p>
+<p class="kw">Keywords: context engineering, instruction files, AGENTS.md, agent skills, self-improvement, feedback loops, Goodhart's law</p>
+</div>
+
+<h2>1 Introduction</h2>
+<p>Instruction files and skills are the main lever a user has on a coding agent. They are also a maintenance burden. Each correction tempts a new sentence; few sentences are ever removed. Vendor guidance warns that longer files reduce adherence and that contradicting rules are resolved arbitrarily [1]. Independent evaluations find that model-written context files do not raise task success on average and cost about 20 % more steps or tokens [2], and that self-generated skills give no average benefit [3].</p>
+<p>Research on self-improving agents offers two broad answers. One accumulates lessons from experience: reflections [4], insight lists edited by votes [5], evolving playbooks with incremental "delta" edits [6], or self-curated cheat sheets [7]. The other optimises prompts against a score [8]. Systems that rewrite their own code show large benchmark gains but also objective hacking when the checker is visible [9], and a recent formal result shows that no terminating automated gate can accept self-updates both reliably and non-conservatively [10].</p>
+<p>We study the question in a concrete setting: one user, one machine, many agent sessions across Claude Code and Codex, a global rule file of about 70 numbered rules, global skills (instruction files an agent loads on demand), a shared knowledge base of notes, and a ticket board that the agent sessions share. The setting already has a weekly diagnosis job. Our questions are:</p>
+<ol>
+<li>Does the existing mechanism already make the context improve itself? If so, that is the result (null result).</li>
+<li>If not, where does the loop break, measured on real data?</li>
+<li>Which small system closes it, and how does it compare with at least one alternative?</li>
+</ol>
+
+<h3>Prior work and contribution</h3>
+<p><b>Searches:</b> on 2026-12-03 we ran three web searches and read the abstracts of the closest hits: "self-improving AGENTS.md CLAUDE.md instruction file maintenance measure effect of rule changes", "coding agent user corrections feedback loop rule file escalate to hook evaluation", and "statistical power detecting effect of prompt or instruction change from user correction rate agent transcripts". The literature in the two paragraphs above comes from an earlier search on the same day (Section 3.6).</p>
+<ul>
+<li><b>Corrections into rules and checks.</b> TellOnce turns a user's conversational corrections into persistent, scoped and revisable rules and, where verification is possible, into reusable checks; on agent benchmarks it has fewer preference violations than memory baselines [11].</li>
+<li><b>Rules that only accumulate.</b> A closed-loop framework adds one rule to a version-controlled instruction file for each accepted review comment and reports a 0 % recurrence rate over 11 working sessions; the abstract does not say how recurrence was measured or against what baseline [12].</li>
+<li><b>Why the files grow.</b> Across 1,867 repositories, instruction files grew almost monotonically, by about 226 % over their lifetime, because deleting a rule whose reason is lost is costly; recording each rule's reason curbed the growth on constructed tasks [13].</li>
+<li><b>Measuring the effect of a single rule edit.</b> The third search found practitioner posts that use correction rates as a metric, but no analysis of whether such a rate can show the effect of one edit at the volume of one user.</li>
+</ul>
+<p><b>Contribution:</b> the delta is small: escalating from text to an enforced check, editing in deltas and bounding growth are known [6], [11]–[13], and this report adds a measurement in one real single-user setup showing that per-edit effect checks on correction signals are too rare to reach a verdict (a true halving is detected in at most 30 % of cases under the session-counted rule), so such a loop can route and count edits but not confirm them, together with a replay that counts what an escalation loop would demand without showing that it works.</p>
+
+<h2>2 Setting and existing mechanisms</h2>
+<p>We inventoried what already exists before designing anything.</p>
+<table>
+<tr><th>Mechanism</th><th>What it does</th><th>What it lacks</th></tr>
+<tr><td>Weekly diagnosis job [14]</td><td>Every Monday it reads the week's human-driven transcripts, finds correction signals by regular expression, sends redacted excerpts to a model of the other vendor ("doctor"), checks every cited line, writes a report and files board tickets or one decision request [15].</td><td>Model-behaviour notes are reported but never filed. One ticket per target file across weeks; later findings are appended as notes. Findings are dropped when their evidence is not in the excerpt, their target is outside a git repository, or their target is not a file. No effect check.</td></tr>
+<tr><td>Correction rule in the global file</td><td>A correction is applied everywhere and turned into "the smallest durable fix".</td><td>"Smallest" in practice means one more sentence. Nothing measures whether it worked.</td></tr>
+<tr><td>Context-engineering skill [16]</td><td>One home per rule; delete or sharpen before adding; enforce a broken, mechanically decidable rule with a hook instead of another sentence.</td><td>Advice for the session that applies it; no trigger that forces the escalation.</td></tr>
+<tr><td>Rule-origin file [17]</td><td>Maps each global rule to its origin: the user's own words or a model review.</td><td>Not used by any automated step.</td></tr>
+<tr><td>Measured-improvement method [18]</td><td>Freeze a metric, change one lever, measure, keep or discard.</td><td>Applied to retrieval and prompts, not to the rule file.</td></tr>
+</table>
+<p>A planning note in the research repository had already observed the gap: nobody measures whether an applied change makes the behaviour rarer [19]. This study tests that observation with data.</p>
+
+<h2>3 Method</h2>
+<h3>3.1 Data</h3>
+<ul>
+<li><b>Weekly reports:</b> all six reports of the diagnosis job (2026-10-29 to 2026-11-30) with the doctor's raw JSON answers [15]. A script extracts every item without a model call.</li>
+<li><b>Board:</b> the state of every ticket the job filed, read on 2026-12-03 [20].</li>
+<li><b>Rule history:</b> the git history of the global rule file, file size at each of 117 commits [21].</li>
+<li><b>Transcripts:</b> 599 Claude Code transcripts changed since 2026-09-01. We keep only human-driven sessions (desktop or terminal entry point, at least two own user messages), drop subagent side chains and harness-injected text, and deduplicate forked transcripts by time stamp and text, as the weekly job does [14]. Codex transcripts are not included.</li>
+</ul>
+<h3>3.2 Measures (model-free)</h3>
+<ul>
+<li><b>Correction rate:</b> share of the user's own messages that contain correction words. We reuse the job's frozen pattern [14] without its rule-talk words ("from now on", "in future", "remember"), because those rise whenever rules are discussed. The full pattern gives the same result (Section 4.3).</li>
+<li><b>Length complaints:</b> messages complaining about too much text or unreadable replies.</li>
+<li><b>"Carry on" and jargon:</b> messages telling the agent to decide or continue, and messages saying the user did not understand a reply.</li>
+<li><b>Promise phrases:</b> agent replies that open with acknowledgement or a promise ("understood", "from now on") instead of redoing the answer. A rule against them was added on 2026-11-29.</li>
+</ul>
+<p>We report every measure as a weekly series (ISO weeks 2026). For one summary we also compare W42–W47 (two weeks before the job started and its first four weeks) with W48–W49 (the weeks the rule rewriting peaked). We chose this split after seeing the series, and the interval does not account for that. The bootstrap resamples whole sessions (161 sessions, 5,000 resamples), because messages of one session are not independent [22].</p>
+<h3>3.3 Theme coding</h3>
+<p>The lead session coded each of the 71 items into one of nine themes from its title and cause (for example reply form, stopping instead of acting, asking instead of deciding, unverified claims). One coder, no second rater; the coding is in the study's theme-mapping script [23].</p>
+<h3>3.4 Replay of maintenance policies</h3>
+<p>We replay the six real weeks under two simulated policies and compare them with the observed status quo:</p>
+<ul>
+<li><b>A0 status quo</b> (observed): weekly job, tickets, and manual rewrites in chat sessions.</li>
+<li><b>A1 autonomous append</b>: every finding and every model-behaviour note becomes one new line in its target file at once. Nothing is removed or checked. This approximates an append-only memory without a curator.</li>
+<li><b>P proposed loop</b> (Section 5): per theme, text first, then mechanism, then a question to the user. Further hits while an effect check is pending are attached as evidence.</li>
+</ul>
+<p>The unit is the nine themes, not single rules. The 29 November rewrite renumbered all rules, so rule IDs are not stable across the period. The replay feeds in the observed hits, so it assumes that no change had any effect. It counts actions, lines and user decisions. It does not test whether P would reduce recurrence.</p>
+<h3>3.5 Simulation of the effect check</h3>
+<p>We test whether a two-week effect check can reach a correct verdict at the observed event rates [22]. The frozen verdict rule adjusts for message volume and looks twice. A change is triggered by at least one event, and the baseline is the two-week window before the triggering window. Write b for the baseline hits and m<sub>b</sub> for the baseline messages; a and m<sub>a</sub> are the same for one after-window. Under no effect, a follows Binomial(b + a, m<sub>a</sub> / (m<sub>a</sub> + m<sub>b</sub>)). A look says "works" if P(X ≤ a) ≤ 0.10. The verdicts are:</p>
+<ul>
+<li>"works": both looks (weeks 1–2 and 3–4 after the change) say so;</li>
+<li>"not shown": the rate at the second look is not below the baseline and b + a ≥ 10;</li>
+<li>otherwise "too little data". This includes any window with fewer than 10 active sessions or 100 messages.</li>
+</ul>
+<p>The frozen rule counts sessions: a hit is a session with at least one signal message, and the exposure is the number of active human sessions. This caps a burst inside one session. We also report the message-counted variant. The rule has no comparison with untouched themes, so a global fall in corrections can pass as an effect (Section 7).</p>
+<p>We check the rule in three ways:</p>
+<ul>
+<li><b>Simulation:</b> Poisson events at equal volume, 20,000 trials per rate, with and without a true halving.</li>
+<li><b>Placebo on the real weekly series (W36–W49):</b> a no-op "change" at every week with a full baseline and two after-windows inside the data (W40–W46). Every "works" there is false. The test runs counted by messages for all four transcript signals, and counted by sessions for the two signals the per-session data hold (length complaints and correction words).</li>
+<li><b>Power of the frozen, session-counted rule:</b> 36 to 63 active sessions per two-week window, 24 messages per session, a session counted as a hit if any message carries the signal; 5,000 trials per cell.</li>
+</ul>
+<h3>3.6 Literature</h3>
+<p>A subagent searched coarse to fine for reflection, prompt and context optimisation, memory systems, evaluations of instruction files and skills, and self-modification risks, and marked what it read in the source and what only in a search summary [24].</p>
+
+<h3>3.7 Deviations from the plan</h3>
+<ul>
+<li><b>Summary split.</b> The before/after comparison of W42–W47 with W48–W49 (Section 3.2) was chosen after seeing the weekly series. Its interval does not account for that, and there is no correction for several measures. The weekly series (Table 2) is therefore the primary result; the split is reported only as a summary (Section 4.3).</li>
+<li><b>Correction pattern.</b> The correction rate drops the rule-talk words from the job's frozen pattern [14]. Under the narrow pattern the two periods differ by +7.1 percentage points (1.9 to 10.0), under the full pattern by +6.8 (1.5 to 9.7).</li>
+<li><b>One coder.</b> The lead session alone coded the 71 items into themes; no second rater checked the coding (Section 3.3). The theme results in Sections 4.2 and 4.4 rest on this one coding.</li>
+</ul>
+<h2>4 Results</h2>
+<h3>4.1 The existing loop detects but does not close</h3>
+<figure><svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig3-funnel-title fig3-funnel-desc"><title id="fig3-funnel-title">What became of six weeks of context findings</title><desc id="fig3-funnel-desc">Funnel from 71 diagnosed items over 39 context findings, 36 on the board, 12 new tickets and 10 closed tickets to zero checked effects.</desc><defs><marker id="fig3-funnel-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,1 8,5 0,9" fill="#4f5d75"/></marker><marker id="fig3-funnel-arrow-soft" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0,1 8,5 0,9" fill="#5a6580"/></marker></defs><rect width="100%" height="100%" fill="#f5f5f5"/><polygon points="50.0,40.0 610.0,40.0 483.8,104.0 176.2,104.0" fill="#ececec" stroke="#4f5d75" stroke-width="1"/><text x="634.0" y="66.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">71 · Diagnosed by the weekly doctor</text><text x="634.0" y="86.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">findings and model-behaviour notes</text><polygon points="176.2,112.0 483.8,112.0 472.0,176.0 188.0,176.0" fill="#ececec" stroke="#4f5d75" stroke-width="1"/><text x="634.0" y="138.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">39 · Context findings</text><text x="634.0" y="158.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">32 model-behaviour notes not filed</text><polygon points="188.0,184.0 472.0,184.0 377.3,248.0 282.7,248.0" fill="#ececec" stroke="#4f5d75" stroke-width="1"/><text x="634.0" y="210.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">36 · Reached the board</text><text x="634.0" y="230.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">3 dropped: evidence not in excerpt, file outside a repo, target not a file</text><polygon points="282.7,256.0 377.3,256.0 369.4,320.0 290.6,320.0" fill="#ececec" stroke="#4f5d75" stroke-width="1"/><text x="634.0" y="282.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">12 · Opened a new ticket</text><text x="634.0" y="302.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">the other 24 were routed: 18 to open tickets, 6 to a request open 35 days</text><polygon points="290.6,328.0 369.4,328.0 332.0,392.0 328.0,392.0" fill="#ececec" stroke="#4f5d75" stroke-width="1"/><text x="634.0" y="354.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">10 · Ticket closed</text><text x="634.0" y="374.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">2 still open</text><polygon points="328.0,400.0 332.0,400.0 332.0,464.0 328.0,464.0" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><text x="634.0" y="426.0" fill="#bf4520" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="start">0 · Effect checked afterwards</text><text x="634.0" y="446.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">no step measures it</text><text x="40.0" y="500.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Source: six weekly reports 2026-10-29 to 2026-11-30 and their board tickets, read 2026-12-03. Widths proportional to counts.</text></svg></figure>
+<p class="cap"><b>Figure 1.</b> What became of six weeks of findings. Widths are proportional to counts.</p>
+<ul>
+<li>Of 71 diagnosed items, 32 were model behaviour: the rule was in the loaded context and the agent broke it. The job never files these. The job's own rules file such a case as model behaviour only when the doctor sees no cut, move, hook or check that would make the rule hold [14]. So these 32 are the cases where the doctor saw no mechanism. How many of them are in fact mechanically decidable is unknown. The context-engineering skill names a loaded, mechanically decidable rule that keeps breaking as the trigger for a hook [16].</li>
+<li>Of 39 findings, 36 reached the board and 3 did not, for three reasons:
+<ul>
+<li>One finding's evidence was not in the excerpt.</li>
+<li>One finding's target file, the user settings, lies outside a git repository. It was the strongest mechanism proposal of the last week: a hook on the wrap-up tool. As of 2026-12-03 no such hook exists (checked in the user settings).</li>
+<li>One finding's target was a command's output, not a file.</li>
+</ul></li>
+<li>Six findings that needed the user's decision went to one request to the "curator", the role in which the user decides what the agents may not decide alone. It has been open for 35 days with no answer. In the same weeks the user changed the affected reply rules directly in chat sessions. These data do not show whether those edits worked.</li>
+<li>Four tickets of the first week were opened and closed within about 90 minutes in the same night. No step of the job looks back at a closed ticket.</li>
+</ul>
+
+<h3>4.2 Recurrence cannot be attributed to a fix</h3>
+<table>
+<tr><th>Theme</th><th class="n">Reports with it (of 6)</th><th class="n">Findings</th><th class="n">Model behaviour</th></tr>
+<tr><td>Reply form, length, wording</td><td class="n">5</td><td class="n">8</td><td class="n">4</td></tr>
+<tr><td>Sessions, board, models, ownership</td><td class="n">5</td><td class="n">8</td><td class="n">2</td></tr>
+<tr><td>Stops or announces instead of acting</td><td class="n">4</td><td class="n">3</td><td class="n">7</td></tr>
+<tr><td>Misses or drifts from the request</td><td class="n">4</td><td class="n">1</td><td class="n">8</td></tr>
+<tr><td>Unverified claims or tests</td><td class="n">4</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td>Rule maintenance itself</td><td class="n">4</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td>Repository-specific facts</td><td class="n">4</td><td class="n">8</td><td class="n">1</td></tr>
+<tr><td>Asks instead of deciding</td><td class="n">3</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td>Token, data and resource cost</td><td class="n">3</td><td class="n">5</td><td class="n">0</td></tr>
+</table>
+<p class="cap"><b>Table 1.</b> Themes across the six weekly reports (71 items).</p>
+<p>The clearest single case is "stops or announces instead of acting":</p>
+<ul>
+<li>In the first week it produced a ticket. The same night a new sentence entered the rule file ("a status answer is not a stopping point") and the ticket was closed.</li>
+<li>Four later reports cover only time after that fix. The theme appeared in two of them (16 and 23 Nov), mostly as model behaviour, that is, with the new sentence loaded. It did not appear in the last report.</li>
+</ul>
+<p>This does not show that the fix failed. Every theme appeared in 3 to 5 of 6 reports, whether fixed or not. Report sizes varied from 5 to 17 items. The 9 November report covers Codex sessions only, because the Claude diagnosis was skipped for quota. Recurrence per theme therefore has no usable null model in these data. What the case does show is that no step of the job could have told whether the fix worked. Section 4.5 shows that this is a matter of event rates, not only of missing code.</p>
+
+<h3>4.3 The rule file grows in a sawtooth; corrections rose while it was rewritten</h3>
+<figure><svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig2-trend-title fig2-trend-desc"><title id="fig2-trend-title">Rule file size and correction rate per week</title><desc id="fig2-trend-desc">Top panel: size of the global AGENTS.md on each commit day, growing and cut by more than 1 KB five times. Bottom panel: share of Sebastian's messages that contain correction words per week, rising in late November.</desc><defs><marker id="fig2-trend-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,1 8,5 0,9" fill="#4f5d75"/></marker><marker id="fig2-trend-arrow-soft" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0,1 8,5 0,9" fill="#5a6580"/></marker></defs><rect width="100%" height="100%" fill="#f5f5f5"/><text x="40.0" y="36.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">GLOBAL AGENTS.MD, KB = 1000 BYTES (STEP = COMMIT DAY)</text><line x1="96" y1="240.0" x2="960" y2="240.0" stroke="rgba(45,49,66,0.12)" stroke-width="1.2"/><text x="84.0" y="244.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">0</text><line x1="96" y1="201.6" x2="960" y2="201.6" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="205.6" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">5</text><line x1="96" y1="163.2" x2="960" y2="163.2" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="167.2" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">10</text><line x1="96" y1="124.8" x2="960" y2="124.8" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="128.8" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">15</text><line x1="96" y1="86.4" x2="960" y2="86.4" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="90.4" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">20</text><line x1="96" y1="48.0" x2="960" y2="48.0" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="52.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">25</text><polyline points="96.0,163.4 153.0,163.4 153.0,167.2 172.0,167.2 172.0,205.9 172.0,205.9 172.0,195.0 181.5,195.0 181.5,192.4 247.9,192.4 247.9,191.6 304.9,191.6 304.9,185.6 304.9,185.6 304.9,183.1 304.9,183.1 304.9,184.4 304.9,184.4 304.9,184.2 323.9,184.2 323.9,183.7 323.9,183.7 323.9,178.0 371.3,178.0 371.3,177.6 390.3,177.6 390.3,176.2 428.3,176.2 428.3,176.3 428.3,176.3 428.3,173.2 428.3,173.2 428.3,173.3 447.3,173.3 447.3,171.6 447.3,171.6 447.3,169.9 447.3,169.9 447.3,167.9 456.8,167.9 456.8,167.5 485.3,167.5 485.3,166.0 504.3,166.0 504.3,166.1 504.3,166.1 504.3,165.3 513.8,165.3 513.8,163.9 570.7,163.9 570.7,154.7 580.2,154.7 580.2,151.9 580.2,151.9 580.2,154.9 580.2,154.9 580.2,155.7 589.7,155.7 589.7,153.3 599.2,153.3 599.2,152.5 599.2,152.5 599.2,150.5 608.7,150.5 608.7,149.1 608.7,149.1 608.7,149.0 627.7,149.0 627.7,147.8 637.2,147.8 637.2,146.5 646.7,146.5 646.7,145.8 656.2,145.8 656.2,146.8 656.2,146.8 656.2,144.5 656.2,144.5 656.2,142.6 656.2,142.6 656.2,141.3 656.2,141.3 656.2,139.5 656.2,139.5 656.2,158.5 675.2,158.5 675.2,157.2 684.7,157.2 684.7,153.0 684.7,153.0 684.7,152.2 694.2,152.2 694.2,149.7 694.2,149.7 694.2,146.2 694.2,146.2 694.2,144.9 694.2,144.9 694.2,143.8 694.2,143.8 694.2,141.6 703.6,141.6 703.6,143.1 703.6,143.1 703.6,141.8 713.1,141.8 713.1,145.2 713.1,145.2 713.1,140.8 713.1,140.8 713.1,144.2 722.6,144.2 722.6,140.9 722.6,140.9 722.6,138.5 760.6,138.5 760.6,134.2 760.6,134.2 760.6,131.7 760.6,131.7 760.6,129.9 760.6,129.9 760.6,128.5 760.6,128.5 760.6,127.8 770.1,127.8 770.1,122.7 770.1,122.7 770.1,127.8 770.1,127.8 770.1,126.7 817.6,126.7 817.6,125.8 817.6,125.8 817.6,124.3 817.6,124.3 817.6,122.6 817.6,122.6 817.6,131.9 836.6,131.9 836.6,130.8 855.6,130.8 855.6,129.0 865.1,129.0 865.1,123.8 874.5,123.8 874.5,112.8 874.5,112.8 874.5,111.1 874.5,111.1 874.5,108.0 893.5,108.0 893.5,95.1 903.0,95.1 903.0,85.1 903.0,85.1 903.0,67.9 903.0,67.9 903.0,67.0 941.0,67.0 941.0,64.6 941.0,64.6 941.0,64.0 941.0,64.0 941.0,63.2 941.0,63.2 941.0,62.0 941.0,62.0 941.0,55.8 941.0,55.8 941.0,54.2 950.5,54.2 950.5,52.5 950.5,52.5 950.5,50.9 950.5,50.9 950.5,50.3 950.5,50.3 950.5,49.1 950.5,49.1 950.5,46.9 950.5,46.9 950.5,121.9 950.5,121.9 950.5,115.2 960.0,115.2 960.0,116.4 960.0,116.4 960.0,116.1 960.0,116.1 960.0,115.7 960.0,115.7 960.0,114.7 960.0,114.7 960.0,114.0 960.0,114.0 960.0,112.7 960.0,112.7 960.0,113.5" fill="none" stroke="#5e7a9b" stroke-width="1.6" stroke-linejoin="round"/><text x="942.5" y="38.9" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">25.1 KB peak, rewritten to 15.4 KB the same day (11-29)</text><text x="104.0" y="56.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">117 commits since July; cuts above 1 KB on 08-15, 09-08, 10-29, 11-15, 11-29</text><text x="40.0" y="300.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start" letter-spacing="0.14em">MESSAGES WITH CORRECTION WORDS, %</text><line x1="96" y1="520.0" x2="960" y2="520.0" stroke="rgba(45,49,66,0.12)" stroke-width="1.2"/><text x="84.0" y="524.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">0</text><line x1="96" y1="479.2" x2="960" y2="479.2" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="483.2" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">5</text><line x1="96" y1="438.4" x2="960" y2="438.4" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="442.4" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">10</text><line x1="96" y1="397.6" x2="960" y2="397.6" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="401.6" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">15</text><line x1="96" y1="356.8" x2="960" y2="356.8" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="360.8" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">20</text><line x1="96" y1="316.0" x2="960" y2="316.0" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="84.0" y="320.0" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">25</text><polyline points="96.0,459.2 162.5,454.4 228.9,429.3 295.4,425.4" fill="none" stroke="#bf4520" stroke-width="1.8" stroke-linejoin="round"/><circle cx="96.0" cy="459.2" r="4" fill="#bf4520"/><circle cx="162.5" cy="454.4" r="4" fill="#bf4520"/><circle cx="228.9" cy="429.3" r="4" fill="#bf4520"/><circle cx="295.4" cy="425.4" r="4" fill="#bf4520"/><polyline points="494.8,428.2 561.2,431.4 627.7,428.4 694.2,420.1 760.6,417.7 827.1,434.6 893.5,381.3 960.0,347.3" fill="none" stroke="#bf4520" stroke-width="1.8" stroke-linejoin="round"/><circle cx="494.8" cy="428.2" r="4" fill="#bf4520"/><circle cx="561.2" cy="431.4" r="4" fill="#bf4520"/><circle cx="627.7" cy="428.4" r="4" fill="#bf4520"/><circle cx="694.2" cy="420.1" r="4" fill="#bf4520"/><circle cx="760.6" cy="417.7" r="4" fill="#bf4520"/><circle cx="827.1" cy="434.6" r="4" fill="#bf4520"/><circle cx="893.5" cy="381.3" r="4" fill="#bf4520"/><circle cx="960.0" cy="347.3" r="4" fill="#bf4520"/><text x="950.0" y="335.3" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">21 %</text><text x="96.0" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W36</text><text x="162.5" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W37</text><text x="228.9" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W38</text><text x="295.4" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W39</text><text x="361.8" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W40</text><text x="428.3" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W41</text><text x="494.8" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W42</text><text x="561.2" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W43</text><text x="627.7" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W44</text><text x="694.2" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W45</text><text x="760.6" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W46</text><text x="827.1" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W47</text><text x="893.5" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W48</text><text x="960.0" y="544.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">W49</text><line x1="96" y1="566" x2="960" y2="566" stroke="rgba(45,49,66,0.12)" stroke-width="1"/><text x="96.0" y="588.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">ISO weeks 2026. Gaps: weeks with fewer than 50 messages (W40, W41). W49 runs to 2026-12-03.</text></svg></figure>
+<p class="cap"><b>Figure 2.</b> Top: size of the global rule file after each commit (steps on the same day stack vertically). Bottom: weekly share of the user's messages with correction words.</p>
+<table>
+<tr><th>Week</th><th class="n">User messages</th><th class="n">Correction words</th><th class="n">Length complaints</th><th class="n">"Carry on / decide" hits</th><th class="n">Jargon hits</th><th class="n">Promise phrases (of replies)</th></tr>
+<tr><td>W42</td><td class="n">418</td><td class="n">11.2 %</td><td class="n">1 (0.2 %)</td><td class="n">0</td><td class="n">6</td><td class="n">4.2 %</td></tr>
+<tr><td>W43</td><td class="n">442</td><td class="n">10.9 %</td><td class="n">0 (0.0 %)</td><td class="n">4</td><td class="n">2</td><td class="n">3.8 %</td></tr>
+<tr><td>W44</td><td class="n">597</td><td class="n">11.2 %</td><td class="n">1 (0.2 %)</td><td class="n">3</td><td class="n">10</td><td class="n">6.2 %</td></tr>
+<tr><td>W45</td><td class="n">670</td><td class="n">12.2 %</td><td class="n">3 (0.4 %)</td><td class="n">5</td><td class="n">6</td><td class="n">8.1 %</td></tr>
+<tr><td>W46</td><td class="n">383</td><td class="n">12.5 %</td><td class="n">2 (0.5 %)</td><td class="n">3</td><td class="n">1</td><td class="n">4.8 %</td></tr>
+<tr><td>W47</td><td class="n">841</td><td class="n">10.5 %</td><td class="n">15 (1.8 %)</td><td class="n">80</td><td class="n">6</td><td class="n">4.4 %</td></tr>
+<tr><td>W48</td><td class="n">765</td><td class="n">17.0 %</td><td class="n">13 (1.7 %)</td><td class="n">6</td><td class="n">13</td><td class="n">5.2 %</td></tr>
+<tr><td>W49</td><td class="n">411</td><td class="n">21.2 %</td><td class="n">5 (1.2 %)</td><td class="n">8</td><td class="n">1</td><td class="n">3.9 %</td></tr>
+</table>
+<p class="cap"><b>Table 2.</b> Weekly series of all transcript measures (narrow correction pattern). W48 holds 17 commits to the rule file, its growth from 17.2 to 25.1 KB, and the rewrite on its last day. W49 covers 2026-11-30 to 2026-12-03.</p>
+<ul>
+<li><b>Correction words were flat, then rose.</b> They stayed at 10.5–12.5 % through W42–W47 and rose in W48–W49, the same weeks the rule rewriting peaked. Comparing the two periods gives +7.1 percentage points, with a 95 % interval of 1.9 to 10.0. For the job's full pattern the difference is +6.8 (1.5 to 9.7).</li>
+<li><b>Cause and effect cannot be ordered.</b> By the user's own correction rule, corrections trigger rule edits. So a burst of corrections may have caused the rewriting rather than followed from it. Harder tasks or a user who corrects more freely would also raise the rate.</li>
+<li><b>Length complaints peaked inside the "before" window.</b> They peaked in W47 and fell after the rewrite. A before/after split at W48 would report a rise (0.66 % to 1.53 %); we do not interpret that.</li>
+<li><b>The "carry on" pattern is dominated by one week.</b> It has 80 hits in W47 and at most 8 in any other week. The pattern includes "carry on", which one long session can repeat many times. We do not interpret it.</li>
+<li><b>Promise phrases show no visible change.</b> They ranged from 3.8 % to 8.1 % of replies before the rule against them (2026-11-29), and were 3.9 % in W49.</li>
+</ul>
+
+<h3>4.4 Replay: what the alternatives would have done</h3>
+<table>
+<tr><th>Over the same six weeks</th><th>A0 status quo (observed)</th><th>A1 autonomous append</th><th>P proposed loop</th></tr>
+<tr><td>New rule text</td><td>63 commits to the global file in these weeks: 12.3 KB before, peak 25.1 KB, then a manual rewrite to 15.4 KB</td><td>17 to 49 lines in the global file (3.3 to 9.4 KB), 22 more in repository files and skills; about the growth observed under A0</td><td>at most 9 lines (1.7 KB), each a sharpen, move or delete; one per theme by construction</td></tr>
+<tr><td>Mechanisms (hooks, checks)</td><td>0 from the job; 1 proposed and dropped</td><td>0</td><td>9 escalations to a mechanism</td></tr>
+<tr><td>Effect checks</td><td>0</td><td>0</td><td>18 scheduled, 15 due within the data; at theme-level doctor rates nearly all end in "too little data" (Table 4)</td></tr>
+<tr><td>User decisions</td><td>1 request with 6 decisions, unanswered</td><td>0 (no human gate)</td><td>17 over six weeks: 12 approvals and 5 "keep, rewrite or drop?" questions; 1 to 4 per week, two weeks above the proposed cap of three</td></tr>
+<tr><td>Recurrence after a fix</td><td>not seen by any step</td><td>adds another line</td><td>triggers the next rung</td></tr>
+</table>
+<p class="cap"><b>Table 3.</b> Theme-level replay over the six real weeks, with the observed hits and no assumed effect. A0 commit count: commits to the global rule file between 2026-10-29 and 2026-12-02. A1: 17 findings target the global file. The upper bound adds all 32 model-behaviour notes, which have no target. Lines are at the median rule length of 192 bytes (70 rules). KB = 1,000 bytes.</p>
+<p>On size, A1 and A0 do not differ much. Both leave every change unchecked. P differs in what it asks for: mechanisms and checks instead of lines. The replay can only count those requests, not show that they work.</p>
+<h3>4.5 Can an effect check decide?</h3>
+<table>
+<tr><th>Signal (events per two weeks)</th><th class="n">No effect: false "works"</th><th class="n">Rate halved: "works"</th><th class="n">Rate halved: "too little data"</th></tr>
+<tr><td>Doctor items per rule (0.34)</td><td class="n">0.0 %</td><td class="n">0.1 %</td><td class="n">100 %</td></tr>
+<tr><td>Doctor items per theme (2.6)</td><td class="n">0.9 %</td><td class="n">4.0 %</td><td class="n">96 %</td></tr>
+<tr><td>Theme signal in normal weeks (3)</td><td class="n">1.1 %</td><td class="n">5.3 %</td><td class="n">94 %</td></tr>
+<tr><td>Theme signal (10)</td><td class="n">1.7 %</td><td class="n">25 %</td><td class="n">65 %</td></tr>
+<tr><td>Theme signal in peak weeks (20)</td><td class="n">1.9 %</td><td class="n">50 %</td><td class="n">47 %</td></tr>
+<tr><td>Broad correction pattern (200)</td><td class="n">2.7 %</td><td class="n">100 %</td><td class="n">0 %</td></tr>
+</table>
+<p class="cap"><b>Table 4.</b> Simulated effect check with two looks (Section 3.5), 20,000 trials per cell, equal volume. Rates from this study: 71 items over six weeks spread over about 70 rules or 9 themes. Length complaints ran about 3 per two weeks in W42–W46 and about 20 in the peak weeks W47–W49. The broad pattern ran about 100 correction messages per week. This table is the message-counted variant; Table 6 gives the power of the frozen session-counted rule.</p>
+<table>
+<tr><th>Signal (real series)</th><th>Counted by</th><th class="n">No-op changes</th><th class="n">False "works"</th><th class="n">"Not shown"</th><th class="n">Too little data</th><th class="n">No trigger</th></tr>
+<tr><td>Correction words</td><td>sessions</td><td class="n">7</td><td class="n">0</td><td class="n">3</td><td class="n">4</td><td class="n">0</td></tr>
+<tr><td>Length complaints</td><td>sessions</td><td class="n">7</td><td class="n">0</td><td class="n">1</td><td class="n">5</td><td class="n">1</td></tr>
+<tr><td>Correction words</td><td>messages</td><td class="n">7</td><td class="n">0</td><td class="n">5</td><td class="n">2</td><td class="n">0</td></tr>
+<tr><td>Length complaints</td><td>messages</td><td class="n">7</td><td class="n">0</td><td class="n">2</td><td class="n">4</td><td class="n">1</td></tr>
+<tr><td>"Carry on / decide"</td><td>messages</td><td class="n">7</td><td class="n">0</td><td class="n">2</td><td class="n">3</td><td class="n">2</td></tr>
+<tr><td>Jargon</td><td>messages</td><td class="n">7</td><td class="n">0</td><td class="n">1</td><td class="n">5</td><td class="n">1</td></tr>
+</table>
+<p class="cap"><b>Table 5.</b> Placebo test on the real weekly series: a no-op change at the start of each week W40–W46, with real volumes and the minimum-exposure guard. The windows overlap and lie on a rising series. The W47 burst of the "carry on" signal would enter a baseline for changes in W50 and W51, which lie beyond the data.</p>
+<ul>
+<li><b>Doctor findings are too rare to judge a single change.</b> Per rule, the check practically never reaches a verdict. Per theme it detects a true halving in 4 % of cases.</li>
+<li><b>Counted by messages, only the broad correction pattern is frequent enough.</b> Theme-specific signals reach about a tenth of its rate, and only in peak weeks. Then they detect a halving in half of the cases; in normal weeks they almost never decide. The broad pattern always detects a halving, but it is not specific to any rule.</li>
+<li><b>No false pass on a rising series.</b> The simulation gives at most 2.7 % false "works". The placebo gives none on the real series, which rose over the period, and its overlapping windows make it weak evidence. A falling series and a burst inside a baseline are untested. The first weeks of use are exactly that case for the "carry on" signal: its W47 burst enters the baselines of W50 and W51. Counting sessions caps such a burst, but the per-session data for "carry on" and jargon are not stored. Before the rule judges either signal, the measurement script must store them and the placebo must be rerun. Until then, length complaints are the only theme signal with a placebo under the frozen rule: 6 triggered changes, 5 of them "too little data". "Not shown" is the normal outcome of a no-op change: the simulation gives it in 49–55 % of no-op cases at 10 or more events per window, even on a stationary series. That verdict therefore must not trigger an escalation by itself.</li>
+<li><b>Coverage is thin.</b> Only three of the nine themes have a signal of their own: length, "carry on", and jargon.</li>
+</ul>
+<table>
+<tr><th>Signal under the frozen rule</th><th class="n">Sessions with a hit</th><th class="n">No effect: false "works"</th><th class="n">Rate halved: "works"</th><th class="n">Rate halved: "too little data"</th></tr>
+<tr><td>Broad correction pattern (12 % of messages)</td><td class="n">95 %</td><td class="n">0.0 %</td><td class="n">2.1 %</td><td class="n">98 %</td></tr>
+<tr><td>Theme signal, peak weeks (1.5 %)</td><td class="n">30 %</td><td class="n">0.8 %</td><td class="n">30 %</td><td class="n">65 %</td></tr>
+<tr><td>Theme signal, normal weeks (0.3 %)</td><td class="n">7 %</td><td class="n">0.8 %</td><td class="n">6.4 %</td><td class="n">93 %</td></tr>
+</table>
+<p class="cap"><b>Table 6.</b> Power of the frozen session-counted rule. Simulation with 36 to 63 active sessions per two-week window (the observed range) and 24 messages per session (the observed mean), 5,000 trials per cell. A session is a hit if at least one of its messages carries the signal.</p>
+<ul>
+<li><b>Counting sessions trades power for robustness.</b> It caps bursts and keeps false passes below 1 %. But it saturates the broad pattern: when 95 % of sessions contain a correction word, halving the message rate barely moves the session share. Theme signals keep some power only in peak weeks.</li>
+<li><b>Consequence.</b> The doctor's findings can route a change but cannot judge it. At this volume, frozen transcript signals mostly cannot judge it either: the check's main outcome is "too little data". Its value is that it does not pass a no-op change. A change whose theme has no signal stays "unchecked", never "works".</li>
+</ul>
+
+<h2>5 Proposed system</h2>
+<p>The system keeps the weekly job and adds a ledger, an effect check and an escalation ladder. It changes no model and adds no recurring model call except one blind sample per quarter.</p>
+<figure><svg viewBox="0 0 1120 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig1-loop-title fig1-loop-desc"><title id="fig1-loop-title">Closed loop for self-improving agent context</title><desc id="fig1-loop-desc">Six steps from weekly detection to escalation around a rule ledger that records each rule's origin, changes, measured effect and the size budget.</desc><defs><marker id="fig1-loop-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,1 8,5 0,9" fill="#4f5d75"/></marker><marker id="fig1-loop-arrow-soft" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0,1 8,5 0,9" fill="#5a6580"/></marker></defs><rect width="100%" height="100%" fill="#f5f5f5"/><path d="M 660.000 126.234 A 236 236 0 0 1 741.433 189.076" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#fig1-loop-arrow)"/><path d="M 779.773 254.000 A 236 236 0 0 1 780.207 424.881" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#fig1-loop-arrow)"/><path d="M 742.198 490.000 A 236 236 0 0 1 661.086 553.255" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#fig1-loop-arrow)"/><path d="M 460.000 553.766 A 236 236 0 0 1 378.567 490.924" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#fig1-loop-arrow)"/><path d="M 340.227 426.000 A 236 236 0 0 1 339.793 255.119" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#fig1-loop-arrow)"/><path d="M 377.802 190.000 A 236 236 0 0 1 458.914 126.745" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#fig1-loop-arrow)"/><line x1="560.00" y1="136.00" x2="560.00" y2="282.00" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#fig1-loop-arrow-soft)"/><line x1="708.96" y1="254.00" x2="655.26" y2="285.00" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#fig1-loop-arrow-soft)"/><line x1="708.96" y1="426.00" x2="655.26" y2="395.00" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#fig1-loop-arrow-soft)"/><line x1="560.00" y1="544.00" x2="560.00" y2="398.00" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#fig1-loop-arrow-soft)"/><line x1="411.04" y1="426.00" x2="464.74" y2="395.00" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#fig1-loop-arrow-soft)"/><line x1="411.04" y1="254.00" x2="464.74" y2="285.00" stroke="#5a6580" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#fig1-loop-arrow-soft)"/><rect x="460" y="72" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="460" y="72" width="200" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/><text x="560.0" y="100.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Detect</text><text x="560.0" y="118.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">weekly doctor, rule-tagged</text><rect x="664" y="192" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="664" y="192" width="200" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/><text x="764.0" y="220.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Propose</text><text x="764.0" y="238.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">one delta: cut, move, sharpen</text><rect x="664" y="424" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="664" y="424" width="200" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/><text x="764.0" y="452.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Gate</text><text x="764.0" y="470.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">human-origin rule? ask him</text><rect x="460" y="544" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="460" y="544" width="200" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/><text x="560.0" y="572.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Apply</text><text x="560.0" y="590.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">commit with rule trailer</text><rect x="256" y="424" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="256" y="424" width="200" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><text x="356.0" y="452.0" fill="#bf4520" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Check effect</text><text x="356.0" y="470.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">frozen script, 2 weeks</text><rect x="256" y="188" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="256" y="188" width="200" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/><text x="356.0" y="216.0" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Escalate</text><text x="356.0" y="234.0" fill="#5a6580" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">text, mechanism, question</text><rect x="452.0" y="288.0" width="216" height="104" rx="6" fill="#2d3142"/><text x="560.0" y="326.0" fill="#f5f5f5" font-size="15" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Rule ledger</text><text x="560.0" y="346.0" fill="#f5f5f5" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">rule ID · origin · changes</text><text x="560.0" y="362.0" fill="#f5f5f5" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">effect · size budget</text></svg></figure>
+<p class="cap"><b>Figure 3.</b> The closed loop. Solid arrows: one pass. Dashed: each step writes to the rule ledger.</p>
+<ol>
+<li><b>Detect, tagged by rule.</b> The doctor names the rule ID each finding concerns, or "new". A finding counts as a recurrence of a rule only when the doctor names that rule. Model-behaviour notes carry a rule ID too and are counted. They enter escalation only after a sample shows how many are mechanically decidable (Section 4.1). Rule IDs must stay stable: a rewrite keeps or maps them.</li>
+<li><b>Propose one delta.</b> A change is one itemised edit: delete, move closer to its trigger, sharpen, or add. It is never a whole-file rewrite, because monolithic rewrites can collapse detail and fall below baseline [6].</li>
+<li><b>Gate by origin.</b> A rule whose origin is the user's own words [17] changes only with his approval. A rule of model origin, a repository procedure or a skill text changes through the normal ticket path. Decisions no longer wait in a curator request; the coordinating main session (the one agent session that coordinates the others and reports to the user) lists at most three per week among the open points it shows the user, each with a recommendation. An unanswered decision expires after 14 days and returns only with new evidence.</li>
+<li><b>Apply with a trailer.</b> Every context change carries <code>Rule: &lt;ID&gt;</code> and <code>Kind: text|mechanism|delete</code> in its commit message. A commit-msg hook in each rule repository rejects a change to a rule file without the trailer and checks the ID against the rule file, or against <code>HEAD</code> for a deletion. A hook can be skipped with <code>--no-verify</code>, so the weekly job also lists every commit to a rule file without a valid trailer. An untagged change is then reported by the next weekly run. The ledger is the git history, with no new state file.</li>
+<li><b>Check the effect.</b> The job measures the change's theme signal in the transcripts as sessions with a hit among active human sessions (Sections 3.5 and 4.5).
+<ul>
+<li><b>Which signal:</b> a frozen table, approved by the user, maps each rule to a theme and each theme to its signal. A <code>Theme:</code> trailer names the theme, and the table decides the signal, so the committer cannot choose it.</li>
+<li><b>Baseline:</b> the two weeks before the triggering window.</li>
+<li><b>Verdict:</b> the pre-registered, volume-adjusted test of Section 3.5, after two and four weeks: works, not shown, or too little data. The job reports the untouched themes' signals next to the verdict, but they do not enter it, because at about 3 events per two weeks they would decide by noise. "Not shown" keeps the rule on the ladder but does not escalate it; only a named recurrence does.</li>
+<li><b>Without a signal:</b> a change whose theme has no signal of its own stays "unchecked". Today that is six of nine themes.</li>
+<li><b>Frozen measure:</b> the job records hashes of its script and patterns. A changed hash is reported instead of a verdict. On this machine agents can still edit these files, so the hash makes a change visible, not impossible.</li>
+</ul></li>
+<li><b>Escalate a recurrence.</b> The second occurrence after a text change requires a mechanism (hook, check, script default, permission). A recurrence after a mechanism becomes one question to the user: keep, rewrite the intent, or drop the rule. A second sentence for the same rule is not allowed.</li>
+</ol>
+<p><b>Deletion is part of the loop.</b> The rule file gets a byte budget, enforced by a pre-commit hook: at the budget, an addition must remove at least as much. Once a month the job lists rules with no linked finding for eight weeks. These are candidates only, since a rule without findings may simply be obeyed.</p>
+<ul>
+<li>A candidate of model origin in a theme with a signal is deleted on trial, and the signal is watched for four weeks. It returns if the signal rises. A candidate in a theme without a signal is only listed, because a trial deletion there could not fail visibly.</li>
+<li>Candidates of user origin go to him as one list per quarter.</li>
+</ul>
+<p><b>Minimal version.</b> The smallest useful version is this sentence in the global rule file plus the commit-msg hook that enforces the trailer: <i>"A correction whose rule was already loaded gets no second sentence: enforce it (hook, check, script default), move it nearer its trigger, or put the rule to him; every context change names its rule in a <code>Rule:</code> commit trailer."</i> On its own the sentence is one more line of prose of the kind it forbids. The analysed reports already contain a finding that the anti-append rule was broken while loaded. The hook is the part that holds. The effect check stays undone in this version.</p>
+
+<h2>6 Discussion</h2>
+<h3>6.1 Why measure and escalate instead of append</h3>
+<p>Three lines of evidence point the same way:</p>
+<ul>
+<li><b>Locally:</b> 45 % of diagnosed problems were broken rules that were already loaded. No step could tell whether a fix worked. At the observed rates, the job's own findings could not have told even if a step had looked (Table 4).</li>
+<li><b>Instruction evaluations:</b> adherence is reported to drop as the number of instructions grows [25] and as context grows [26]. Model-written context and skills do not help on average [2][3]. Vendors keep binding rules in human-owned files and treat generated memory as a recall layer [1][27].</li>
+<li><b>Self-improving systems:</b> those that improve from experience use an outside signal. Examples are task feedback [4], a curator that edits in small deltas [6], non-regression replay of past evidence before a skill revision is accepted [28], and learned skills scored on tasks [29]. The last result was learned and tested on the same 89 tasks, without a held-out set.</li>
+</ul>
+<p>In our setting the outside signal is the user's own correction, so the loop measures that and nothing else. Sources [25], [26] and [4] were read only as search summaries.</p>
+<h3>6.2 Risks the system must control</h3>
+<table>
+<tr><th>Risk</th><th>Control in P</th><th>Residual</th></tr>
+<tr><td>Bloat</td><td>Byte budget with one-in-one-out; text only on the first rung; monthly zero-hit list.</td><td>The budget is a number the user must set.</td></tr>
+<tr><td>Drift from the user's intent</td><td>Rules of user origin change only with approval; the third rung asks him instead of rewriting.</td><td>Model-origin rules can drift within the ticket path; the quarterly blind sample is the check.</td></tr>
+<tr><td>Goodhart on the measure</td><td>Hash-checked script and patterns; a pre-registered verdict rule; untouched themes reported alongside; volume reported alongside; a quarterly blind review of ten random human sessions, not selected by signal.</td><td>Agents can still edit the measure; the hash only reports it. An automated gate stays fallible [10]. A falling rate can mean the user gave up correcting.</td></tr>
+<tr><td>Unapproved rule changes</td><td>Origin gate; global file and security rules never change autonomously.</td><td>Relies on the origin file staying complete.</td></tr>
+<tr><td>Cost per run</td><td>Effect check, ledger and budget are scripts; the doctor call already exists.</td><td>One extra review call per quarter.</td></tr>
+<tr><td>User load</td><td>At most three decisions a week, bundled, with expiry.</td><td>The replay asks for 17 decisions in six weeks, with two weeks above the cap; the cap must defer the excess. Fewer if most themes resolve on the first rung.</td></tr>
+<tr><td>Undecidable checks</td><td>Effect measured on theme signals in the transcripts; "too little data" and "unchecked" as explicit verdicts.</td><td>Many rules have no specific signal; for them the loop only escalates and cannot confirm.</td></tr>
+</table>
+<h3>6.3 Is the null result true?</h3>
+<p><b>For the job, no.</b> It detects well: every cited line is checked, and the cross-vendor doctor is in place. But it does not close the loop:</p>
+<ul>
+<li>No step measures an effect.</li>
+<li>Model-behaviour notes are not filed.</li>
+<li>Findings with targets outside repositories or that are not files are lost.</li>
+<li>Decisions sit unanswered.</li>
+</ul>
+<p><b>For the setup as a whole, it is open.</b> The user's manual edits in chat sessions are a second channel, which these data do not measure. Some signals fell late in the period:</p>
+<ul>
+<li>"Stopping instead of acting" was absent from the last report.</li>
+<li>"Drifting from the request" fell from 5 items to 2, then 0 or 1 per report.</li>
+<li>Length complaints fell after W47.</li>
+</ul>
+<p>The job's gaps are specific and small, which is why the proposal extends the job rather than replacing it.</p>
+
+<h2>7 Limitations</h2>
+<ul>
+<li>One user, one machine, six weeks of reports; the theme coding has one coder.</li>
+<li>The correction rate is a keyword proxy. It misses silent dissatisfaction and counts some non-corrections (a "no" that answers a question). It is observational; we make no causal claim about any rule.</li>
+<li>Codex transcripts are excluded from the transcript measures; the weekly reports include them.</li>
+<li>The replay works on nine themes, not on rules, and feeds in the observed hits. It counts actions and cannot show that the proposed mechanisms would have worked.</li>
+<li>The before/after split was chosen after seeing the series, with no correction for several measures. The weekly series is the primary result.</li>
+<li>The simulations assume Poisson counts or a fixed 24 messages per session, and independent windows. Real corrections cluster in sessions and bursts, which makes false verdicts more frequent. The placebo on the real series covers changes in W40–W46 only, so a burst such as the W47 "carry on" spike inside a baseline is untested.</li>
+<li>The verdict rule has no comparison with untouched themes. A global fall in corrections, for example a user who stops correcting, can therefore pass as an effect. The quarterly blind sample is the only check against that.</li>
+<li>The 32 model-behaviour notes are pre-filtered by the doctor's rules against cases a mechanism would fix.</li>
+<li>Several literature sources were read only as search summaries by the subagent; they are marked in the references.</li>
+</ul>
+
+<h2>8 Conclusion and next step</h2>
+<p>In this setup the context does not yet improve itself through its automated loop. It is diagnosed weekly and edited often, but nothing checks whether an edit worked. The job's own findings are too rare to check it. The proposed loop adds the missing half with little new machinery:</p>
+<ul>
+<li>rule tags;</li>
+<li>a commit trailer enforced by a hook;</li>
+<li>an effect check on frozen transcript signals that rarely passes a no-op change, and mostly reports "too little data" at this volume;</li>
+<li>an escalation ladder;</li>
+<li>an origin gate.</li>
+</ul>
+<p>The next step is a forward test, not more analysis:</p>
+<ul>
+<li>apply items 1, 2 and 4 of Appendix A with a pre-registered verdict rule;</li>
+<li>run them for at least eight weeks;</li>
+<li>pre-register what the eight weeks can decide.</li>
+</ul>
+<p>By Table 6, theme-level verdicts will almost all be "too little data": under the frozen rule a theme signal in normal weeks detects a true halving in about 6 % of cases. So the forward test should not promise a comparison of escalated and unescalated themes. It can decide:</p>
+<ul>
+<li>process measures: the share of rule-file commits with a valid trailer, the number of second sentences for the same rule, the mechanisms built, and the decisions answered within 14 days;</li>
+<li>the direction of the broad correction pattern, reported as a weekly series, which cannot be attributed to any single change.</li>
+</ul>
+<p>The count of mechanisms built favours themes that are mechanically decidable; the report must say so.</p>
+
+<h2>Appendix A: Implementation proposal</h2>
+<p>Nothing below is applied. Each item names the part of the setup it would change.</p>
+<table>
+<tr><th>#</th><th>Change</th><th>Where</th><th>Model calls</th></tr>
+<tr><td>1</td><td>The minimal sentence of Section 5, appended to the existing correction rule, plus a commit-msg hook that rejects a rule-file commit without a <code>Rule:</code> trailer whose ID exists in the staged file or, for a deletion, in <code>HEAD</code>.</td><td>the global rule file (user-origin rule: needs approval); hooks in the rule repositories</td><td>none</td></tr>
+<tr><td>2</td><td>Doctor output gains <code>"regel": "&lt;ID&gt;|neu"</code>; model-behaviour notes carry a rule ID. Stable rule IDs: a rewrite keeps or maps them. A one-off sample of the 32 existing notes estimates how many are mechanically decidable before they feed escalation.</td><td>the weekly job's rules for the doctor and its script [14]</td><td>none extra; the sample is one review call</td></tr>
+<tr><td>3</td><td>Findings with a target outside a git repository or a target that is not a file go to the coordinating main session instead of being dropped.</td><td>the weekly job's ticket-filing step</td><td>none</td></tr>
+<tr><td>4</td><td>Effect check: read <code>git log --grep '^Rule:'</code> in the global and repository checkouts. For changes 2 and 4 weeks old, compare the theme's session-counted transcript signal with the window before the trigger, using the frozen two-look test of Section 3.5. Report the untouched themes alongside. Before "carry on" and jargon can receive any verdict other than "unchecked", the measurement script must store their per-session counts. Write a verdict section into the report: works, not shown, too little data, or unchecked. The same section lists commits to rule files without a valid trailer. Escalation follows only a recurrence that the doctor attributes to the rule. Record hashes of the script and patterns.</td><td>the weekly job's script, new function; the study's effect-check simulation [23] as the test of its thresholds</td><td>none</td></tr>
+<tr><td>5</td><td>Decisions: no curator request; a decisions file the coordinating main reads, at most three per week, expiry after 14 days.</td><td>the weekly job's script; the coordinating session's rules</td><td>none</td></tr>
+<tr><td>6</td><td>Pre-commit hook refusing a rule file above the budget unless the commit removes at least as many bytes as it adds.</td><td>pre-commit hook of the repository that holds the global rule file (budget set by the user)</td><td>none</td></tr>
+<tr><td>7</td><td>Freeze the measure: the signal patterns, the effect-check thresholds and the rule-to-theme-to-signal table change only with the user's approval. Commits carry a <code>Theme:</code> trailer checked against the table.</td><td>constants of the weekly job's script; rule of ownership</td><td>none</td></tr>
+<tr><td>8</td><td>Quarterly blind sample: ten random human sessions to the reviewing model, asking where the agent failed the user without being corrected.</td><td>new timer next to the weekly job</td><td>1 per quarter</td></tr>
+<tr><td>9</td><td>Skills use the same ledger with the skill name as rule ID; edits go through the skill-authoring skill.</td><td>skill commits</td><td>none</td></tr>
+</table>
+<p>Order: 1 and 2 first, because they stop the append reflex and make the ledger possible. Then 4, the effect check. Then the rest. Items 1, 6 and 7 need the user's decision.</p>
+
+<h2>Data availability</h2>
+<p>The study folder <code>kontext-selbstverbesserung/</code> lives in a private working repository [23]. A public export may carry the following:</p>
+<ul>
+<li>the scripts: <code>befunde_sammeln.py</code>, <code>messung.py</code>, <code>bootstrap_sitzung.py</code>, <code>replay.py</code>, <code>wirkung_sim.py</code> and <code>grafiken.py</code>;</li>
+<li>the aggregate results: weekly counts without the per-session block, the theme recurrence table, the funnel, the replay, the bootstrap and the simulation.</li>
+</ul>
+<p>Three item-level parts are withheld: <code>befunde-alle.json</code>, <code>befunde-themen.json</code>, and the title-keyed theme mapping in <code>themen.py</code>. They hold the doctor's report texts, which quote the user and name his home paths and projects. The per-session counts name private project folders. The weekly reports, transcripts and board contain private conversations and code. They stay on the user's machine.</p>
+
+<h2>Contributions</h2>
+<p>Contributor roles follow the CRediT taxonomy [30].</p>
+<ul>
+<li><b>Sebastian:</b> Conceptualization (research question, open-ended framing), Resources (machine, model subscriptions, the weekly job's data), Supervision (commissioned the study through the research main session).</li>
+<li><b>Claude Opus 5.5, lead research session:</b> Methodology, Software (extraction, measurement, replay and figure scripts), Investigation, Data curation, Formal analysis (theme coding, bootstrap, replay, effect-check simulation), Visualization, Writing – original draft and revision, design of the proposed system.</li>
+<li><b>Claude Opus 5.5, literature subagent:</b> Investigation (literature search and source notes [24]).</li>
+<li><b>Claude Fable 5.2:</b> Writing – review (adversarial reviews of the paper; its first review led to the session-level bootstrap, the weekly series, the corrected replay counts and the effect-check simulation).</li>
+<li><b>The weekly diagnosis job's doctor models</b> produced the 71 diagnosed items analysed here (Data); they took no part in this study's analysis.</li>
+</ul>
+
+<h2>Literature</h2>
+<ol class="refs">
+<li>Anthropic, "How Claude remembers your project," Claude Code documentation, https://code.claude.com/docs/en/memory, accessed Dec. 3, 2026.</li>
+<li>T. Gloaguen, N. Mündler-Sasahara, M. N. Müller, V. Raychev and M. Vechev, "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?," arXiv:2602.11988, 2026.</li>
+<li>X. Li et al., "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks," arXiv:2602.12670, 2026.</li>
+<li>N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan and S. Yao, "Reflexion: Language Agents with Verbal Reinforcement Learning," NeurIPS 2023, arXiv:2303.11366. Read as search summary via [24].</li>
+<li>A. Zhao et al., "ExpeL: LLM Agents Are Experiential Learners," in <i>Proc. AAAI</i>, vol. 38, no. 17, pp. 19632–19642, 2024, arXiv:2308.10144. Read as search summary via [24].</li>
+<li>Q. Zhang et al., "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models," ICLR 2026, arXiv:2510.04618.</li>
+<li>M. Suzgun, M. Yuksekgonul, F. Bianchi, D. Jurafsky and J. Zou, "Dynamic Cheatsheet: Test-Time Learning with Adaptive Memory," EACL 2026, arXiv:2504.07952. Read as search summary via [24].</li>
+<li>L. A. Agrawal et al., "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning," ICLR 2026, arXiv:2507.19457. Read as search summary via [24].</li>
+<li>J. Zhang, S. Hu, C. Lu, R. Lange and J. Clune, "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents," arXiv:2505.22954, 2025. Safety findings read as search summary via [24].</li>
+<li>B. B. Moser, S. Frolov, T. C. Nauen, F. Raue and A. Dengel, "The Self-Improvement Problem," arXiv:2610.21646, Oct. 2026.</li>
+<li>Y. Zhou et al., "TellOnce: Correcting Coding Agents Once, Improving Their Future Actions," arXiv:2606.13174, 2026. Abstract read.</li>
+<li>A. Aggarwal and N. Farhady Ghalaty, "Self-Improving AI Coding Agents Through Accumulated Behavioral Rules: A Closed-Loop Framework," arXiv:2607.13091, Jul. 2026. Abstract read.</li>
+<li>K. Chakrabarti, "Why Does CLAUDE.md Keep Growing? Catastrophic Remembering in Agentic Coding," arXiv:2608.11095, 2026. Abstract read.</li>
+<li>"call-doctor" skill with weekly analysis script, <code>~/.agents/skills/call-doctor/</code> (<code>SKILL.md</code>, <code>scripts/weekly.py</code>, <code>references/weekly-rules.md</code>), read Dec. 3, 2026. Internal, not public.</li>
+<li>Weekly context reports 2026-10-29 to 2026-11-30 with raw doctor answers, <code>~/.agents/state/kontext-woche/</code>. Internal, not public.</li>
+<li>"context-engineering" skill, <code>~/.agents/skills/context-engineering/SKILL.md</code>, read Dec. 3, 2026. Internal, not public.</li>
+<li>"Origin of the global rules," <code>~/chief/regel-herkunft.md</code>, read Dec. 3, 2026. Internal, not public.</li>
+<li>"The measured improvement loop," note in the shared knowledge base, <code>~/.agents/brain/methods/measured-improvement-loop.md</code>, 2026. Internal, not public.</li>
+<li>"Plan draft: research as a self-runner," research note, section "Befund vorab", <code>~/dev/research/plan-entwurf.md</code>, Nov. 2026. Internal, not public.</li>
+<li>Shared ticket board, tickets filed by the weekly job (435–438, 439, 532, 533, 684, 685, 735, 883–885), read Dec. 3, 2026. Internal, not public.</li>
+<li>Git history of the global rule file, <code>~/.agents/AGENTS.md</code>, 117 commits up to Dec. 2, 2026. Internal, not public.</li>
+<li>"Compute the null model before believing a verification process," note in the shared knowledge base, <code>~/.agents/brain/methods/null-model-before-belief.md</code>, 2026; and "Nominal n is not independent n," <code>~/.agents/brain/methods/nominal-n-is-not-independent-n.md</code>. Internal, not public.</li>
+<li>Study scripts and data, <code>kontext-selbstverbesserung/</code> in the private research working repository, Dec. 2026. Internal, not public; export as described under Data availability.</li>
+<li>"Literature notes," research note with source verification tags, <code>kontext-selbstverbesserung/literatur-2026-12.md</code>, Dec. 2026. Internal, not public.</li>
+<li>D. Jaroslawicz, B. Whiting, P. Shah and K. Maamari, "How Many Instructions Can LLMs Follow at Once?," NeurIPS 2025, arXiv:2507.11538. Read as search summary via [24].</li>
+<li>K. Hong, A. Troynikov and J. Huber, "Context Rot: How Increasing Input Tokens Impacts LLM Performance," Chroma Technical Report, Jul. 2025, https://research.trychroma.com/context-rot. Read as search summary via [24].</li>
+<li>OpenAI, "Memories," Codex documentation, https://learn.chatgpt.com/docs/customization/memories?surface=cli, accessed Dec. 3, 2026.</li>
+<li>J. Ma et al., "Skill-V: Verifiable Self-Evolving Skill Library for Interactive Agents," arXiv:2610.11781, Oct. 2026.</li>
+<li>Letta, "Skill Learning," Letta blog, Dec. 2, 2025, https://www.letta.com/blog/skill-learning/.</li>
+<li><i>CRediT, Contributor Roles Taxonomy</i>, ANSI/NISO Z39.104-2022, 2022.</li>
+</ol>
+
+</main>
+</body>
+</html>

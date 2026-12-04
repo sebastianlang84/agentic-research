@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Agent Context Belongs: Skills Rarely Load Before Routine Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 20mm 18mm 22mm 18mm; }
+  :root { --paper:#ffffff; --ink:#2d3142; --muted:#4f5d75; --soft:#5a6580; --accent:#bf4520; --rule:rgba(45,49,66,0.15); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif;
+         font-size: 10.5pt; line-height: 1.45; }
+  main { max-width: 172mm; margin: 0 auto; padding: 12mm 0; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 24pt; line-height: 1.12; margin: 0 0 4mm; letter-spacing: -0.01em; }
+  .sub { font-family: 'Geist', sans-serif; font-size: 9pt; color: var(--muted); margin-bottom: 6mm; line-height: 1.5; }
+  .sub b { color: var(--ink); font-weight: 600; }
+  .abstract { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 3mm 0 3mm; margin-bottom: 6mm; }
+  .abstract h2 { margin-top: 0; }
+  .abstract p { margin: 0 0 2mm; text-align: justify; hyphens: auto; }
+  .kw { font-family: 'Geist', sans-serif; font-size: 8.5pt; color: var(--muted); }
+  h2 { font-family: 'Geist', sans-serif; font-size: 11.5pt; font-weight: 600; margin: 7mm 0 2mm; }
+  h3 { font-family: 'Geist', sans-serif; font-size: 10pt; font-weight: 600; margin: 4mm 0 1.5mm; }
+  p { margin: 0 0 2.5mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 3mm 5mm; padding-left: 4mm; }
+  li { margin-bottom: 1mm; }
+  code { font-family: 'Geist Mono', monospace; font-size: 8.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 1.5mm; font-family: 'Geist', sans-serif; font-size: 8.5pt; }
+  th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--ink); padding: 1.2mm 1.5mm; }
+  td { border-bottom: 1px solid var(--rule); padding: 1.1mm 1.5mm; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .cap { font-family: 'Geist', sans-serif; font-size: 8.5pt; color: var(--muted); margin: 0 0 5mm; }
+  .cap b { color: var(--ink); }
+  figure { margin: 4mm 0 2mm; break-inside: avoid; }
+  figure svg { width: 100%; height: auto; display: block; }
+  table, .cap { break-inside: avoid; }
+  .refs { font-size: 9pt; padding-left: 9mm; list-style: none; counter-reset: ref; }
+  .refs li { counter-increment: ref; position: relative; }
+  .refs li::before { content: "[" counter(ref) "]"; position: absolute; left: -9mm; }
+  .refs li { margin-bottom: 1.2mm; }
+  h2, h3 { break-after: avoid; }
+</style>
+
+</head>
+<body>
+<main>
+<h1>Where Agent Context Belongs: Skills Rarely Load Before Routine Actions</h1>
+<div class="sub"><b>Sebastian Lang</b> (commissioned the study) · <b>Claude Opus 5.5</b> (Anthropic; lead research session) · <b>Claude Opus 5.5</b> and <b>Claude Sonnet 5.5</b> (Anthropic; independent rater subagents) · <b>Claude Sonnet 5.5</b> (Anthropic; literature subagent) · <b>Claude Opus 5.5</b> and <b>Claude Fable 5.2</b> (Anthropic; the two sides of a structured debate) · <b>Claude Fable 5.2</b> (Anthropic; reviewer, outsider reader and novelty check)<br>Research report · December 2026 · Study folder <code>kontext-platzierung/</code></div>
+
+<div class="abstract">
+<h2>Abstract</h2>
+<p>Coding agents such as Claude Code and Codex take their standing instructions from three kinds of places. Instruction files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>) are loaded in full on every turn. Skills are folders whose one-line description is always visible and whose body loads on demand. Hooks are scripts the agent harness runs at fixed events. Vendor guides say what goes where, but no public study measures what the choice does in real use. We measure it on one real single-user setup: a global instruction file, ten project instruction files, 32 global skills and four session-start hooks, observed over 1,387 recorded sessions.</p>
+<ul>
+<li><b>Skills rarely load before routine actions.</b> Before routine actions that occur inside many tasks, such as a commit or filing a ticket, the covering skill was loaded in 10 of 191 interactive sessions (5 %). This held when the global instruction file names the skill by rule: the commit skill loaded in 2 of 92 sessions. Of nine sessions whose first message, checked by hand, asked for a model review, seven loaded the review skill, but so did nine of 18 matched sessions that did not ask. Most true requests named the skill in their text. This arm therefore does not show that a requested task loads its skill.</li>
+<li><b>Placement is decidable for the place and the layer, but not for every question.</b> We wrote a five-question procedure whose main criterion is the trigger. Two fresh model raters placed 45 randomly drawn real units with it. They agreed on the place in 89 % of units (Cohen's κ 0.83), also when the unit's current file was withheld (89 %, κ 0.82), and on the layer (portable or machine-specific) in 100 %. The pre-set rule for "done" is not met: the two trigger questions pass, the "derivable" question fails (2 of 4), and two questions were too rare to measure.</li>
+<li><b>The current setup differs from the procedure in many places.</b> The procedure assigns 30 % of the units the raters agreed on to another place. 12 of 32 skills name other skills. 31 of 32 skills live in repositories with a remote, and 18 of those contain machine-specific strings. The context-engineering skill was loaded before 2 of 11 edits to an instruction file.</li>
+</ul>
+<p>For the owner's two questions: one skill can hold the procedure, but on our data it does not load at the edits it should audit; and how the system should improve itself is not established by this study. We propose, without having tested it, that the audit run as a script and machine-specific parts live in a local layer that is never shared.</p>
+<p class="kw">Keywords: context engineering, AGENTS.md, CLAUDE.md, agent skills, hooks, progressive disclosure, inter-rater agreement</p>
+</div>
+
+<h2>1 Introduction</h2>
+<p>An agent's standing instructions can live in several places, and each place is loaded differently:</p>
+<ul>
+<li><b>Instruction file.</b> Loaded in full at the start and kept in every turn. A global file applies to all work. A project file applies inside one repository.</li>
+<li><b>Skill.</b> A folder with a <code>SKILL.md</code> file. Its name and one-line description are always visible to the agent. Its body and reference files load only when the agent decides the task needs them. This is called progressive disclosure [1].</li>
+<li><b>Hook.</b> A script the harness runs at a fixed event: session start, or before or after a tool call. A hook can block the call, or it can add text to the agent's context at that moment.</li>
+<li><b>Elsewhere or nowhere.</b> Facts the agent reads anyway (code, configuration, <code>--help</code>) need no copy. Decisions, plans and history belong in documentation, decision records and tickets.</li>
+</ul>
+<p>The owner of the setup studied here asked two things. First, an unambiguous rule for which sentence goes where. Second, which parts may be public and which are machine-specific. He also stated six positions to test (Section 6.1), and later added two questions:</p>
+<ul>
+<li>Can one context-engineering skill hold all the knowledge needed to audit and set up such a system?</li>
+<li>How does such a system keep improving its own contents?</li>
+</ul>
+
+<h3>Prior work and contribution</h3>
+<p>Searches: on 2026-12-03 a literature subagent ran four web queries: <i>"skill invocation rate" OR "skill activation" agent skills measurement 2026</i>; <i>AGENTS.md CLAUDE.md placement guideline inter-rater agreement</i>; <i>"agent skills" "not triggered" OR "undertriggering" evaluation</i>; <i>where to put instructions CLAUDE.md vs skills vs hooks measurement</i>. It also read the vendor documentation at its primary pages [1]–[5].</p>
+<p>The vendor guidance agrees on a split:</p>
+<ul>
+<li>The instruction file holds facts and rules the agent needs in every session and cannot infer from code. It should stay under 200 lines.</li>
+<li>Procedures go to skills.</li>
+<li>Rules that must hold every time go to hooks or permission rules [2]–[4].</li>
+<li>Codex stops reading instruction files at 32 KiB [5].</li>
+</ul>
+<p>Three studies measure effects of instruction files:</p>
+<ul>
+<li>Gloaguen et al. found that model-written files did not raise task success (−0.5 and −2 percentage points, not significant) but raised cost by 20–23 % [6].</li>
+<li>Lulla et al. found that instruction files cut median runtime by 28.6 % [7].</li>
+<li>A vendor blog reports that a skill was never invoked in 56 % of its evaluation cases. Its pass rate was 53 % with the skill, 79 % with an explicit instruction to use the skill, and 100 % with a docs index inline in the instruction file. It states no sample size [8].</li>
+</ul>
+<p>Two more works are close. A registered report plans to measure skill invocation rates on synthetic tasks and reports no results yet [9]. A benchmark shows that curated skills raise pass rates [10]. Practitioner placement guides found by the searches measure nothing. We found no study that measures either of two things: how often a skill is loaded when its trigger occurs in real sessions, or whether two raters agree when they sort real instruction sentences into these places.</p>
+<p>Contribution:</p>
+<ul>
+<li>A measurement on 1,387 real sessions of skill loading before routine actions. Earlier work [8] showed that skills often go unused on synthetic evaluation tasks. Our measurement adds that in real sessions, where the instruction file names a skill by rule, that skill loaded before only 7 of 170 routine actions. We have no sessions without the rule, so this does not show the rule has no effect; in the vendor evaluation an explicit instruction did raise the pass rate [8].</li>
+<li>A placement procedure whose agreement was measured on a fresh sample of 45 real instruction units, with and without the unit's file shown, after two development rounds of 45 units each.</li>
+<li>An audit of one real setup against the procedure.</li>
+</ul>
+
+<h2>2 Setting</h2>
+<p>The setup belongs to one developer. It runs three harnesses (programs that run a model with its tools and load its instructions), Claude Code, Codex and the coding agent Pi, on one Linux machine, with many parallel agent sessions. The parts are:</p>
+<ul>
+<li>a global instruction file: 93 lines, 16.5 KB, 70 rules numbered by section letter (A2 is the second rule of section A, "authorization");</li>
+<li>ten project instruction files and one coordinator file;</li>
+<li>32 global skills, seven of them linked in from application repositories;</li>
+<li>four session-start hooks: a shared memory store prints 12.6 KB of reading instructions, a ticket board prints new requests, an environment summary, and a link updater;</li>
+<li>pre-tool hooks: three guards and one board hint at commits.</li>
+</ul>
+<p>The global file names ten skills by rule, for example "commit … with <code>git-workflow</code>". A companion study of the same setup examines how instructions are improved over time: measuring, escalating and size budgets [11]. This paper asks where each piece belongs. It cites [11] where the two touch and does not repeat it.</p>
+
+<h2>3 Method</h2>
+<h3>3.1 Skill loading</h3>
+<p>A script reads every Claude Code main-session transcript modified since 2026-11-01, up to a fixed snapshot time, 2026-12-03 01:35:54 CET [12]. Each transcript records the entry point that started the session. <i>Interactive</i> sessions were started in the desktop app or the terminal, by the owner or by another session handing over a task; <i>headless</i> sessions were started by a script without a person in the loop. That is 1,387 sessions: 909 interactive, 477 headless, and one without an entry point. A skill counts as loaded when the session invoked the skill tool with its name, printed or read its <code>SKILL.md</code>, or started it by slash command. A load in the same assistant message as the trigger does not count, because its content cannot have arrived yet. Three arms:</p>
+<ul>
+<li><b>Routine action.</b> The first tool call that shows an action occurring inside many different tasks: a commit, filing or claiming a ticket, editing a skill file, editing an instruction file. Measure: skill loaded before that call.</li>
+<li><b>First message asks for a review.</b> The session's first user text, if at most 3,000 characters, matches review words ("gegenlesen", German for "proofread", "second opinion", "adversarial review", "let Fable …"). Longer first texts are machine prompts, such as review payloads, and are skipped, as are the sessions of the two debate sides. Measure: skill loaded at any time in the session. This arm is detected without any of the skill's own scripts. 27 of the 28 matching sessions are interactive. The lead session (Claude Opus 5.5) read an excerpt of about 450 characters around each of the 27 matches: 9 ask the session to obtain a review of its work from another model; the others mention reviews in passing, past reviews, or a file name. Matching first messages for debates, Dockerfiles, compose files and new skills were too few to report (0–1 interactive sessions).</li>
+<li><b>Found via the skill's own script.</b> The first call of a command the skill teaches: a headless <code>claude -p</code> call, the debate script, the paper build script. Measure: skill loaded before that call. A session that did the task without the skill's script is not counted, so this arm is biased upward. For the review case the bias is smaller: all 16 matched triggers were a plain <code>claude -p</code> call, which the skill does not require.</li>
+</ul>
+<p>Three further cases had no trigger events: writing a compose file, writing a Dockerfile, running an evaluation tool. Intervals are 95 % Wilson intervals [13].</p>
+
+<h3>3.2 Cost per placement</h3>
+<p>A second script measures the bytes of each always-loaded part and of each skill. We estimate tokens as bytes/4. The same script counts three things:</p>
+<ul>
+<li>skills whose body names another skill;</li>
+<li>lines with machine-specific strings (home paths, the host name, local IP ranges, the owner's name), in skill files and in project instruction files;</li>
+<li>whether each holding repository has a git remote.</li>
+</ul>
+<p>From the transcripts we take the tokens of each session's first model request and the size of each session-start hook's recorded output.</p>
+
+<h3>3.3 Decidability of the procedure</h3>
+<p>Sampling:</p>
+<ul>
+<li>A unit is one list item or paragraph of an instruction file or skill body, 40 to 700 characters. Headings, tables and code are skipped. The pool holds 71 global, 147 project and 855 skill units.</li>
+<li>With fixed seeds, three disjoint samples were drawn, each with 15 units per stratum (global, project, skill): <i>dev</i>, <i>holdout</i> and <i>test3</i>.</li>
+</ul>
+<p>Rating:</p>
+<ul>
+<li>Each sample was placed by two fresh subagents, one Claude Opus 5.5 and one Claude Sonnet 5.5.</li>
+<li>Each rater saw only the guideline version and the units. Neither saw the other's labels or ours.</li>
+<li>Each rater gave a place (OTHER, NONE, HOOK, GLOBAL, REPO, SKILL), a layer (PORTABLE, MACHINE), the deciding question, an unsure flag and a note. The places, the questions P1–P5 that decide them and the layer test L are defined in Section 5; Appendix A prints the rated text.</li>
+<li>On test3, two conditions ran. In the first, each unit came with the file it sits in, and raters could read the source files. In the second, two new raters got the text only and were told not to search for its source. The second condition tests whether the shown file cues "leave it where it is".</li>
+</ul>
+<p>Versions:</p>
+<ul>
+<li>Guideline v1 was used on dev, v2 on holdout and v3 on test3.</li>
+<li>Each revision addressed only the disagreements of the previous round. A revised version was never re-rated on the sample that drove the revision.</li>
+</ul>
+<p>We report raw agreement with a bootstrap interval, Cohen's κ [14], and per-question agreement. Per-question agreement is the share of units on which the raters agreed, among units where at least one rater named that question as deciding. Agreement shows that the procedure gives the same answer twice, not that the answer is right.</p>
+
+<h3>3.4 Debate</h3>
+<p>A structured debate tested a draft guideline. One Claude Opus 5.5 instance proposed and one Claude Fable 5.2 instance refuted, each with tool access to the same files [15]:</p>
+<ul>
+<li>Round 0 was blind: each side wrote a guideline alone.</li>
+<li>In round 1 we gave both sides the loading data and the dev and holdout agreement, and each answered.</li>
+<li>We stopped after round 1, because the open points were measurements rather than arguments.</li>
+<li>We re-ran every number we use from the debate.</li>
+</ul>
+
+<h3>3.5 Decision rule</h3>
+<p>The task stated the goal before any run: every rule must be decidable for a concrete sentence by a second agent without asking. The numeric rule below was written after the dev and holdout rounds and committed at 01:37:35 CET; the test3 label files were written 22 seconds later [12]. Appendix B prints it in full. The questions P1–P5 are defined in Section 5. The rule was:</p>
+<ul>
+<li>place agreement ≥ 0.85 and κ ≥ 0.75 on test3;</li>
+<li>layer agreement ≥ 0.9;</li>
+<li>each question P1–P5: agreement ≥ 2/3 among the units that invoked it;</li>
+<li>a question invoked on fewer than three units counts as "not measured", not as passed.</li>
+</ul>
+
+<h3>3.6 Deviations from the plan</h3>
+<ul>
+<li>The numeric thresholds were not fixed before the first two rounds; only the qualitative goal was. They were set after holdout had scored 0.87 and κ 0.81. Dev and holdout are therefore development data, and only test3 is judged by the rule.</li>
+<li>A third sample was not planned. We added it after holdout showed one question below any plausible bar (P1: 0 of 4), so that the revision would be tested on fresh units.</li>
+<li>The text-only rating condition on test3 was added after the first review of this paper.</li>
+<li>The plan names all main sessions for the loading measurement. The headline uses interactive sessions, because headless runs are scripted jobs. Over all sessions, routine actions had the skill loaded in 10 of 245 (4 %), and the script-found cases in 13 of 22 (59 %).</li>
+<li>After the first review the loading script changed in three ways. A load in the same message as the trigger no longer counts. A Bash command counts as a load only when it prints the file (<code>cat</code>, <code>sed</code>, <code>head</code>, <code>less</code>, <code>bat</code>). The first-message arm was added. Together the first two changes lowered the ticket case from 9 to 5, the instruction-file case from 3 to 2 and the script-found review case from 9 to 7; we did not separate their effects. The any-time ticket count fell from 22 to 14, which only the Bash rule can cause. The instruction-file case had been added after the first run.</li>
+<li>The hand check of the first-message matches was added after the second review.</li>
+</ul>
+
+<h2>4 Results</h2>
+<h3>4.1 What each place costs</h3>
+<table>
+<tr><th>Place</th><th>Loaded</th><th>Size on this setup</th><th>≈ tokens</th></tr>
+<tr><td>Global instruction file</td><td>every turn</td><td>16.5 KB</td><td>4,100</td></tr>
+<tr><td>Skill descriptions (32)</td><td>every turn</td><td>14.8 KB, median 0.4 KB each</td><td>3,700</td></tr>
+<tr><td>Session-start hook, memory store</td><td>session start, where recorded</td><td>12.6 KB recorded (median, n = 182); about 2 KB delivered when the harness cuts it to a preview</td><td>500–3,200</td></tr>
+<tr><td>Largest project instruction file</td><td>every turn in that repo</td><td>14.3 KB</td><td>3,600</td></tr>
+<tr><td>Skill body</td><td>on demand</td><td>median 4.6 KB, total 199 KB</td><td>1,100 each</td></tr>
+<tr><td>Skill reference files</td><td>on demand</td><td>1.16 MB in total</td><td>–</td></tr>
+</table>
+<p>The memory hook's output is recorded in 182 of 1,387 transcripts; the others do not record hook output, so its coverage is unknown. In this study's own session, the harness kept 2 KB of the hook's 12.3 KB output in context and saved the rest to a file.</p>
+<p>The first model request of a session had a median of 35,400 tokens (10th–90th percentile 9,300–117,000). This includes the harness's own system prompt and, for resumed sessions, history. In the largest project, the global file, the skill descriptions and the project file add about 11,400 tokens to every turn. The global plus the largest project file are 30.7 KB, 94 % of the Codex cap of 32 KiB [5]. A skill description costs about 115 tokens per turn whether or not it is used.</p>
+
+<h3>4.2 Skills rarely load before routine actions</h3>
+<figure><svg viewBox="0 0 800 574" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig2-loading-title fig2-loading-desc"><title id="fig2-loading-title">Skill loading by kind of trigger</title><desc id="fig2-loading-desc">Share of interactive sessions with the covering skill loaded: routine actions before the action, tasks the first message asks for at any time, and cases found through the skill's own script.</desc><defs><marker id="fig2-loading-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,1 9,5 0,9" fill="#4f5d75"/></marker></defs><rect width="800" height="574" fill="#f5f5f5"/><line x1="700.0" y1="24" x2="700.0" y2="514" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="592.0" y1="24" x2="592.0" y2="514" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="484.0" y1="24" x2="484.0" y2="514" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="376.0" y1="24" x2="376.0" y2="514" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="268.0" y1="24" x2="268.0" y2="514" stroke="#2d3142" stroke-opacity="0.25" stroke-width="1"/><text x="24" y="38" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#bf4520" text-anchor="start">Routine action inside many tasks · loaded before the action</text><text x="24" y="244" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="start">First message asks for a review · loaded at any time</text><text x="24" y="370" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#4f5d75" text-anchor="start">Found via the skill's own script · loaded before it ran</text><text x="268.0" y="534" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">0 %</text><text x="376.0" y="534" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">25 %</text><text x="484.0" y="534" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">50 %</text><text x="592.0" y="534" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">75 %</text><text x="700.0" y="534" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">100 %</text><text x="484.0" y="556" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">SHARE OF INTERACTIVE SESSIONS WITH THE SKILL LOADED</text><text x="256" y="68" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Commit</text><rect x="268" y="54" width="9.4" height="20" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="285.39130434782606" y="69" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">2/92</text><text x="256" y="108" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">File or claim a ticket</text><rect x="268" y="94" width="27.7" height="20" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="303.6923076923077" y="109" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">5/78</text><text x="256" y="148" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Edit a skill file</text><rect x="268" y="134" width="43.2" height="20" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="319.2" y="149" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">1/10</text><text x="256" y="188" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Edit an instruction file</text><rect x="268" y="174" width="78.5" height="20" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="354.54545454545456" y="189" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">2/11</text><text x="256" y="274" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Keyword match</text><rect x="268" y="260" width="256.0" height="20" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><text x="532.0" y="275" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">16/27</text><text x="256" y="314" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Checked by hand</text><rect x="268" y="300" width="336.0" height="20" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><text x="612.0" y="315" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">7/9</text><text x="256" y="400" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Run a model review</text><rect x="268" y="386" width="274.9" height="20" fill="#ffffff" stroke="#8a93a6" stroke-width="1"/><text x="550.9090909090909" y="401" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">7/11</text><text x="256" y="440" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Build a paper</text><rect x="268" y="426" width="288.0" height="20" fill="#ffffff" stroke="#8a93a6" stroke-width="1"/><text x="564.0" y="441" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">2/3</text><text x="256" y="480" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Run a two-model debate</text><rect x="268" y="466" width="432.0" height="20" fill="#ffffff" stroke="#8a93a6" stroke-width="1"/><text x="708.0" y="481" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">3/3</text></svg><figcaption>Figure 1. Share of interactive sessions with the covering skill loaded. Coral: routine actions, loaded before the action. Dark: the first message matched review keywords, and the subset that asked for a review when read by hand; loaded at any time. Grey: cases found through the skill's own script, loaded before it ran; biased upward, because sessions that did the task without the script are missing. Labels give sessions with the skill loaded over sessions in the arm.</figcaption></figure>
+<table>
+<tr><th>Arm and trigger</th><th>Skill named where</th><th>Loaded / sessions</th><th>95 % interval</th></tr>
+<tr><td>Routine: commit</td><td>global file, by rule</td><td>2 / 92</td><td>0.01–0.08</td></tr>
+<tr><td>Routine: file or claim a ticket</td><td>global file, plus a board hook text</td><td>5 / 78</td><td>0.03–0.14</td></tr>
+<tr><td>Routine: edit a skill file</td><td>description only</td><td>1 / 10</td><td>0.02–0.40</td></tr>
+<tr><td>Routine: edit an instruction file</td><td>description; global file names it for fixes</td><td>2 / 11</td><td>0.05–0.48</td></tr>
+<tr><td>First message: review keyword match</td><td>global file, by rule</td><td>16 / 27</td><td>0.41–0.75</td></tr>
+<tr><td>First message: review asked for, by hand</td><td>global file, by rule</td><td>7 / 9</td><td>0.45–0.94</td></tr>
+<tr><td>First message: matched, no review asked for</td><td>global file, by rule</td><td>9 / 18</td><td>0.29–0.71</td></tr>
+<tr><td>Script: headless model review</td><td>global file, by rule</td><td>7 / 11</td><td>0.35–0.85</td></tr>
+<tr><td>Script: paper build</td><td>project file, by rule</td><td>2 / 3</td><td>0.21–0.94</td></tr>
+<tr><td>Script: two-model debate</td><td>global file, by rule</td><td>3 / 3</td><td>0.44–1.00</td></tr>
+</table>
+<p>Pooled, the skill was loaded before routine actions in 10 of 191 interactive sessions (5.2 %, 3–9 %). Counting loads at any time in the session, over all entry points, the routine rates stay low: commit 2 of 115, ticket 14 of 108, instruction-file edit 2 of 12, skill-file edit 2 of 10. Headless sessions loaded a skill before the trigger in 1 of 59 cases, including 1 of 5 headless reviews.</p>
+<p>Where the global file names the skill by rule, routine loading was also low. The commit, ticket and review skills are all named there by rule. Among routine cases, the two named skills loaded in 7 of 170 sessions, and the two others in 3 of 21. We count the instruction-file case with the others, because the global file names its skill only for fixes, not for every edit. These are different skills and actions, so the comparison is not a test of naming. We do not know why the review skill loaded more often. Its arm differs from the routine arm in the skill, the kind of session (most review requests come from another session's task text), the measure (any time against before the action) and frequency. Seven of the nine true requests named the skill in the request itself; six of those seven loaded it, against one of the two that did not name it. Sessions that matched without asking for a review loaded the skill in 9 of 18. So this arm mostly measures whether the request names the skill, and it does not separate requested from not requested.</p>
+<p>The setup also has one hook that injects a line at the action. A pre-tool hook adds "no ticket held" when a session commits without a ticket. It fired in 50 sessions. In 35 of them (70 %) some ticket command followed later. In sessions that had not used the board before, it was 14 of 21. In 17 sessions it fired three or more times before any follow-up, or without one. This measures sequence, not cause. There is no base rate for ticket commands without the hook.</p>
+
+<h3>4.3 Agreement on the procedure</h3>
+<table>
+<tr><th>Sample</th><th>Guideline</th><th>Place agreement</th><th>κ</th><th>Layer agreement</th><th>Unsure flags (Opus / Sonnet)</th></tr>
+<tr><td>dev (n = 45)</td><td>v1</td><td>0.76 (0.62–0.87)</td><td>0.67</td><td>0.96</td><td>21 / 26</td></tr>
+<tr><td>holdout (n = 45)</td><td>v2</td><td>0.87 (0.76–0.96)</td><td>0.81</td><td>1.00</td><td>16 / 19</td></tr>
+<tr><td>test3, file shown (n = 45)</td><td>v3</td><td>0.89 (0.78–0.98)</td><td>0.83</td><td>1.00</td><td>20 / 27</td></tr>
+<tr><td>test3, text only (n = 45)</td><td>v3</td><td>0.89 (0.80–0.98)</td><td>0.82</td><td>1.00</td><td>21 / 19</td></tr>
+</table>
+<p>Per question on test3 (file shown; text only):</p>
+<ul>
+<li>"Standing trigger → instruction file" (P4): 26 of 31; 26 of 30. Passes.</li>
+<li>"Task trigger → skill" (P5): 12 of 14; 13 of 14. Passes.</li>
+<li>"Derivable → delete" (P2): 2 of 4; 1 of 4. Fails.</li>
+<li>"Fully checkable → hook" (P3): 0 of 1; not invoked. Not measured.</li>
+<li>"Not an instruction" (P1): not invoked; 0 of 1. Not measured. On holdout it was 0 of 4, the cause of the v3 revision.</li>
+</ul>
+<p>Verdict under the rule of Section 3.5: the place and layer thresholds are met, but the rule is not. Two of five questions pass, one fails and two are not measured.</p>
+<p>Withholding the file did not lower agreement. It changed individual labels: each rater kept 38 of 45 places. All four ratings agree on 34 of 45 units (76 %). Six units moved between instruction file and skill across the four ratings, which is the P4/P5 boundary. Agreed labels equal to the unit's current place fell from 28 of 40 to 24 of 40. v3 tells raters to "decide from the unit, its file and the file system alone" (Appendix A), so the file-shown condition is the main result and the text-only one a sensitivity check. v3's "decide by content, not by the file it sits in" applies only to the choice between project and global file.</p>
+<p>Layer agreement shows that raters apply the same string list, not that the list is right. All four ratings mark two units MACHINE that a shared repository needs: the name of a public maintainer in that repository's own instruction file, and the rule that a paper names the owner in its author line. Under v3's L both would leave their shared files.</p>
+<p>The five disagreements with the file shown (Opus, then Sonnet; deciding question in brackets):</p>
+<table>
+<tr><th>Unit</th><th>Opus</th><th>Sonnet</th></tr>
+<tr><td>Project file: what a parser script accepts and how to register keys</td><td>NONE (P2)</td><td>REPO (P4)</td></tr>
+<tr><td>Project file: "results file — append-only experiment log"</td><td>HOOK (P3)</td><td>REPO (P4)</td></tr>
+<tr><td>Project file: link to reused cases instead of copying them</td><td>SKILL (P5)</td><td>REPO (P4)</td></tr>
+<tr><td>Global file: its own preamble (scope, who "he" is, where rules come from)</td><td>GLOBAL (P4)</td><td>NONE (P2)</td></tr>
+<tr><td>Skill: where drafts may live during a file transfer</td><td>GLOBAL (P4)</td><td>SKILL (P5)</td></tr>
+</table>
+<p>So P2 was named on four units and agreed on two, and P5 on 14 units with two disagreements. Unsure flags stayed at 36–60 % of units in every round, even where the raters agreed. Rater notes name "task or standing trigger" as the hardest call on five test3 units.</p>
+<p>v1 to v2 changed three things, and v2 to v3 four:</p>
+<ul>
+<li>v1 → v2: the trigger definition (task or standing) replaced "always on or not"; P3 was restricted to units a script decides in full; layer terms became a closed list.</li>
+<li>v2 → v3: P1 lets an explanation follow the rule it explains; project or global is decided by content, not by the file; P2 excludes sources the agent would have to search for; a heuristic scanner counts as judgment.</li>
+</ul>
+
+<h3>4.4 How the current setup compares with the procedure</h3>
+<p>On the test3 units where both raters agreed (40 in each condition), v3 assigns a different place than the current one:</p>
+<table>
+<tr><th>Current place</th><th>File shown</th><th>Text only</th></tr>
+<tr><td>Global file units moved elsewhere</td><td>0 of 14</td><td>0</td></tr>
+<tr><td>Skill units → instruction file</td><td>6</td><td>8</td></tr>
+<tr><td>Project-file units → skill</td><td>4</td><td>7</td></tr>
+<tr><td>Project-file units → derivable</td><td>2</td><td>1</td></tr>
+<tr><td>Total</td><td>12 of 40 (30 %)</td><td>16 of 40 (40 %)</td></tr>
+</table>
+<p>We use the file-shown figure, 30 %, as the audit result; the text-only figure includes two project rules that raters without the file sent to a skill. v3's P4 moves a whole unit with a standing trigger to an instruction file. Several of the skill units it moves are procedure detail, such as list fragments. The debate later limited the move to the obligation sentence (Section 4.5). That limit was not rated, so under it some of these units would stay in the skill or become scripts. 11 of 45 test3 units are machine-specific: 3 global, 4 project, 4 skill.</p>
+<p>The inventory adds:</p>
+<ul>
+<li>12 of 32 skills name another skill in their body, with 21 such references.</li>
+<li>Three hook entries call scripts inside skill folders.</li>
+<li>31 of 32 skills live in a repository with a remote (a private hosted one). 18 of those have machine-specific lines in <code>SKILL.md</code>, and 20 in tracked files. The inventory counts only home paths, the host name, local IP ranges and the owner's name; v3's L flags more, so for L these counts are lower bounds.</li>
+<li>Three of the eight project instruction files that have a remote contain such lines: 2, 16 and 1 lines.</li>
+<li>The global file has 11 machine-specific lines, and its repository has no remote.</li>
+</ul>
+
+<h3>4.5 What the debate settled</h3>
+<p>Both sides accepted v2's questions P1–P5 and the layer test after seeing the data.</p>
+<p>The proposing side withdrew three things: "skill plus a trigger line in the instruction file" for routine obligations, a three-sentence threshold for creating a skill, and a dedicated map skill for paths.</p>
+<p>The refuting side showed a cost of P4. Four skills have standing triggers: commit, ticket, memory, parallel work. Their bodies total 38.7 KB, and moving them whole would grow the global file 3.3-fold. Both sides then agreed on two points, which came after v3 and were not rated:</p>
+<ul>
+<li>Only the obligation sentence moves to the instruction file.</li>
+<li>The detail beyond that sentence does not go to a skill. It becomes a script the rule names, or it is dropped if sessions without it show no errors.</li>
+</ul>
+<p>One point stayed open. The proposing side wanted a hook that injects the obligation at the action as a placement in its own right. The refuting side allows this only as an escalation after recorded violations: the text arrives when the call is already written, and a second copy breaks "one home per sentence". Our data do not settle it.</p>
+
+<h2>5 The placement guideline</h2>
+<figure><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig1-procedure-title fig1-procedure-desc"><title id="fig1-procedure-title">Placement procedure for one instruction unit</title><desc id="fig1-procedure-desc">Five ordered questions P1 to P5 assign a unit to OTHER, NONE, HOOK, AGENTS.md or SKILL; a separate layer check L marks it MACHINE or PORTABLE.</desc><defs><marker id="fig1-procedure-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,1 9,5 0,9" fill="#4f5d75"/></marker></defs><rect width="800" height="600" fill="#f5f5f5"/><line x1="496" y1="56" x2="544" y2="56" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><line x1="72" y1="88" x2="72" y2="116" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="84" y="96" width="28" height="18" fill="#f5f5f5"/><text x="86" y="110" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">NO</text><rect x="512" y="30" width="36" height="18" fill="#f5f5f5"/><text x="514" y="44" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">YES</text><line x1="496" y1="152" x2="544" y2="152" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><line x1="72" y1="184" x2="72" y2="212" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="84" y="192" width="28" height="18" fill="#f5f5f5"/><text x="86" y="206" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">NO</text><rect x="512" y="126" width="36" height="18" fill="#f5f5f5"/><text x="514" y="140" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">YES</text><line x1="496" y1="248" x2="544" y2="248" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><line x1="72" y1="280" x2="72" y2="308" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="84" y="288" width="28" height="18" fill="#f5f5f5"/><text x="86" y="302" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">NO</text><rect x="512" y="222" width="36" height="18" fill="#f5f5f5"/><text x="514" y="236" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">YES</text><line x1="496" y1="344" x2="544" y2="344" stroke="#bf4520" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><line x1="72" y1="376" x2="72" y2="404" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="84" y="384" width="28" height="18" fill="#f5f5f5"/><text x="86" y="398" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">NO</text><rect x="512" y="318" width="36" height="18" fill="#f5f5f5"/><text x="514" y="332" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">YES</text><line x1="496" y1="440" x2="544" y2="440" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="24" y="24" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="51" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P1</tspan>  Only describes a product, decision or history?</text><text x="38" y="73" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">no obligation, step or location</text><rect x="548" y="24" width="228" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><text x="562" y="51" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start">OTHER</text><text x="562" y="73" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">docs, ADR, ticket</text><rect x="24" y="120" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="147" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P2</tspan>  Agent reads it anyway while doing the task?</text><text x="38" y="169" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">code, config, --help, opened README</text><rect x="548" y="120" width="228" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><text x="562" y="147" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start">NONE</text><text x="562" y="169" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">delete</text><rect x="24" y="216" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="243" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P3</tspan>  A script decides every part, no judgment?</text><text x="38" y="265" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">from tool-call input or repo state</text><rect x="548" y="216" width="228" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><text x="562" y="243" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start">HOOK</text><text x="562" y="265" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">hook or permission</text><rect x="24" y="312" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="339" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P4</tspan>  Standing trigger, or a shared location fact?</text><text x="38" y="361" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">every turn, or an action inside many tasks</text><rect x="548" y="312" width="228" height="64" rx="6" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="562" y="339" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#bf4520" text-anchor="start">AGENTS.md</text><text x="562" y="361" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">REPO or GLOBAL</text><rect x="24" y="408" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="435" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P5</tspan>  Task trigger named by the user's request</text><text x="38" y="457" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">otherwise</text><rect x="548" y="408" width="228" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><text x="562" y="435" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start">SKILL</text><text x="562" y="457" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">skill covering the task</text><rect x="24" y="512" width="752" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-dasharray="5,4"/><text x="38" y="539" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">L</tspan>  Then for every unit: absolute or home path, host, IP, person's name?</text><text x="38" y="561" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">yes: MACHINE, local layer only, never in a repository with a remote · no: PORTABLE</text></svg><figcaption>Figure 2. The placement procedure v3, as rated. A unit goes down the questions until one applies; the layer check L follows for every unit. The focal outcome is the instruction file, where v3 puts every standing obligation as text, optionally injected by a hook.</figcaption></figure>
+<p>This is v3 as the raters used it, shortened; Appendix A prints the rated text verbatim. Apply it to one unit at a time and label the unit as a whole. The first question that applies decides. (The rated text says "P1–P6"; it has five questions.)</p>
+<p>Terms:</p>
+<ul>
+<li><b>Task trigger.</b> The kind of task can be read from the user's request alone, before any tool call ("write a Dockerfile", "write a paper", "review this").</li>
+<li><b>Standing trigger.</b> Everything else: every reply or turn, or an action that occurs inside many different tasks (commit, file a ticket, finish, delegate, write to memory, search code, change a flow).</li>
+<li><b>Location fact.</b> A unit that says where something is or what a file contains (a path, a file, a command).</li>
+</ul>
+<p>The questions:</p>
+<ol>
+<li><b>P1 OTHER.</b> No obligation, step or location fact, and not the reason for one. It only describes how a product works, a decision, open work or history → its documentation, a decision record, a ticket or memory. A unit that explains a rule, step or tool behavior stated in the same file goes where that rule goes.</li>
+<li><b>P2 NONE.</b> Derivable: the agent doing the task would anyway read a file or run a command that states the same (code, configuration, <code>--help</code>, a schema, a README the task opens, the file's header, git history). This also covers a unit that only names another skill to route there. A source the agent would first have to search for does not count. → delete.</li>
+<li><b>P3 HOOK.</b> A script can decide every part from the tool call's input or the repository state, without model judgment → hook or permission rule. A heuristic scanner that can miss cases is judgment. If any part needs judgment, go on; a hook may still enforce the checkable part.</li>
+<li><b>P4 instruction file.</b> A standing trigger, or a location fact used outside one skill's task. It goes in the project file if it names something that exists only in one repository, else in the global file. Decide by content, not by the file it sits in. An obligation with a standing trigger lives as text in an instruction file, or a hook injects it at the action, never only in a skill.</li>
+<li><b>P5 SKILL.</b> A task trigger, including a location fact only one skill's task uses → the skill whose description covers the task, or a new one.</li>
+</ol>
+<p>The layer test <b>L</b>: a unit is MACHINE if it contains an absolute or home path, a host name, an IP address or port, a person's name, or a dated decision of a named person. Command, tool, model and repository-relative names and "the user" are PORTABLE. Machine content is never committed to a repository with a remote. It lives in a local layer: the global instruction file and hooks under version control without a remote, or a local file that a session-start hook prints. Claude Code never reads an <code>AGENTS.local</code> file, and a local <code>CLAUDE.local</code> file stops it from reading <code>AGENTS.md</code> [2].</p>
+<p>Unrated proposals that follow from the debate and the audit:</p>
+<ul>
+<li><b>P4 limit.</b> Only the obligation sentence of a standing-trigger skill belongs in the instruction file. For the four such skills (commit, ticket, memory, parallel work) the global file already has that sentence. Each of its rules A2, A6, B1 and A5 states the obligation and names the skill, for example A2: "Commit, push and merge verified in-scope work under his standing approval with <code>git-workflow</code>", and B1: "Use <code>using-brain</code> every session: retrieve before work, record qualifying durable learning before finishing." So for these four skills nothing moves. Other routine actions, such as editing a skill file, have no such rule. What is open is the skill detail, which loads rarely. An observational comparison of errors with and without the skill cannot decide this: only 2 and 5 sessions loaded it, and they chose to. It needs an intervention: a hook loads the skill in alternating sessions, the error measure (for example commit-rule breaches found in the history) is fixed beforehand, and the sample size follows from the observed error rate. Until then the detail stays where it is.</li>
+<li><b>Narrower layer test.</b> Mark MACHINE only a statement that is true only on this machine: home and absolute paths, the host name, local addresses and ports, private accounts. A person's name alone does not make a unit MACHINE, so a maintainer's name and an authorship rule naming the owner stay in their shared files. The inventory counts the owner's name too, so its counts are candidates for inspection under this test, not confirmed breaches.</li>
+<li><b>Portable skills.</b> A skill names no other skill, and runs no file outside its folder; shared code becomes a command on the PATH. Hooks call commands, never paths inside a skill.</li>
+<li><b>Budget.</b> A script checks that the global file plus the largest project file stay at or below 28 KiB, the Codex cap [5] with margin. Today they are at 30.7 KB, about 2 KB over. Which 2 KB should leave is not decided by this study.</li>
+<li><b>Hook injection at an action</b> stays an open option. We do not recommend it as a placement until it is measured against text alone.</li>
+</ul>
+
+<h2>6 Discussion</h2>
+<h3>6.1 The owner's six positions</h3>
+<ol>
+<li><b>"It must be unambiguous what goes into the instruction file and what into a skill."</b> The trigger criterion comes close. P4 and P5 reached 84–87 % and 86–93 % agreement between independent raters in both conditions. The rule as a whole is not yet unambiguous: P2 failed, and P1 and P3 are untested.</li>
+<li><b>"Build the instruction file like a skill: a pointer to an index instead of a long path table."</b> A pointer to a skill loaded before 5 % of routine actions. Looking up a path is routine. Reading an index file was not measured, but by analogy a location used across tasks is safer as one line in the instruction file, within its budget. Locations one skill's task needs belong in that skill.</li>
+<li><b>"A skill for the path map."</b> Not supported. Both debaters withdrew it, because the map has a standing trigger and would load like the commit skill.</li>
+<li><b>"Skills do not reference skills; they are model- and harness-agnostic and orthogonal."</b> P2 would delete a unit that only routes to another skill, but P2 failed its agreement bar, so this is not yet decidable by the procedure. The setup has 21 such references today.</li>
+<li><b>"Loading a skill by hook, or naming it in the instruction file, is fine, because those are the system-specific layer."</b>
+<ul>
+<li>The layer argument holds.</li>
+<li>Where the instruction file names the skill, it was still rarely loaded before routine actions (2 of 92 commits). We have no sessions without the naming to compare.</li>
+<li>A session-start hook loads text into every session where it runs. The harness may cut long output to a 2 KB preview, so the body need not arrive in full.</li>
+</ul></li>
+<li><b>"System-specific content is not committed."</b>
+<ul>
+<li>The layer test is reliable (100 % agreement on three ratings), but as rated it also flags names a shared repository needs. The narrower test of Section 5 is meant to fix that and is untested.</li>
+<li>By the inventory's string list, 18 shared skills and 3 shared project files contain candidate machine-specific lines today; each needs inspection under the narrower test.</li>
+<li>Both debaters read "committed" as "shared to a remote". Under that reading, local version control of the machine layer stays allowed and keeps rule changes reversible.</li>
+<li>If the owner means "never under version control", the machine layer loses that history. This choice is the owner's.</li>
+</ul></li>
+</ol>
+
+<h3>6.2 Can one context-engineering skill keep a system in order?</h3>
+<p>As a home for the placement procedure, yes: the rated text is 3.3 KB and fits in a skill's body. Whether one skill can hold all knowledge needed to audit and set up a system, we did not test. The setup's context-engineering skill already holds most of the procedure's parts.</p>
+<p>As the thing that audits "always", our data speak against it:</p>
+<ul>
+<li><b>It rarely loaded when needed.</b> It was loaded before 2 of 11 instruction-file edits (interval 0.05–0.48). Its sibling skill for writing skills loaded before 1 of 10 skill edits. Loading is not following: edits without the skill may still have been right.</li>
+<li><b>It is near its size limit.</b> The body is 17.9 KB (about 4,500 tokens, against the specification's recommendation of under 5,000 [1]). It carries 49.5 KB of references.</li>
+<li><b>It does not meet the layer test.</b> It names three other skills. It contains machine-specific lines (4 in the body, 16 in its tracked files).</li>
+</ul>
+<p>An untested proposal that follows from the placement: the skill keeps the portable procedure (setting up or auditing is a requested task). A script runs the mechanical checks; this study's inventory script already counts skill-to-skill references, machine strings in shared repositories and sizes, but it cannot judge placement by P1–P5. A local adapter holds the machine-specific part. Whether an edit to a context file should bring the procedure into context by a hook is the open debate point.</p>
+
+<h3>6.3 How the system keeps improving</h3>
+<p>The companion study proposes a loop [11]: tag findings by rule, record each change, check its effect, and escalate a recurring failure from text to a mechanism, then to the owner, instead of appending sentences. An independent review of six proposals from that study found major defects in five [16]:</p>
+<ul>
+<li>Its approval gate for owner-origin rules fails open. 24 of 70 rules have no origin entry, so changes to them would pass without the owner.</li>
+<li>The escalation to the owner ends in a channel that study shows unused.</li>
+<li>The effect check should not be adopted yet, because the data give too little power.</li>
+</ul>
+<p>The loop is therefore a proposal, not an established mechanism. This study adds two inputs to it, both untested as parts of a loop:</p>
+<ul>
+<li><b>Where a fix goes.</b> A new or changed sentence can be placed by P4 and P5, where the raters agreed.</li>
+<li><b>A mechanical check.</b> The inventory script finds machine strings of its own definition, skill-to-skill references and sizes on every change. It cannot judge placement.</li>
+</ul>
+<p>Skill loading does not work as an effect signal for routine rules. It is low for every routine skill we measured, so it cannot tell them apart. How the system should improve itself is therefore not established by this study.</p>
+
+<h3>6.4 Relation to vendor advice</h3>
+<p>The vendor split, "facts and always-rules to the file, procedures to skills" [2]–[4], leaves open a procedure that is needed during a routine action. In our data the commit skill was loaded before 2 % of commits, although the global file names it. This fits the vendor observation that a skill often goes unused [8]. It does not show that the commit rule went unfollowed: the global file also states commit rules itself, and we did not measure outcomes.</p>
+
+<h2>7 Limitations</h2>
+<ul>
+<li><b>Loading is not following.</b> We count whether a skill was loaded, not whether the action was done right. Skill content can also arrive uncounted: through the global file's own rules, hook texts, reference files, resumed history, or a subagent.</li>
+<li><b>The arms are not comparable.</b> Routine and review arms differ in skill, session kind, measure (before against any time) and frequency. No arm has a control.</li>
+<li><b>Request detection is a keyword match.</b> The first-message arm uses a regular expression and a length cap; 9 of 27 matches were true requests. The lead model session judged them from excerpts, without a second judge. Only review requests were frequent enough. Most matches are tasks sent by another session, not typed by the owner.</li>
+<li><b>Some loads are missed.</b> A Bash command that reads a skill file by <code>grep</code>, <code>tail</code>, <code>rg</code> or <code>awk</code> does not count as a load.</li>
+<li><b>The layer test is not validated.</b> Agreement on L shows reliability. Two counterexamples show that L as rated flags units a shared repository needs.</li>
+<li><b>One setup, one user, one harness for the loading data.</b> Codex and the third harness were not mined.</li>
+<li><b>Hook coverage is unknown.</b> Hook output is recorded in 182 of 1,387 transcripts, and the delivered part may be a preview.</li>
+<li><b>The hook result is observational.</b> 35 of 50 is sequence without a base rate.</li>
+<li><b>Raters are models of one vendor.</b> Opus 5.5 and Sonnet 5.5 may share blind spots. No human rated the units, and we did not measure agreement with the owner's own placement.</li>
+<li><b>One session did most of the work.</b> The lead session wrote the guideline, drew the samples and computed agreement. The raters were independent of it.</li>
+<li><b>Development on part of the data.</b> The guideline was revised twice on rater disagreements. Only test3 is clean. The thresholds were set after two rounds.</li>
+<li><b>Two questions are untested and one failed.</b> P1 and P3 were too rare in real files to test. P2 failed. The refuting debater's fix, that P2 and P3 require the rater to name the file, command or check, is not measured.</li>
+<li><b>The printed procedure is shortened.</b> Section 5 shortens v3; Appendix A prints the rated text. The proposals after it were not rated.</li>
+<li><b>Token estimate.</b> bytes/4 is an approximation. The first-request figures include the harness prompt and resumed history.</li>
+</ul>
+
+<h2>8 Conclusion</h2>
+<p>On this setup, a skill was rarely loaded before a routine action, at 5 %, even when the always-loaded instruction file names it by rule. A review skill was loaded in 7 of 9 sessions whose first message asked for a review, but also in 9 of 18 matched sessions that did not ask, so no contrast with requested tasks is shown. On this setup the obligations of the four standing-trigger skills (commit, ticket, memory, parallel work) already stand in the global file; what does not arrive is the skill's detail. Whether that detail is needed, and whether the file's own sentence is followed, was not measured.</p>
+<p>The placement procedure gives the same place twice in 89 % of fresh real units, with or without the unit's file; all four ratings agree on 76 %. The layer label is reliable but, as rated, too broad. The two trigger questions pass. The "derivable" question fails, and two questions are untested, so the pre-set rule for "done" is not met.</p>
+<p>On the owner's two questions: one skill can hold the procedure, but it did not load at the edits it should audit; and how the system should keep improving is not established here.</p>
+<p>Next steps: test the refuting debater's naming requirement for P2 and P3 on a sample enriched for those cases. Compare the raters with the owner's own placement on a subset, and rate the narrower layer test. Test by intervention whether loading the commit skill reduces commit-rule errors.</p>
+
+<h2>Appendix A: Guideline v3 as rated</h2>
+<p>Verbatim, except that three local file and folder names are replaced by descriptions. Its reason under P4 cites an earlier count (2 of 91 commit sessions); the final count is 2 of 92. It says "P1–P6" but has five questions.</p>
+<pre># Placement guideline for agent context, v3
+
+Apply to one instruction unit at a time (a sentence or list item). Answer P1–P6 in order; the
+first that applies decides the PLACE. Then answer L for the LAYER. Decide from the unit, its file
+and the file system alone; never ask the user. Label the unit as a whole.
+
+## Terms
+
+- Task trigger: the kind of task can be read from the user&#x27;s request alone, before any tool call
+  (&quot;write a Dockerfile&quot;, &quot;write a paper&quot;, &quot;review this&quot;).
+- Standing trigger: anything else: every reply or turn, or a kind of action that occurs inside
+  many different tasks (committing, filing a ticket, finishing, delegating, writing to memory,
+  searching code, changing a flow).
+- Location fact: says where something is or what a file contains (a path, a file, a command).
+
+## PLACE
+
+P1 No obligation, no step, no location fact, and not the reason for one: the unit only describes
+how a product works, records a decision, open work, or history. → OTHER (repo docs, ADR, ticket,
+memory). A unit that explains a rule, step or tool behavior stated in the same file is not P1:
+label it where that rule or step belongs (go on with its trigger).
+
+P2 Derivable: an agent doing the task would anyway read a file or run a command that states the
+same (code, config, `--help`, schema, a README the task opens, the file&#x27;s own header, git log);
+or the unit only names another skill to route there. A source the agent would first have to
+search for does not count. → NONE (delete).
+
+P3 Fully checkable: a script can decide every part of the unit from a tool call&#x27;s input or the
+repository state, without model judgment (a heuristic scanner that can miss cases is judgment).
+→ HOOK (or permission rule). If any part needs
+judgment, P3 does not apply; go on (a hook may still enforce the checkable part).
+
+P4 Standing trigger, or a location fact used outside one skill&#x27;s task. → AGENTS.md: REPO if the
+unit names something that exists only in one repository (a repo-relative path, a repo-specific
+tool, service, gate or data set), else GLOBAL. Decide by content, not by the file it sits in.
+Reason: on this machine a skill named in AGENTS.md was loaded before its trigger in 2 of 91
+interactive sessions for commits and 9 of 78 for ticket filing; an obligation with a standing
+trigger therefore lives as text in AGENTS.md (or a hook injects it at the action), never only in
+a skill.
+
+P5 Task trigger (including a location fact only one skill&#x27;s task uses). → SKILL: the skill whose
+description covers the task (or a new one). Whether that skill is global or a repository&#x27;s
+own does not change the label.
+
+## LAYER
+
+L MACHINE if the unit contains: an absolute or `~` path; a host name, IP address or port; a
+person&#x27;s name; or a dated decision of a named person. Everything else is PORTABLE, including
+command names, tool names, model names, repository-relative paths and &quot;the user&quot;.
+
+Consequence (not part of the label): MACHINE content is never committed to a repository with a
+remote. It lives in the local layer: the global AGENTS.md and hooks under the home agent folder (local git,
+no remote), or a local file a session-start hook prints (Claude Code never reads
+a local-only AGENTS file, and a local-only CLAUDE file stops it from reading `AGENTS.md`).</pre>
+
+<h2>Appendix B: Decision rule</h2>
+<p>Translated from the German decision-rule file in the study folder [12], committed 2026-12-03 01:37:35 CET; the test3 label files carry the times 01:37:57 and 01:37:58.</p>
+<ul>
+<li>Place: agreement ≥ 0.85 and Cohen's κ ≥ 0.75 on test3.</li>
+<li>Each rule P1–P5: among the units where at least one rater names it as deciding, the places agree in ≥ 2/3; a rule with fewer than three such units counts as "not measured", not as passed.</li>
+<li>Layer: agreement ≥ 0.9.</li>
+<li>Useless result: place below 0.7 on test3, and no measured value the web search does not provide.</li>
+</ul>
+
+<h2>Data availability</h2>
+<p>The study folder <code>kontext-platzierung/</code> lives in a private working repository [12]. A public export may carry:</p>
+<ul>
+<li>the scripts <code>befolgung.py</code>, <code>inventar.py</code>, <code>stichprobe.py</code>, <code>stichprobe_test3.py</code>, <code>uebereinstimmung.py</code>, <code>hook_hinweis.py</code> and <code>grafiken.py</code>;</li>
+<li>the guideline versions <code>richtlinie-v1.md</code> to <code>richtlinie-v3.md</code>;</li>
+<li>the decision rule <code>ziel.md</code> (translated in Appendix B);</li>
+<li>the aggregate outputs: agreement files, the loading counts (<code>daten/befolgung-v2.json</code>; the superseded first run is <code>daten/befolgung-final.json</code>) and the hand check verdicts (<code>daten/review-anfragen-handpruefung.json</code>, without the message texts).</li>
+</ul>
+<p>Withheld are the sampled units and rater labels (<code>daten/stichprobe.json</code>, <code>daten/*-eingabe.json</code>, <code>daten/*-labels-*.json</code>) and the per-skill inventory. They quote the owner's private instruction files, name his paths and projects, and in part are owned by other repositories. The session transcripts stay on the owner's machine. The debate transcript is kept in <code>kontext-platzierung/debatte/</code> [15].</p>
+
+<h2>Contributions</h2>
+<p>Contributor roles follow the CRediT taxonomy [17].</p>
+<ul>
+<li><b>Sebastian:</b> Conceptualization (research question, the six positions, the two added questions), Resources (machine, subscriptions, session data), Supervision (commissioned the study through the coordinating session).</li>
+<li><b>Claude Opus 5.5, lead research session:</b> Methodology, Software (all study scripts except the hook-hint script), Investigation, Formal analysis, Data curation, Visualization, Writing – original draft and revision, guideline versions v1–v3.</li>
+<li><b>Claude Opus 5.5 and Claude Sonnet 5.5, rater subagents:</b> Investigation (independent placement of 180 unit ratings per model over four rating runs).</li>
+<li><b>Claude Sonnet 5.5, literature subagent:</b> Investigation (web searches and verification of sources [1]–[10]).</li>
+<li><b>Claude Opus 5.5 and Claude Fable 5.2, debate sides:</b> Validation, Formal analysis. The refuting side wrote the hook-hint script and the standing-skill size count; we re-ran both.</li>
+<li><b>Claude Fable 5.2, reviewer:</b> Validation (adversarial review, outsider reading, novelty search).</li>
+</ul>
+<p>No human verified the rater labels, the transcript mining or the numbers in this paper.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Agent Skills, "Specification," https://agentskills.io/specification, accessed Dec. 3, 2026.</li>
+<li>Anthropic, "How Claude remembers your project," Claude Code documentation, https://code.claude.com/docs/en/memory, accessed Dec. 3, 2026.</li>
+<li>Anthropic, "Best practices for Claude Code," Claude Code documentation, https://code.claude.com/docs/en/best-practices, accessed Dec. 3, 2026.</li>
+<li>M. Segner, "Steering Claude Code: when to use CLAUDE.md, skills, hooks, and subagents," Claude blog, Jun. 18, 2026, https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more.</li>
+<li>OpenAI, "AGENTS.md," Codex documentation, https://learn.chatgpt.com/docs/agent-configuration/agents-md, accessed Dec. 3, 2026.</li>
+<li>I. Gloaguen, N. Mündler-Sasahara, M. Müller, V. Raychev and M. Vechev, "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?," arXiv:2602.11988, v3, Sep. 2026.</li>
+<li>J. Lulla, S. Mohsenimofidi, M. Galster, J. M. Zhang, S. Baltes and C. Treude, "On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents," arXiv:2601.20404, 2026.</li>
+<li>J. Gao, "AGENTS.md outperforms skills in our agent evals," Vercel blog, Jan. 27, 2026, https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals.</li>
+<li>Lee, J. Lulla, S. Baltes and C. Treude, "Skill Roulette: Measuring Skill Invocation Rate Across LLM Coding Agents," registered report, arXiv:2611.23266, 2026.</li>
+<li>Li et al., "SkillsBench," arXiv:2602.12670, 2026.</li>
+<li>"Measure, Escalate, Don't Append: A Closed Loop for Self-Improving Agent Instructions," research report, <code>kontext-selbstverbesserung/paper/</code> in the private research working repository, Dec. 2026. Internal, not public.</li>
+<li>Study scripts, data, decision rule and literature notes, <code>kontext-platzierung/</code> in the private research working repository, Dec. 2026. Internal, not public; export as described under Data availability.</li>
+<li>E. B. Wilson, "Probable inference, the law of succession, and statistical inference," <i>J. Amer. Statist. Assoc.</i>, vol. 22, no. 158, pp. 209–212, 1927.</li>
+<li>J. Cohen, "A coefficient of agreement for nominal scales," <i>Educational and Psychological Measurement</i>, vol. 20, no. 1, pp. 37–46, 1960.</li>
+<li>"Peer debate: placement guideline for agent context," question and transcript, rounds 0–1, <code>kontext-platzierung/debatte/</code>, Dec. 3, 2026. Internal, not public.</li>
+<li>Claude Fable 5.2, "Review: six proposals for the rule-improvement loop," <code>kontext-platzierung/quellen/fable-review-1077-vorschlaege.md</code>, Dec. 3, 2026. Internal, not public.</li>
+<li><i>CRediT, Contributor Roles Taxonomy</i>, ANSI/NISO Z39.104-2022, 2022.</li>
+</ol>
+
+</main>
+</body>
+</html>
