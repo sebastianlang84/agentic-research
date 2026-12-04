@@ -1,12 +1,12 @@
 # Who should review Opus 5.5 work: fresh context or another model? (2026-12)
 
-Paper: [`../../papers/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf`](../../papers/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf)
-(HTML source and figures in `paper/`).
+Technical report: [`../../reports/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf`](../../reports/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf)
+(HTML source and figures in `report/`).
 
 The study compares reviewer arms on changes written by Opus 5.5: Opus reviewing its own change in
 its authoring context, Opus with a fresh context and a targeted review question, Fable 5.2 fresh,
 and GPT Sol fresh. Stage 1 used planted defects in three changes; stage 2 used natural defects
-from later fix commits. Working notes (plan, briefs) are in German; the paper is in English.
+from later fix commits. Working notes (plan, briefs) are in German; the report is in English.
 
 ## Contents
 
@@ -20,7 +20,7 @@ from later fix commits. Working notes (plan, briefs) are in German; the paper is
 | `auswertung.py` | Aggregates hits, false findings, tokens and cost per cell |
 | `alle.sh`, `block-s2.sh` | Batch scripts for stage 1 and the stage-2 block |
 | `faelle/A-nightshift/` | Stage-1 case A from a public repository: task, clean/planted/reviewed diff, replacements, finding |
-| `paper/` | Paper HTML, figures 1-3, and the two Fable 5.2 reviews of the paper |
+| `report/` | Report HTML, figures 1-3, and the two Fable 5.2 reviews of the report |
 
 ## Withheld
 
@@ -28,7 +28,7 @@ from later fix commits. Working notes (plan, briefs) are in German; the paper is
   (Market Digest, `faelle2/`), their candidate lists and the planting/expectation notes.
 - All runs (`laeufe/`), blind-scoring exports and scores (`bewertung/`), scoring keys, result
   JSON files, logs, the pre-study of old review runs, the plan review and the dated analysis
-  notes. The paper reports the aggregated numbers.
+  notes. The report gives the aggregated numbers.
 
 The scripts therefore do not run end to end from this copy: they expect the withheld case
 folders and the reviewer harness of the working setup (`~/.agents/skills/using-harnesses`).

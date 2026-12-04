@@ -5,7 +5,8 @@ helps, whether skills and instruction files pay off, and how a shared agent memo
 should be represented and retrieved.
 
 Each study freezes its cases and metrics before the first run, changes one lever, and reports
-what the measurement can and cannot show.
+what the measurement can and cannot show. Finished studies are written up as technical reports:
+paper-style and reviewed adversarially by a second model, but not peer-reviewed.
 
 ## How this repo is maintained
 
@@ -15,13 +16,13 @@ study: corrections go into the working repository first and are exported again.
 
 ## Studies
 
-| Study | Question | Paper |
+| Study | Question | Technical report |
 |---|---|---|
-| [`studies/2026-12-review-context-vs-model/`](studies/2026-12-review-context-vs-model/) | Does reviewing Opus 5.5 work gain more from a fresh context with a targeted review question, or from a different / stronger reviewer model (Fable 5.2, GPT Sol)? | [PDF](papers/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf) |
-| [`studies/2026-12-self-improving-agent-context/`](studies/2026-12-self-improving-agent-context/) | How can an agent harness keep its own rule files (AGENTS.md, skills, hooks) improving, adding, removing and changing rules, without the files only growing? | [PDF](papers/2026-12-self-improving-agent-context-measure-escalate-not-append.pdf) |
-| [`studies/2026-12-agent-context-placement/`](studies/2026-12-agent-context-placement/) | Where does each piece of agent context belong: global or repository instruction file, skill or hook, and public, repository or machine-only? | [PDF](papers/2026-12-agent-context-placement-skills-miss-routine-triggers.pdf) |
-| [`studies/2026-11-prompt-context-literature/`](studies/2026-11-prompt-context-literature/) | Literature review (German notes): rules with reasons vs. mandatory fields, abstention, rule density, sub-agents, handoffs, false success reports. | – |
-| [`studies/2026-12-ontology/`](studies/2026-12-ontology/) | Literature review and counts (German notes): would a formal ontology or graph memory help an agent system like ours, and how would one measure it? | – |
+| [`studies/2026-12-review-context-vs-model/`](studies/2026-12-review-context-vs-model/) | Does reviewing Opus 5.5 work gain more from a fresh context with a targeted review question, or from a different / stronger reviewer model (Fable 5.2, GPT Sol)? | [PDF](reports/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf) |
+| [`studies/2026-12-self-improving-agent-context/`](studies/2026-12-self-improving-agent-context/) | How can an agent harness keep its own rule files (AGENTS.md, skills, hooks) improving, adding, removing and changing rules, without the files only growing? | [PDF](reports/2026-12-self-improving-agent-context-measure-escalate-not-append.pdf) |
+| [`studies/2026-12-agent-context-placement/`](studies/2026-12-agent-context-placement/) | Where does each piece of agent context belong: global or repository instruction file, skill or hook, and public, repository or machine-only? | [PDF](reports/2026-12-agent-context-placement-skills-miss-routine-triggers.pdf) |
+| [`literature/2026-11-prompt-context-literature/`](literature/2026-11-prompt-context-literature/) | Literature review (German notes): rules with reasons vs. mandatory fields, abstention, rule density, sub-agents, handoffs, false success reports. | – |
+| [`literature/2026-12-ontology/`](literature/2026-12-ontology/) | Literature review and counts (German notes): would a formal ontology or graph memory help an agent system like ours, and how would one measure it? | – |
 | [`brain-experiments/2026-08-14-skill-effect/`](brain-experiments/2026-08-14-skill-effect/) | A/B harness: does a skill's text in the system prompt change outcomes on real bug-fix, feature and refactor tasks with hidden tests? | – |
 | [`brain-experiments/2026-11-03-rightsizing/`](brain-experiments/2026-11-03-rightsizing/) | Does an AGENTS.md working-style block change hidden-test pass rate and cost? Pre-registered plan and result. | – |
 | [`programs/brain-improvement-ladder/`](programs/brain-improvement-ladder/) | Umbrella program: improve the shared Brain through measured, reversible changes (E1, E2, …). | – |
@@ -40,8 +41,9 @@ study: corrections go into the working repository first and are exported again.
 ## Layout
 
 ```text
-papers/          Published papers (PDF)
-studies/         Self-contained studies: plan, scripts, briefs, public cases, paper sources
+reports/         Published technical reports (PDF)
+studies/         Self-contained studies: plan, scripts, briefs, public cases, report sources
+literature/      Literature reviews and notes (German), no experiments of their own
 programs/        Research programs: one hypothesis family per folder (program, cases, metrics, results.tsv)
 brain-experiments/  Pre-registered A/B experiments with their harness scripts
 harnesses/       Executable evaluators and schemas (TypeScript, Node >= 24)
@@ -57,7 +59,7 @@ results/         Output location for raw runs (not published, see results/README
 
 - Raw run outputs, transcripts, model reports, blind-scoring keys and scores.
 - Cases built from private repositories (code, diffs, task texts). The review study keeps only
-  the case from a public repository; the others are described in the plan and paper.
+  the case from a public repository; the others are described in the plan and report.
 - Personal or financial data of any kind.
 
 Paths in scripts and notes are written relative to the home directory (`~/`). Scripts that need
@@ -67,15 +69,15 @@ tests run on their own.
 ## Authors and contributions
 
 The work is done by Sebastian Lang together with Claude models: Opus 5.5 (planning, harnesses,
-runs, analysis, writing), Fable 5.2 (adversarial reviews of plans, analyses and papers) and
+runs, analysis, writing), Fable 5.2 (adversarial reviews of plans, analyses and reports) and
 Sonnet 5.5 (pre-screening and second blind scorer). In the review study GPT Sol also served as
-one reviewer arm under test. Contributions are listed per paper in its
+one reviewer arm under test. Contributions are listed per report in its
 "Contributions" section (CRediT style).
 
 ## License
 
 - Code (scripts, harnesses, programs' executable files, `package.json`): MIT, see [`LICENSE`](LICENSE).
-- Papers, notes, plans, briefs, figures, cases, case data and docs: Creative Commons Attribution 4.0
+- Reports, notes, plans, briefs, figures, cases, case data and docs: Creative Commons Attribution 4.0
   International (CC BY 4.0), see [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt).
 - Code excerpts inside cases keep the license of their source repository. The one code case,
   `studies/2026-12-review-context-vs-model/faelle/A-nightshift/`, comes from nightshift (MIT).
