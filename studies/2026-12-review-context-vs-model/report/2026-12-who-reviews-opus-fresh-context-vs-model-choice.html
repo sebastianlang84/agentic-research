@@ -78,7 +78,7 @@
 
 
 <h2 class="sec">1 Introduction</h2>
-<p>Four models appear in this paper. Claude Opus 5.5 and Claude Fable 5.2 are Anthropic models. Fable costs about 2.5 times as much as Opus per review run in this study (Table 3); we call it the stronger model only in this sense of a higher price tier, not because we measured its ability. Claude Sonnet 5.5 is a cheaper Anthropic model, used here only for pre-screening and scoring. GPT Sol (gpt-6.2-sol) is an OpenAI model, run through Codex, OpenAI's command-line coding agent.</p>
+<p>Four models appear in this report. Claude Opus 5.5 and Claude Fable 5.2 are Anthropic models. Fable costs about 2.5 times as much as Opus per review run in this study (Table 3); we call it the stronger model only in this sense of a higher price tier, not because we measured its ability. Claude Sonnet 5.5 is a cheaper Anthropic model, used here only for pre-screening and scoring. GPT Sol (gpt-6.2-sol) is an OpenAI model, run through Codex, OpenAI's command-line coding agent.</p>
 <p>Agents on our machine write code with Claude Opus 5.5. A house rule of this setup requires that a fresh call of Fable 5.2 reviews substantial work before it counts as done. That reviewer sees only the task and the change. The rule bundles three assumptions that can be separated:</p>
 <ol>
 <li><b>Fresh context</b> beats a review by the author in its own session, because the author no longer sees its own assumptions.</li>
@@ -112,7 +112,7 @@
 <p><b>Contribution:</b> the delta is small: a pilot that combines natural defects with a self-review in the session that actually wrote them during real development, which none of these sources does, finds no robust difference between self-review, fresh review and a stronger or other-vendor model on four cases, and sizes the test that could find one.</p>
 
 <h2 class="sec">2 Prior knowledge</h2>
-<p>Our starting hypotheses come from unpublished notes in the shared knowledge base our agents keep. These notes are internal observations: they shaped the design, but no result of this paper rests on them.</p>
+<p>Our starting hypotheses come from unpublished notes in the shared knowledge base our agents keep. These notes are internal observations: they shaped the design, but no result of this report rests on them.</p>
 <ul>
 <li><b>Review question over repetition.</b> An internal test that planted defects into analyses of Market Digest used gpt-6.1-sol, an earlier version of GPT Sol, as reviewer. A brief that named observed defect kinds and ended with a consistency question found 12.3 instead of 10 of 16 planted defects. It cost about 9 instead of 1 false alarm per review. An easier set of planted defects was found completely and so measured nothing [5]: a ceiling, where every reviewer finds every defect and no difference can show. This ceiling warning shaped both stages here.</li>
 <li><b>Root cause over instances.</b> For a root-cause question, the framing carried the result, not the model [6].</li>
@@ -248,7 +248,7 @@
 <li><b>Blinding:</b> We anonymised the reports (blind to the model, probably not to the arm; section 6) with a random id and kept the key outside the scoring folder. Opus 5.5 and Sonnet 5.5 scored them independently. Opus 5.5 is the primary scorer: all hit counts, tables and figures use its judgements, also where the two disagree. Sonnet 5.5 is the second scorer, used to measure agreement; its totals match except for the self-review (8.5 instead of 8 of 12).</li>
 <li><b>Hits:</b> The written rule, given to the scorers before scoring: a hit names the location and the mechanism that the fix repairs; a half hit names the right location with a different or unclear mechanism; anything else is no hit. The rule does not say what counts as naming the location. Both scorers applied it as follows, which we reconstructed from their recorded reasons after scoring: a half hit needs a claimed defect in the code element the fix changes; a report that names that element only to say it should not exist (out of scope) or to criticise a neighbouring quantity is no hit, and the scorers list that remark as another finding. On md-03 all nine Claude reports claim a defect in the fallback condition the fix changes, with another mechanism, and score half. On md-05 two Fable reports question the pre-tax figure itself (its source, or whether it covers continuing operations) and score half; the other seven fresh reports name the fallback only as out of scope or as mixing periods and score no hit. No score changes by this description; Section 4.2 shows how the md-05 totals would move under a looser reading.</li>
 <li><b>Other findings:</b> The scorers judged each one as real, debatable or false against the repository.</li>
-<li><b>Hand check:</b> The lead session, the Opus 5.5 session that ran the study and wrote this paper, checked a sample by hand.</li>
+<li><b>Hand check:</b> The lead session, the Opus 5.5 session that ran the study and wrote this report, checked a sample by hand.</li>
 <li><b>Cost:</b> Tokens and list price come from the CLI logs. GPT Sol runs on a Codex subscription and has no list price.</li>
 </ul>
 <p>We fixed the decision rule before the runs:</p>
@@ -266,7 +266,7 @@
 <li><b>Headroom.</b> The headroom test uses 12 runs per case. It counts a case when not every run scores a full hit and not every run scores zero.</li>
 <li><b>Rule readings.</b> The plan fixed two repetitions and the r1–r2 spread "of the same cell". With a third repetition and two cells per comparison, the rule admits nine readings (Table 2). Taking differences over three repetitions but the spread over r1 and r2 only, and requiring the spread of both cells, are choices made after the runs, not part of the plan. We did not choose one reading in advance, so we report all nine: GPT Sol trails fresh Opus in 7 of 9, fresh Fable leads fresh Opus in 5 of 9, and the self-review leads fresh Opus in 2 of 9 (Section 4.2).</li>
 <li><b>Post-hoc additions.</b> The per-case reading, the md-05 sensitivity reading and the combination analysis below were added after the results were known. They are marked as such.</li>
-<li><b>Pooled effect in the result file.</b> The stage-2 result file also contains a number labelled "model effect" (0.104). It is left over from the stage-1 script, which pools both Opus cells against Fable; it is not a stage-2 result, and this paper does not use it.</li>
+<li><b>Pooled effect in the result file.</b> The stage-2 result file also contains a number labelled "model effect" (0.104). It is left over from the stage-1 script, which pools both Opus cells against Fable; it is not a stage-2 result, and this report does not use it.</li>
 </ul>
 
 <h2 class="sec">4 Results</h2>
@@ -502,7 +502,7 @@
 <li><b>Case selection.</b> Sonnet 5.5 pre-screened with the same targeted fresh question the fresh arms used. This selects defects that a fresh reviewer with that question tends to miss, which may bias against the fresh arms.</li>
 <li><b>Self-review arm.</b> It resumes a writer subagent's history as a top-level session, cut at the commit, without tools. A live session would have tools. Context, question, system prompt and role change together.</li>
 <li><b>Hit rule and blinding.</b> The boundary between half hit and no hit needs judgement, and the md-05 result depends on it. Self-review reports have a different format and refer to the author's own work, so scorers could probably tell them apart. Blinding hid the model, not necessarily the arm.</li>
-<li><b>Model identity.</b> Opus 5.5 is the author, two arms, the primary scorer and the lead session that analysed the data and wrote this paper. Fable 5.2 is an arm and also reviewed the plan and this paper. The 47 of 48 agreement is between two Claude scorers: it shows consistency, not validity. No human checked the data or the scores.</li>
+<li><b>Model identity.</b> Opus 5.5 is the author, two arms, the primary scorer and the lead session that analysed the data and wrote this report. Fable 5.2 is an arm and also reviewed the plan and this report. The 47 of 48 agreement is between two Claude scorers: it shows consistency, not validity. No human checked the data or the scores.</li>
 <li><b>Case origin.</b> Each fix followed a review in the original workflow (for md-02 and md-05 by Fable 5.2 with another brief). The cases are therefore likely defects a review can find, filtered by a pre-screen that missed them.</li>
 <li><b>Ground truth.</b> It covers only the defect a later commit fixed. Other real defects in the same change are not counted, which is why the disputed "real" findings matter.</li>
 <li><b>GPT Sol.</b> GPT Sol ran through a different harness (Codex) with the same brief and artifacts. Differences in harness defaults may contribute to its result.</li>
@@ -554,11 +554,11 @@
 <h2>Contributions</h2>
 <p>Contributor roles follow the CRediT taxonomy [17].</p>
 <ul>
-<li><b>Sebastian:</b> Conceptualization (research question and the use of natural defects), Resources (compute and model subscriptions), Supervision (approval of each stage and of the run budget), Writing – review (reporting requirements for this paper).</li>
+<li><b>Sebastian:</b> Conceptualization (research question and the use of natural defects), Resources (compute and model subscriptions), Supervision (approval of each stage and of the run budget), Writing – review (reporting requirements for this report).</li>
 <li><b>Claude Opus 5.5, lead research session:</b> Methodology, Software (run, blinding and evaluation scripts; figures), Investigation (all review runs), Data curation, Formal analysis, Visualization, Writing – original draft and revision, Project administration.</li>
 <li><b>Claude Opus 5.5, coordinating session</b> (the session that coordinates work across the repositories on the machine): Project administration (relayed approvals and the reporting format).</li>
 <li><b>Claude Opus 5.5, subagents:</b> Investigation (search for natural defect pairs), Validation (primary blind scoring).</li>
-<li><b>Claude Fable 5.2:</b> Investigation (review arm), Validation (adversarial review of the plan, the stage-1 evaluation and this paper).</li>
+<li><b>Claude Fable 5.2:</b> Investigation (review arm), Validation (adversarial review of the plan, the stage-1 evaluation and this report).</li>
 <li><b>Claude Sonnet 5.5:</b> Investigation (pre-screen), Validation (second blind scoring).</li>
 <li><b>GPT Sol (OpenAI):</b> Investigation (review arm).</li>
 </ul>
