@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Who Should Review Code Written by Claude Opus? Four Real Defects Are Too Few for an Answer</title>
+<title>Who Should Review Code Written by Claude Opus? A Pilot Study</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 20mm 18mm 22mm 18mm; }
@@ -47,13 +47,13 @@
 </head>
 <body>
 <main>
-<h1>Who Should Review Code Written by Claude Opus? Four Real Defects Are Too Few for an Answer</h1>
+<h1>Who Should Review Code Written by Claude Opus? A Pilot Study</h1>
 <div class="sub"><span><b>Sebastian Lang</b></span> · <span><b>Claude Opus 5.5</b> (Anthropic)</span> · <span><b>Claude Fable 5.2</b> (Anthropic)</span> · <span><b>GPT Sol</b> (OpenAI)</span> · <span><b>Claude Sonnet 5.5</b> (Anthropic)</span><br>Roles are listed under Contributions · Research report · December 2026</div>
 
 <div class="key">
 <p><b>Question.</b> When Claude Opus 5.5 has written code, who finds its defects best: Opus reviewing its change in the session that wrote it, or a fresh reviewer that sees only the task and the change (Opus again, Anthropic's pricier Fable 5.2, or OpenAI's GPT Sol)?</p>
 <p><b>Answer.</b> We used four real defects in code Opus wrote, each later fixed, and ran each reviewer three times per defect: 12 tries per reviewer. A try that names the code the fix changed and the defect's cause scores 1; one that names that code with a wrong cause scores half. Opus in its own session and fresh Fable each scored 8 of 12, fresh Opus scored 5.5 of 12, GPT Sol 1.5 of 12. We compared each score with fresh Opus, which differs from the self-review in context and from Fable in model. Our rule, fixed before the runs, counts a difference as a hint only if it exceeds the variation between repeated runs. It can be applied in nine variants, some chosen after the runs. No difference counted as a hint in all nine; GPT Sol's lower score counted in 7 of the 9. Besides context, the self-review differs from the fresh reviews in its prompt and role, and the fresh reviewers' prompt was not varied.</p>
-<p><b>So what.</b> Nothing here justifies replacing the reviewer we use today, fresh Fable. A test that can decide needs 20 to 50 or more cases, estimated from how much the per-case differences varied here.</p>
+<p><b>So what.</b> Four defects are too few to decide which reviewer is best, so nothing here justifies replacing the reviewer we use today, fresh Fable. A test that can decide needs 20 to 50 or more cases, estimated from how much the per-case differences varied here.</p>
 </div>
 
 <h2>Abstract</h2>
@@ -258,8 +258,8 @@
 <text x="16" y="276" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">Cell: hits out of 3 repetitions (half hit = 0.5), primary blind scorer; below, full and half hits.</text>
 <text x="16" y="290" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">Darker = more hits; scale 0 to 3. Debatable: further findings per report rated debatable.</text>
 <rect x="16" y="302" width="12" height="12" fill="rgba(191,69,32,0.85)" stroke="#bf4520"/>
-<text x="36" y="312" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">Focal cell: md-05, where the self-review scores higher only if fresh reports</text>
-<text x="36" y="326" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">that name the location score zero (section 4.2).</text>
+<text x="36" y="312" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">Focal cell: md-05, where the self-review's higher score counts as a hint only if fresh</text>
+<text x="36" y="326" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">reports that name the location score zero (section 4.2).</text>
 </svg></figure>
 <p class="cap"><b>Figure 2.</b> Hits per arm and case, three repetitions, primary scorer, half hit = 0.5, split into full and half hits. Cases: md-02 unit check, md-03 fallback to the cached industry code (SIC), md-05 source tag of the pre-tax figure, md-06 Yahoo quote type. Right: further findings per report that the primary scorer rated debatable, that is, neither clearly real nor clearly false. Self-review and fresh Fable score 8 of 12 (6 and 5 full hits), fresh Opus scores 5.5 (3 full), GPT Sol 1.5 (none: three half hits on md-02). The accent marks md-05, whose result depends on how half hits are scored.</p>
 <figure><svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig3-readings-title fig3-readings-desc">
@@ -366,7 +366,7 @@
 
 <h2 class="sec">5 Discussion</h2>
 <p><b>Core question.</b> Stage 2 does not answer it (Figure 3). The review question is not tested: stage 1 hit a ceiling and stage 2 did not vary it. The self arm also differs in system prompt, role and question, so even a clear difference could not be attributed to context alone.</p>
-<p><b>Facts from the author's session.</b> md-05 shows the expected mechanism, a fact from the session; whether it is a better result depends on half-hit scoring. In md-03 and md-06, which also need outside knowledge, no self-review cites a comparable fact (whether the session held one, we did not check). Plausible, but seen once.</p>
+<p><b>Facts from the author's session.</b> md-05 shows the expected mechanism, a fact from the session; whether its higher score counts as a hint depends on half-hit scoring. In md-03 and md-06, which also need outside knowledge, no self-review cites a comparable fact (whether the session held one, we did not check). Plausible, but seen once.</p>
 <p><b>Stronger model.</b> Fable scored higher than fresh Opus on three of four cases, at 2.5 times the cost per run. Whether fresh Opus could replace Fable stays open; the data slightly favour keeping Fable.</p>
 <p><b>Other vendor.</b> GPT Sol's reports were short, about two findings each on scope and tests. With a defect list not tailored to the cases, no tools and another agent program (Codex), this says GPT Sol in this setup adds little for Opus code, not how good a reviewer it is.</p>
 <p><b>Practical consequence.</b> Nothing here justifies changing the house rule. A self-review plus a fresh review is the pattern most worth a planned test: cheap with a warm cache (warmth in live use not measured), and single reviews did not find defects that another arm found. Song [2] reports a related pattern, where the second review differs in model, here in context.</p>
@@ -388,7 +388,7 @@
 <p>For a target effect of 0.2 per run, the per-case differences (standard deviation about 0.5 as scored, 0.32 under the hypothetical md-05 scoring) give about 20 to 50 cases at a 5% false-positive rate (α = 0.05) and 80% power, the chance to detect a true effect of that size (four values; the need may be higher). This uses self-review against fresh Opus; fresh Fable against fresh Opus, the comparison that matters for the house rule (+0.17, 0, +0.33, +0.33 per case; standard deviation about 0.16), would need only about 5 cases, fragile at four values; we size by the noisier comparison. At 50 cases, five arms (the four here plus a self-review given the fresh question) with two repetitions give 500 review runs, about USD 141 at list price without scoring. The binding constraint is cases: about 1% of fix commits yielded a usable case, so 20 to 50 cases need about 2,200 to 5,500 fix commits. Details, subscription usage and design changes: Appendix F.</p>
 
 <h2 class="sec">8 Conclusion</h2>
-<p>For code written by Opus 5.5, this pilot shows neither that a review with fresh context finds more defects than the author's own review nor that a stronger reviewing model finds more than Opus: no comparison counts as a hint under every variant of the pre-set rule. The difference that counts in the most variants is a hint that GPT Sol, in this setup, finds fewer defects than fresh Opus; Fable's higher score than fresh Opus counts in 5 of 9 variants, the planned design among them, but not under the stricter ones. Post hoc, on md-05 the author's session supplied a fact fresh reviewers lacked, and the self-review's higher score there depends on half-hit scoring; self-review and fresh review each failed to find some defects the other found (within the spread). A decisive answer needs roughly 20 to 50 or more cases, one variant of the rule fixed in advance and a written half-hit criterion.</p>
+<p>For code written by Opus 5.5, this pilot shows neither that a review with fresh context finds more defects than the author's own review nor that a stronger reviewing model finds more than Opus: no comparison counts as a hint under every variant of the pre-set rule. The difference that counts in the most variants is a hint that GPT Sol, in this setup, finds fewer defects than fresh Opus; Fable's higher score than fresh Opus counts in 5 of 9 variants, the planned design among them, but not under the stricter ones. Post hoc, on md-05 the author's session supplied a fact fresh reviewers lacked, and whether the self-review's higher score there counts as a hint depends on half-hit scoring; self-review and fresh review each failed to find some defects the other found (within the spread). A decisive answer needs roughly 20 to 50 or more cases, one variant of the rule fixed in advance and a written half-hit criterion.</p>
 
 <h2 class="sec">Data availability</h2>
 <p>Scripts (<code>lauf.py</code>, <code>blind.py</code>, <code>auswertung.py</code>), briefs, the plan and log (<code>plan.md</code>) and the stage-1 case A (from nightshift, our public overnight agent pipeline) are published in the public repository <code>agentic-research</code> under <code>studies/2026-12-review-context-vs-model/</code>.</p>
@@ -562,7 +562,7 @@
 <tr><td>Fable fresh − Opus fresh</td><td>+0.31 / 0.13, 0.25, 0.19 → both, own, mean</td><td>+0.21 / 0.25, 0.38, 0.25 → none</td><td>+0.21 / 0.13, 0.25, 0.19 → own, mean</td><td class="n">5 of 9</td></tr>
 <tr><td>GPT Sol fresh − Opus fresh</td><td>−0.25 / 0, 0.25, 0.19 → own, mean</td><td>−0.33 / 0, 0.38, 0.25 → own, mean</td><td>−0.33 / 0, 0.25, 0.19 → both, own, mean</td><td class="n">7 of 9</td></tr>
 </table>
-<p class="cap"><b>Table 2.</b> Difference in mean score per run, followed by the spreads of the compared arm, of fresh Opus, and the mean over all four cells. "→" names the spread choices under which the difference counts as a hint. Primary scorer. Example, first row, first column: the self-review scores 0.31 higher; its own spread is 0.38, fresh Opus has 0.25, the mean is 0.19. 0.31 exceeds only the mean, so the difference counts as a hint under "mean" alone.</p>
+<p class="cap"><b>Table 2.</b> Difference in mean score per run, followed by the spreads of the compared arm, of fresh Opus, and the mean over all four cells. "→" names the spread choices under which the difference counts as a hint. Primary scorer. Example, first row, first column: the self-review scores 0.31 higher; its own spread is 0.38, fresh Opus has 0.25, the mean is 0.19. 0.31 is below its own spread 0.38, so it fails "own" and "both"; it exceeds the mean, so the difference counts as a hint under "mean" alone.</p>
 
 <p><b>Reading the table.</b></p>
 <ul>
