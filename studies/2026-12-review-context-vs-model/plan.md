@@ -194,4 +194,4 @@ Fehler, der die Läufe unbrauchbar macht, wird Stufe 1 nach Korrektur wiederholt
   GPT 1,5. Nach der Regel (Zellen, Streuung r1/r2) einziger Hinweis: GPT < Opus frisch; Kontext und
   Modell: nichts gezeigt. Nachträglich: selbst > Opus frisch bei md-05, hängt aber an der Halbtreffer-
   Bewertung (konsistent bewertet verschwindet er). Fable-Prüfung des Papers (1 BLOCKER, 4 MAJOR)
-  übernommen. Bericht: `paper/2026-12-who-reviews-opus-fresh-context-vs-model-choice.html` und `paper/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf`.
+  übernommen. Bericht: `paper/2026-12-who-should-review-code-written-by-claude-opus.html` und `paper/2026-12-who-should-review-code-written-by-claude-opus.pdf`.

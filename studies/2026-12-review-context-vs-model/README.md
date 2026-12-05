@@ -1,6 +1,6 @@
 # Who should review Opus 5.5 work: fresh context or another model? (2026-12)
 
-Technical report: [`../../reports/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf`](../../reports/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf)
+Technical report: [`../../reports/2026-12-who-should-review-code-written-by-claude-opus.pdf`](../../reports/2026-12-who-should-review-code-written-by-claude-opus.pdf)
 (HTML source and figures in `report/`).
 
 The study compares reviewer arms on changes written by Opus 5.5: Opus reviewing its own change in

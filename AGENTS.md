@@ -21,7 +21,7 @@ source: change it in its working repository and export again.
    limitations. Figures are made with the `diagram-design` skill. The report is reviewed by
    Fable 5.2 and filed as PDF.
 5. Report files carry descriptive names and live in `reports/`: `<yyyy-mm>-<topic-in-words>.pdf`, for example
-   `2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf`. Never `report.pdf` or similar. The title page carries the label "Technical Report"; reports are
+   `2026-12-who-should-review-code-written-by-claude-opus.pdf`. Never `report.pdf` or similar. The title page carries the label "Technical Report"; reports are
    not peer-reviewed and are not called papers.
 
 ## Publication rules
