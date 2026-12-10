@@ -1,7 +1,10 @@
 # Who should review Opus 5.5 work: fresh context or another model? (2026-12)
 
-Technical report: [`../../reports/2026-12-who-should-review-code-written-by-claude-opus.pdf`](../../reports/2026-12-who-should-review-code-written-by-claude-opus.pdf)
-(HTML source and figures in `report/`).
+Technical report: [`../../reports/2026-12-fable-finds-more-real-defects-than-opus-in-opus-commits.pdf`](../../reports/2026-12-fable-finds-more-real-defects-than-opus-in-opus-commits.pdf)
+(HTML in `report/`). It answers the model question on 25 random commits with an Opus co-author
+line, rated by an Opus and a Fable judge.
+
+Earlier pilot report (stages 1 and 2): [`../../reports/2026-12-who-should-review-code-written-by-claude-opus.pdf`](../../reports/2026-12-who-should-review-code-written-by-claude-opus.pdf).
 
 The study compares reviewer arms on changes written by Opus 5.5: Opus reviewing its own change in
 its authoring context, Opus with a fresh context and a targeted review question, Fable 5.2 fresh,
@@ -23,6 +26,10 @@ from later fix commits. Working notes (plan, briefs) are in German; the report i
 | `report/` | Report HTML, figures 1-3, and the two Fable 5.2 reviews of the report |
 
 ## Withheld
+
+- For the main study (stage 4): the 25 commits and their diffs (private repositories), all
+  review reports, judge verdicts, per-commit scores and the scripts that ran them (they contain
+  local paths); the report gives the aggregates.
 
 - Cases from private repositories: stage-1 cases B (MacroLens) and C (Brain), all stage-2 cases
   (Market Digest, `faelle2/`), their candidate lists and the planting/expectation notes.
