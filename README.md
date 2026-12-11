@@ -78,6 +78,13 @@ Sonnet 5.5 (pre-screening and second blind scorer). In the review study GPT Sol 
 one reviewer arm under test. Contributions are listed per report in its
 "Contributions" section (CRediT style).
 
+## Disclaimer
+
+The reports are research, not advice. Nothing here, including the report on market cycles and
+price forecasts, is investment, financial, legal or tax advice, or a recommendation to buy or
+sell any asset. Results describe past data under the stated method and do not predict future
+returns. Use at your own risk; the work is provided as is, without warranty.
+
 ## License
 
 - Code (scripts, harnesses, programs' executable files, `package.json`): MIT, see [`LICENSE`](LICENSE).
