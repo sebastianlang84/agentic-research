@@ -1,6 +1,6 @@
 # Who should review Opus 5.5 work: fresh context or another model? (2026-12)
 
-Technical report: [`../../reports/2026-12-fable-finds-more-real-defects-than-opus-in-opus-commits.pdf`](../../reports/2026-12-fable-finds-more-real-defects-than-opus-in-opus-commits.pdf)
+Technical report: [`../../reports/2026-12-model-judges-rate-more-fable-review-findings-real-than-opus.pdf`](../../reports/2026-12-model-judges-rate-more-fable-review-findings-real-than-opus.pdf)
 (HTML in `report/`). It answers the model question on 25 random commits with an Opus co-author
 line, rated by an Opus and a Fable judge.
 
