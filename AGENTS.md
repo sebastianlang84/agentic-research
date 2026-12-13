@@ -16,12 +16,14 @@ source: change it in its working repository and export again.
    with their path.
    - Cite only what was used.
    - A source read only through another one is marked as such ("cited after [n]").
-3. Reports are always written in English, whatever language the session uses.
+3. Reports are written in English, whatever language the session uses, and each is also published
+   in a German translation of the same text (Sebastian, 2026-12-13).
 4. A report follows paper style: abstract, introduction, method, results, discussion and
    limitations. Figures are made with the `diagram-design` skill. The report is reviewed by
    Fable 5.2 and filed as PDF.
 5. Report files carry descriptive names and live in `reports/`: `<yyyy-mm>-<topic-in-words>.pdf`, for example
-   `2026-12-who-should-review-code-written-by-claude-opus.pdf`. Never `report.pdf` or similar. The title page carries the label "Technical Report"; reports are
+   `2026-12-who-should-review-code-written-by-claude-opus.pdf`; the German translation adds `_de`
+   (`…-claude-opus_de.pdf`). Never `report.pdf` or similar. The title page carries the label "Technical Report"; reports are
    not peer-reviewed and are not called papers.
 
 ## Publication rules
