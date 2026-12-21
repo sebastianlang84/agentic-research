@@ -4,8 +4,8 @@ Controlled experiments on LLM coding agents: who should review agent work, how m
 helps, whether skills and instruction files pay off, and how a shared agent memory ("the Brain")
 should be represented and retrieved.
 
-Each study freezes its cases and metrics before the first run, changes one lever, and reports
-what the measurement can and cannot show. Finished studies are written up as technical reports:
+Each study states what its measurement can and cannot show. Where cases, metrics or decision
+rules were set or changed after the first run, the report says so. Finished studies are written up as technical reports:
 paper-style and reviewed adversarially by a second model, but not peer-reviewed.
 
 ## How this repo is maintained
