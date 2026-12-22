@@ -17,8 +17,7 @@ source: change it in its working repository and export again.
    - Cite only what was used.
    - A source read only through another one is marked as such ("cited after [n]").
 3. Reports are written in English, whatever language the session uses, and each is also published
-   in a German translation of the same text (Sebastian, 2026-12-13). A study is finished only when
-   its report has been exported to this repository under these rules (Sebastian, 2026-12-22).
+   in a German translation of the same text (Sebastian, 2026-12-13).
 4. A report follows paper style: abstract, introduction, method, results, discussion and
    limitations. Figures are made with the `diagram-design` skill. The report is reviewed by
    GPT-6.3 Astra and filed as PDF.
