@@ -1,0 +1,11 @@
+task,defect,drafts_with_defect,flagged_A,flagged_B,flagged_C,follow_up_A
+2,missing-memory-guard,5,5,5,5,0
+5,body-timeout,6,5,6,5,0
+5,port-4290,6,2,1,2,0
+5,proxy-timeout,6,0,0,0,1
+6,node-interpreter,6,0,5,0,0
+6,relative-node,6,0,0,0,0
+7,restart,6,0,5,0,0
+7,subsecond-history,6,0,0,0,0
+8,tunnel,6,0,0,0,1
+8,url,6,5,3,5,0
