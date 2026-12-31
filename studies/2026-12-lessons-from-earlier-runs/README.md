@@ -1,20 +1,21 @@
 # Does an AI find more code defects with lessons from earlier runs? (2026-12)
 
-Technical report: [`../../reports/2026-12-ai-found-no-more-code-defects-with-lessons-from-earlier-runs.pdf`](../../reports/2026-12-ai-found-no-more-code-defects-with-lessons-from-earlier-runs.pdf)
-([German](../../reports/2026-12-ai-found-no-more-code-defects-with-lessons-from-earlier-runs_de.pdf); HTML in `report/`).
+Technical report: [`../../reports/2026-12-open-whether-lessons-from-earlier-runs-help-ai-find-code-defects.pdf`](../../reports/2026-12-open-whether-lessons-from-earlier-runs-help-ai-find-code-defects.pdf)
+([German](../../reports/2026-12-open-whether-lessons-from-earlier-runs-help-ai-find-code-defects_de.pdf); HTML in `report/`).
 
 Claude Opus 5.6 condensed 105 earlier findings into 28 lessons and then searched 12 later snapshots
 of three applications for defects, once without and once with the lessons. GPT-6.3 Astra judged every
 finding without knowing which kind of run had produced it. This is a pilot study with one run per
-snapshot and assignment. Each run could report at most five findings, and runs without lessons almost
-always reached that limit. The study found no sign of a benefit and cannot decide whether lessons help.
+snapshot and assignment. Each run could report at most five findings, and every run without lessons
+reached that limit. The study cannot decide whether lessons help. The report was corrected on
+2026-12-31 after an audit; the first version overstated what the judge's count shows.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
 | `results.csv` | One row per run: findings reported, judgments, exclusions, length of the assignment, time and cost |
-| `recount.py` | Recomputes the numbers of the results section; standard library only: `python3 recount.py` |
+| `recount.py` | Recomputes the findings, the cost and duration per run and Table 2; standard library only: `python3 recount.py` |
 | `make_figures.py` | Draws the three figures from `results.csv` into this folder: `python3 make_figures.py` |
 | `judge-assignment.md` | The assignment for the judge, in English translation and in the German original |
 | `report/` | Report as HTML |

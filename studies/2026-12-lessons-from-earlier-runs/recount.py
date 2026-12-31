@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from statistics import mean, stdev
 
-OUTCOMES = ("valid", "no_effect", "false", "excluded_date", "duplicate")
+OUTCOMES = ("confirmed", "no_effect", "false", "excluded_date", "duplicate")
 
 
 def load(path):
@@ -26,15 +26,23 @@ def load(path):
     return pairs
 
 
-def compare(pairs, label, correction=None):
-    """Print the paired comparison; correction changes the valid findings without lessons."""
-    no = {s: int(p["no"]["valid"]) + (correction or {}).get(s, 0) for s, p in pairs.items()}
-    d = [int(p["yes"]["valid"]) - no[s] for s, p in pairs.items()]
-    m, s = mean(d), stdev(d)
-    half = 2.201 * s / len(d) ** 0.5  # t quantile, 11 degrees of freedom
-    print(f"{label}: valid per run without {mean(no.values()):.2f}; paired difference {m:.2f}, sd {s:.2f}, "
-          f"95% {m - half:.2f} to {m + half:.2f}; detectable with 46 snapshots {2.8 * s / 46 ** 0.5:.2f}; "
+def compare(pairs, label, no=None, yes=None):
+    """Print the paired comparison; no and yes correct the confirmed findings per snapshot and kind of run."""
+    n = {s: int(p["no"]["confirmed"]) + (no or {}).get(s, 0) for s, p in pairs.items()}
+    y = {s: int(p["yes"]["confirmed"]) + (yes or {}).get(s, 0) for s, p in pairs.items()}
+    d = [y[s] - n[s] for s in pairs]
+    m, sd = mean(d), stdev(d)
+    half = 2.201 * sd / len(d) ** 0.5  # t quantile, 11 degrees of freedom
+    print(f"{label}: per run without {mean(n.values()):.2f}, with {mean(y.values()):.2f}; difference {m:.2f}, sd {sd:.2f}, "
+          f"95% {m - half:.2f} to {m + half:.2f}; detectable with 46 snapshots {2.8 * sd / 46 ** 0.5:.2f}; "
           f"fewer / equal / more {sum(x < 0 for x in d)} / {sum(x == 0 for x in d)} / {sum(x > 0 for x in d)}")
+    return d
+
+
+# Findings that count differently in Table 2, per snapshot. All but one come from runs without lessons.
+ADAPTER = {"S3": -1, "S5": -1, "S6": -1}
+UNUSED = {"S3": -1, "S5": -3, "S6": -1}
+MIXED = {"S2": -1, "S3": -2, "S5": -4, "S6": -1}
 
 
 def main():
@@ -43,10 +51,18 @@ def main():
         rs = [p[a] for p in pairs.values()]
         words = [int(r["assignment_words"]) for r in rs]
         print(f"lessons={a}: runs {len(rs)}, " + ", ".join(f"{k} {sum(int(r[k]) for r in rs)}" for k in ("submitted", *OUTCOMES)))
-        print(f"  valid per run {mean(int(r['valid']) for r in rs):.2f}, cost per run {mean(float(r['cost_usd']) for r in rs):.2f}, "
+        print(f"  confirmed per run {mean(int(r['confirmed']) for r in rs):.2f}, cost per run {mean(float(r['cost_usd']) for r in rs):.2f}, "
               f"seconds per run {mean(int(r['seconds']) for r in rs):.0f}, words {min(words)}-{max(words)}")
-    compare(pairs, "main")
-    compare(pairs, "debatable finding in S12 counted as without effect", {"S12": -1})
+    d = compare(pairs, "as counted by the judge")
+    for app in dict.fromkeys(p["no"]["application"] for p in pairs.values()):
+        ds = [x for x, p in zip(d, pairs.values()) if p["no"]["application"] == app]
+        print(f"  {app}: total difference {sum(ds)} in {len(ds)} snapshots")
+    compare(pairs, "without the debatable finding in S12", {"S12": -1})
+    compare(pairs, "without the three findings on the unused adapter", ADAPTER)
+    compare(pairs, "without all five findings on unused components", UNUSED)
+    compare(pairs, "without these five and the debatable one", {**UNUSED, "S12": -1})
+    compare(pairs, "without these five and four partly affected", MIXED, {"S4": -1})
+    compare(pairs, "with the findings excluded because of the date", {"S12": 1}, {"S11": 1, "S12": 1})
 
 
 if __name__ == "__main__":

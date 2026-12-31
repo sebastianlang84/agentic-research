@@ -74,19 +74,19 @@ def result():
             y += 12
             b += f'<path d="M24 {y}H736" stroke="{RULE}"/>' + t(24, y + 24, GROUPS[last], 13, 600, MUTED)
         y += 24
-        fewer = int(yes["valid"]) < int(no["valid"])
+        fewer = int(yes["confirmed"]) < int(no["confirmed"])
         b += t(208, y, no["snapshot"], 14)
         for r, x0 in ((no, 288), (yes, 528)):
             hot = fewer and r is yes
             c = ACCENT if hot else MUTED
-            valid, excluded = int(r["valid"]), int(r["excluded_date"])
+            confirmed, excluded = int(r["confirmed"]), int(r["excluded_date"])
             for j in range(5):
-                b += f'<circle cx="{x0 + 24 * j}" cy="{y - 5}" r="7" stroke="{c}" stroke-width="1.5" fill="{c if j < valid else "#fff"}"/>'
-                if valid <= j < valid + excluded:
+                b += f'<circle cx="{x0 + 24 * j}" cy="{y - 5}" r="7" stroke="{c}" stroke-width="1.5" fill="{c if j < confirmed else "#fff"}"/>'
+                if confirmed <= j < confirmed + excluded:
                     b += f'<path d="M{x0 + 24 * j - 5} {y}l10 -10" stroke="{c}" stroke-width="1.5"/>'
-            b += t(x0 + 128, y, r["valid"], 14, 600, ACCENT if hot else INK)
-    page("fig3-result.html", y + 20, "Valid findings per snapshot without and with lessons",
-         "Without lessons eleven of twelve runs reached the limit of five valid findings; with lessons four snapshots had fewer and none had more.", b)
+            b += t(x0 + 128, y, r["confirmed"], 14, 600, ACCENT if hot else INK)
+    page("fig3-result.html", y + 20, "Confirmed findings per snapshot without and with lessons",
+         "Without lessons eleven of twelve runs reached the limit of five confirmed findings; with lessons four snapshots had fewer and none had more.", b)
 
 
 if __name__ == "__main__":
