@@ -1,18 +1,21 @@
 # agentic-research
 
-Controlled experiments on LLM coding agents: who should review agent work, how much context
-helps, whether skills and instruction files pay off, and how a shared agent memory ("the Brain")
-should be represented and retrieved.
+Research notes, essays, blog posts and technical reports on AI, work and business.
+Topics range from how coding agents use instructions to what makes a service worth buying again.
 
-Each study states what its measurement can and cannot show. Where cases, metrics or decision
-rules were set or changed after the first run, the report says so. Finished studies are written up as technical reports:
-paper-style and reviewed adversarially by a second model, but not peer-reviewed.
+## Notes and essays
+
+- [When do instructions help a coding agent?](literature/2026-11-prompt-context-literature/) · German literature notes on rules, examples and handoffs
+- [Would a formal ontology help an agent find relevant knowledge?](literature/2026-12-ontology/) · German literature review
+
+Short pieces can follow an open question, compare sources or argue a point of view.
+The technical reports below document experiments, their methods and their limits.
 
 ## How this repo is maintained
 
-Studies are worked on in private working repositories. This repository receives only curated
-exports of finished or stable material. It is never edited as a second source for the same
-study: corrections go into the working repository first and are exported again.
+This public collection contains selected editions. The working repositories hold drafts,
+source material and revisions. Changes to a study are made there and exported here.
+The technical reports are reviewed by a second model and have not undergone academic peer review.
 
 ## Studies
 
@@ -28,8 +31,6 @@ study: corrections go into the working repository first and are exported again.
 | [`studies/2026-12-instruction-recency/`](studies/2026-12-instruction-recency/) | When two instructions conflict across turns in Claude Code, does the model follow the newer one or the one from the more specific layer? | [PDF](reports/2026-12-claude-code-follows-the-most-recently-delivered-formatting-rule.pdf) ([DE](reports/2026-12-claude-code-follows-the-most-recently-delivered-formatting-rule_de.pdf)) |
 | [`studies/2026-12-spectral-market-cycles/`](studies/2026-12-spectral-market-cycles/) | Does spectral cycle analysis (Fourier spectra, cycle scanners, calendar and election cycles) give useful forecasts of US stock, gold, commodity and bitcoin prices? | [PDF](reports/2026-12-rebuilt-cycle-scanner-no-better-than-trend-rule-for-the-us-stock-market.pdf) ([DE](reports/2026-12-rebuilt-cycle-scanner-no-better-than-trend-rule-for-the-us-stock-market_de.pdf)) |
 | [`studies/2026-12-bitcoin-cycle-spiral/`](studies/2026-12-bitcoin-cycle-spiral/) | Is the four-year cycle shown by the bitcoin "cycle spiral" chart real when tested against random price paths, and does a free period search find a comparable cycle in US stocks? | [PDF](reports/2026-12-bitcoin-four-year-timing-striking-but-not-proven.pdf) ([DE](reports/2026-12-bitcoin-four-year-timing-striking-but-not-proven_de.pdf)) |
-| [`literature/2026-11-prompt-context-literature/`](literature/2026-11-prompt-context-literature/) | Literature review (German notes): rules with reasons vs. mandatory fields, abstention, rule density, sub-agents, handoffs, false success reports. | – |
-| [`literature/2026-12-ontology/`](literature/2026-12-ontology/) | Literature review and counts (German notes): would a formal ontology or graph memory help an agent system like ours, and how would one measure it? | – |
 | [`brain-experiments/2026-08-14-skill-effect/`](brain-experiments/2026-08-14-skill-effect/) | A/B harness: does a skill's text in the system prompt change outcomes on real bug-fix, feature and refactor tasks with hidden tests? | – |
 | [`brain-experiments/2026-11-03-rightsizing/`](brain-experiments/2026-11-03-rightsizing/) | Does an AGENTS.md working-style block change hidden-test pass rate and cost? Pre-registered plan and result. | – |
 | [`programs/brain-improvement-ladder/`](programs/brain-improvement-ladder/) | Umbrella program: improve the shared Brain through measured, reversible changes (E1, E2, …). | – |
@@ -75,7 +76,7 @@ tests run on their own.
 
 ## Authors and contributions
 
-The work is done by Sebastian Lang together with Claude models: Opus 5.5 (planning, harnesses,
+The work on the studies is done by Sebastian Lang together with Claude models: Opus 5.5 (planning, harnesses,
 runs, analysis, writing), Fable 5.2 (adversarial reviews of plans, analyses and reports) and
 Sonnet 5.5 (pre-screening and second blind scorer). In the review study GPT Sol also served as
 one reviewer arm under test. In the study on recurring review errors GPT-6.3 Astra ran the experiment
