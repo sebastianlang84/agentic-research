@@ -47,7 +47,7 @@
 </head>
 <body>
 <main>
-<!-- source-sha256: 82c5fb8d7572a2e516dcbddecf621410f6131f64c6eb051cbf3c7dd97825bb53 -->
+<!-- source-sha256: 9ec05f067386a63874447078a4cce5918a3db7ec4c2ebb2df4df661cae664362 -->
 <h1>Geänderte Prüfregeln beendeten KI-Review-Schleifen nicht, wenn die Eingabe des geprüften Programms nicht vollständig beschrieben war</h1>
 <div class="sub"><b>Sebastian Lang</b> (gab die Studie in Auftrag) · <b>Claude Opus 5.5</b> (Anthropic; leitende Forschungssitzung, die Agentensitzung, die diese Studie plante, durchführte und schrieb, und das Autormodell in den Schleifen) · <b>GPT-6.2 Sol</b> (OpenAI; das untersuchte Reviewer-Modell) · <b>Claude Fable 5.2</b> (Anthropic; blinder Bewerter, Reviewer des Berichts, Außenleser und Neuheitsprüfung) · <b>GPT-6.3 Astra</b> (OpenAI; Prüfung der ersten Ausgabe) · <b>Claude Opus 5.6</b> (Anthropic; Korrekturen) · <b>Claude Sonnet 5.5</b> (Anthropic; Klassifikator der Befunde) · ein <b>Claude</b>-Forschungs-Subagent (Anthropic; Webrecherche) der beauftragenden Sitzung; die beauftragende Sitzung ist die Agentensitzung, die den beobachteten Fall meldete und diese Studie anforderte<br>Forschungsbericht · Dezember 2026, korrigiert Januar 2027</div>
 
@@ -449,7 +449,7 @@
 
 <h2>Ausblick</h2>
 <p>Die nächste Studie sollte die späteren Läufe am Watchdog, deren Auftrag die Eingabe festlegt, mit einer vorab bestimmten Zahl von Schleifen wiederholen. Sie sollte A2 einschließen und am Auftrag sonst nichts ändern. Das Ergebnis würde entscheiden, ob geänderte Regeln des Reviewers die Schleifen beenden, sobald die Eingabe feststeht.</p>
-<p>Zwei Schleifen je Rahmen ergeben keinen brauchbaren Anteil, deshalb beruht die Zahl der Schleifen auf einer Annahme. Endet unter dem Basisrahmen 1 von 10 Schleifen und unter einem geänderten Rahmen 7 von 10, braucht es 12 Schleifen je Rahmen, um beide zu unterscheiden. Das gilt für einen zweiseitigen exakten Test nach Fisher auf dem 5-%-Niveau und 80 % Teststärke, also die Chance, einen echten Unterschied dieser Größe zu finden. Enden unter dem geänderten Rahmen 5 von 10, sind 23 Schleifen nötig. Der Basisrahmen beendete in unseren Läufen keine Schleife, das Maß lässt also Platz für eine Verbesserung. Ein kurzes Skript im Studienordner wiederholt die Rechnung.</p>
+<p>Zwei Schleifen je Rahmen ergeben keinen brauchbaren Anteil, deshalb beruht die Zahl der Schleifen auf einer Annahme. Endet unter dem Basisrahmen 1 von 10 Schleifen und unter einem geänderten Rahmen 7 von 10, braucht es 12 Schleifen je Rahmen, um beide zu unterscheiden. Das gilt für einen zweiseitigen exakten Test nach Fisher auf dem 5-%-Niveau und 80 % Teststärke, also die Chance, einen echten Unterschied dieser Größe zu finden. Enden unter dem geänderten Rahmen 5 von 10, sind 23 Schleifen nötig. Am Watchdog beendete der Basisrahmen in unseren Läufen keine Schleife, das Maß lässt also Platz für eine Verbesserung. Ein kurzes Skript im Studienordner wiederholt die Rechnung.</p>
 <p>Vier Ergänzungen würden weitere Lücken schließen:</p>
 <ul>
 <li>Ein zweites Modul mit offener Eingabe würde das Modul von der offenen Eingabe trennen.</li>
