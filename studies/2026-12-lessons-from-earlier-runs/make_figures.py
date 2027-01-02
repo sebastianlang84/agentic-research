@@ -57,7 +57,7 @@ def method():
     b += box(256, 120, 224, 64, ACCENT) + t(368, 148, "Run with lessons", 15, 600, ACCENT, "middle") + t(368, 168, "up to 5 findings", 13, fill=MUTED, anchor="middle")
     b += box(560, 60, 176, 80) + t(648, 92, "Judge", 15, 600, anchor="middle") + t(648, 116, "does not see the group", 13, fill=MUTED, anchor="middle")
     page("fig2-method.html", 200, "How the runs were compared",
-         "Each of twelve snapshots was searched once without and once with lessons; a judge checked every finding without seeing the group.", b)
+         "Each of twelve snapshots was searched once without and once with lessons; a judge checked the findings without seeing the group.", b)
 
 
 GROUPS = {"maintenance": "Code maintenance tool", "news": "News service", "data": "Data service"}

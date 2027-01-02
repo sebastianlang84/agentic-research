@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lower bound for "Future work": snapshots needed to show a gain of 0.35 defects per run.
+"""Rough estimate for "Future work": snapshots needed to show a gain of 0.35 defects per run.
 Standard library only: python3 sample_size.py"""
 import math
 from statistics import NormalDist
