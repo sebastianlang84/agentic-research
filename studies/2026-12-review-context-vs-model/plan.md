@@ -1,15 +1,27 @@
 # Review-Forschung: Wirkt der frische Kontext mit Prüffrage oder das andere Modell?
 
-Stand 2026-12-02, research-Hauptsitzung, kb #1073. Grundlage: `plan-entwurf.md` Abschnitt C,
-`prompt-context/literatur-2026-12-erweiterung.md`, Brain-Methoden zu Reviews (unten).
-Methode: `autoresearch` (Fälle und Maß einfrieren, Baseline, eine Größe je Vergleich, Log).
+> **Note on timing (January 2027).** This is the plan as it stood after stage 2, not a preregistration.
+> What the repository history shows:
+>
+> - The idea of comparing differences with repeat variation is in a draft of 25 November 2026
+>   (`plan-draft-section-c.md`).
+> - The first version of this plan was committed on 2 December 2026, when 48 stage-1 runs had already
+>   started. The words "eingefroren" (frozen) below are the plan's own; the history does not prove them.
+> - The last version committed before stage 2 planned a full measurement with at least five repetitions,
+>   controls and other arms. It was not carried out.
+> - The section "Stufe 2, erster Block" was first committed on 3 December 2026 together with the log,
+>   the reference defects and the results. The text says "vor den Läufen"; the history does not show it.
+> - All nine readings of the stage-2 rule are therefore exploratory.
+>
+> Cleaned version: quotes, internal approvals and ticket numbers were removed.
+
+Stand 2026-12-03. Methode: Fälle und Maß festlegen, Baseline, eine Größe je Vergleich, Log.
 
 ## Ziel
 
-- **Ergebnis:** Eine gemessene Antwort auf Sebastians Frage vom 2026-12-02: „bringt der frische
-  context und review-prompt mehr als das ‚andere‘ model, sprich vendor-different oder stärker (fable
-  vs opus)“. Geprüft wird Arbeit von Opus 5.5.
-- **Entscheidung, die sie speist:** ob M3 (Fable prüft alle Opus-Arbeit) so bleibt, durch Opus
+- **Ergebnis:** Eine gemessene Antwort auf die Frage, ob der frische Kontext mit gezielter Prüffrage
+  mehr bringt als ein anderes Modell (anderer Anbieter oder stärker). Geprüft wird Arbeit von Opus 5.5.
+- **Entscheidung, die sie speist:** ob die Hausregel M3 (Fable prüft alle Opus-Arbeit) so bleibt, durch Opus
   frisch mit gezielter Prüffrage ersetzt werden kann, oder ob ein anderer Anbieter (GPT Sol) dazu
   gehört.
 - **Fertig (Stufe 1, ja/nein):** Für 3 echte Opus-Änderungen sind alle 8 Opus-/Fable-Zellen je
@@ -17,8 +29,7 @@ Methode: `autoresearch` (Fälle und Maß einfrieren, Baseline, eine Größe je V
   Zelle in `ergebnis-<datum>.json`; eine Hochrechnung für den vollen Lauf liegt vor.
 - **Planbezug:** Abschnitt C, Schritt „erst 3 Änderungen in allen Kombinationen, dann hochrechnen“.
 - **Rahmen:** einmaliger Versuch, kein Timer. Stufe 1 höchstens ~5 % Wochenkontingent Claude.
-  Kein Codex-/GPT-Aufruf, solange M2 gilt (Sebastians Entscheidung offen); der GPT-Arm ist so
-  vorbereitet, dass nur `review.py codex` mit denselben Briefs nachgezogen wird. Unverändert bleiben
+  Der GPT-Arm ist so vorbereitet, dass nur `review.py codex` mit denselben Briefs nachgezogen wird. Unverändert bleiben
   `review.py`, die globalen Regeln und die Repos der Fälle (nur gelesen).
 - **Nichts gebracht:** Die Unterschiede zwischen den Zellen sind nicht größer als die Streuung
   zweier Läufe derselben Zelle. Dann lautet das Ergebnis „kein Unterschied gezeigt“, nicht
@@ -108,8 +119,8 @@ Verlauf und wird getrennt ausgewiesen.
    betroffenen Code vor (A 7×, B je 5×, C 5×).
 4. **Allgemein ist nicht nackt:** Die festen Prüfregeln (Tore, Tests, stille Fehler, BLOCKER/MAJOR,
    höchstens 6 Befunde) gelten für beide Stufen; die Obergrenze kappt auch die Fehlbefunde.
-5. **Bewertung:** Bewerter sind Claude-Modelle (Opus, Sonnet); ein Bewerter anderer Herkunft ist
-   durch M2 gesperrt. Berichte verraten ihre Zelle teils selbst (Schlussformel des gezielten Briefs,
+5. **Bewertung:** Bewerter sind Claude-Modelle (Opus, Sonnet); ein Bewerter anderer Herkunft war
+   nicht vorgesehen. Berichte verraten ihre Zelle teils selbst (Schlussformel des gezielten Briefs,
    „meine Änderung“). Der Bewerter sieht nur `pflanzungen.md` mit einer Trefferregel, nicht die
    Hypothesen.
 6. Prüfer ohne Werkzeuge (wie `review.py`); Prüfer mit Lesezugriff auf das Repo sind nicht gemessen.
@@ -130,10 +141,9 @@ Verlauf und wird getrennt ausgewiesen.
    kleinster nachweisbarer Effekt vorab ausgerechnet.
 6. Kosten nach den Messwerten aus Stufe 1 hochgerechnet in `auswertung-<datum>.md`.
 
-## Stufe 2, erster Block (kb 1075, festgelegt 2026-12-02 vor den Läufen)
+## Stufe 2, erster Block (im Text auf 2026-12-02 datiert; zuerst mit den Ergebnissen eingecheckt)
 
-Freigabe: Sebastian über chief, etwa 50 Läufe. Hinweis Sebastian: echte Fehler aus Market Digest statt
-künstlicher Pflanzungen.
+Umfang: etwa 50 Läufe. Echte Fehler aus Market Digest statt künstlicher Pflanzungen.
 
 - **Fälle:** 6 natürliche Fehler aus Market Digest (`faelle2/`, Auswahl aus `md-kandidaten.json`).
   - Jeder Fall ist ein Einführungs-Commit eines Opus-5.5-Schreibers mit einem späteren Fix-Commit.
@@ -161,8 +171,8 @@ künstlicher Pflanzungen.
 
 ## Ablauf und Abweichung
 
-Abweichung: Die 48 Läufe von Stufe 1 starteten vor dieser Planprüfung (chief verlangte die Prüfung
-vor dem ersten Modelllauf; die Ergänzung kam, als die Läufe schon liefen). Sie kosten wenig (Pilot:
+Abweichung: Die 48 Läufe von Stufe 1 starteten vor dieser Planprüfung (die Prüfung war
+vor dem ersten Modelllauf verlangt; sie kam, als die Läufe schon liefen). Sie kosten wenig (Pilot:
 frisch ~7 k Tokens, Autor ~115 k Tokens, Quote unverändert 69 %). Findet die Planprüfung einen
 Fehler, der die Läufe unbrauchbar macht, wird Stufe 1 nach Korrektur wiederholt.
 
@@ -176,7 +186,7 @@ Fehler, der die Läufe unbrauchbar macht, wird Stufe 1 nach Korrektur wiederholt
   Übernommen: keine Effektaussage aus Stufe 1, Regel eingefroren, Bewerter sieht nur die Pflanzungen,
   zweiter Bewerter, Ausfälle werden neu gestartet statt als Fehlschlag gezählt, Stufe 2 umgebaut.
   Widerlegt: Teil 3a (Autorenverlauf zeigt keine grünen Tests; die Sitzungen hatten keine Shell).
-- 2026-12-02: GPT-Sol-frisch-Zellen nachgezogen (12 Läufe, M2-Ausnahme), alle 60 Läufe blind von
+- 2026-12-02: GPT-Sol-frisch-Zellen nachgezogen (12 Läufe), alle 60 Läufe blind von
   Opus und Sonnet bewertet. Ergebnis `auswertung-2026-12-02.md`: alle Pflanzungen in allen Zellen
   gefunden (Decke, kein Spielraum), keine Effektaussage. Belastbar nur Kosten: Autorenverlauf ~15×
   Tokens eines frischen Laufs ohne Mehrertrag. Stufe 2 braucht schwerere Pflanzungen mit Vorsieb.
@@ -194,4 +204,4 @@ Fehler, der die Läufe unbrauchbar macht, wird Stufe 1 nach Korrektur wiederholt
   GPT 1,5. Nach der Regel (Zellen, Streuung r1/r2) einziger Hinweis: GPT < Opus frisch; Kontext und
   Modell: nichts gezeigt. Nachträglich: selbst > Opus frisch bei md-05, hängt aber an der Halbtreffer-
   Bewertung (konsistent bewertet verschwindet er). Fable-Prüfung des Papers (1 BLOCKER, 4 MAJOR)
-  übernommen. Bericht: `paper/2026-12-who-should-review-code-written-by-claude-opus.html` und `paper/2026-12-who-should-review-code-written-by-claude-opus.pdf`.
+  übernommen. Bericht: `paper/2026-12-who-reviews-opus-fresh-context-vs-model-choice.html` und `paper/2026-12-who-reviews-opus-fresh-context-vs-model-choice.pdf`.

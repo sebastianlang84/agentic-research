@@ -16,14 +16,14 @@ The technical reports below document experiments, their methods and their limits
 This public collection contains selected editions. The working repositories hold drafts,
 source material and revisions. Changes to a study are made there and exported here.
 The technical reports are reviewed by a second model and have not undergone academic peer review.
-[Research standards](docs/research-standards.md) lists the recognised standards that the seven reports corrected in January 2027 follow, and what they do not meet.
-The other four are marked below as not yet revised.
+[Research standards](docs/research-standards.md) lists the recognised standards that the eight reports corrected in January 2027 follow, and what they do not meet.
+The other three are marked below as not yet revised.
 
 ## Studies
 
 | Technical report | Question | PDF | Folder |
 |---|---|---|---|
-| **Model Judges Rate More of Claude Fable's Review Findings Real Than Claude Opus's** | Do model judges rate more of a fresh Fable 5.2 review's findings real than a fresh Opus 5.5 review's, in commits carrying an Opus co-author line? | [PDF](reports/2026-12-model-judges-rate-more-fable-review-findings-real-than-opus.pdf) ([DE](reports/2026-12-model-judges-rate-more-fable-review-findings-real-than-opus_de.pdf)). Edition of December 2026, not yet revised. | [`2026-12-review-context-vs-model/`](studies/2026-12-review-context-vs-model/) |
+| **Model Judges Rate More of Claude Fable's Review Findings Real Than Claude Opus's** | Do model judges rate more of a fresh Fable 5.2 review's findings real than a fresh Opus 5.5 review's, in commits carrying an Opus co-author line? | [PDF](reports/2026-12-model-judges-rate-more-fable-review-findings-real-than-opus.pdf) ([DE](reports/2026-12-model-judges-rate-more-fable-review-findings-real-than-opus_de.pdf)) | [`2026-12-review-context-vs-model/`](studies/2026-12-review-context-vs-model/) |
 | **Who Should Review Code Written by Claude Opus? A Pilot Study** | Which finds more known defects: fresh context with a targeted question or another reviewer model? | [PDF](reports/2026-12-who-should-review-code-written-by-claude-opus.pdf) ([DE](reports/2026-12-who-should-review-code-written-by-claude-opus_de.pdf)). Edition of December 2026, not yet revised. | [`2026-12-review-context-vs-model/`](studies/2026-12-review-context-vs-model/) |
 | **AI code review errors recurred across drafts in a small ten-task study** | When an AI reviews code written by the same model, do its false objections and missed defects recur across separate drafts of the same task, and do source excerpts or a check of each objection help? | [PDF](reports/2026-12-ai-code-review-errors-recurred-across-drafts-in-a-pilot-study.pdf) ([DE](reports/2026-12-ai-code-review-errors-recurred-across-drafts-in-a-pilot-study_de.pdf)) | [`2026-12-ai-code-review-recurring-errors/`](studies/2026-12-ai-code-review-recurring-errors/) |
 | **It remains open whether lessons from earlier runs help an AI find code defects** | Does an AI find more real code defects when lessons condensed from its earlier runs are written into its assignment? (Pilot study.) | [PDF](reports/2026-12-open-whether-lessons-from-earlier-runs-help-ai-find-code-defects.pdf) ([DE](reports/2026-12-open-whether-lessons-from-earlier-runs-help-ai-find-code-defects_de.pdf)) | [`2026-12-lessons-from-earlier-runs/`](studies/2026-12-lessons-from-earlier-runs/) |
@@ -89,7 +89,7 @@ runs, analysis, writing), Fable 5.2 (adversarial reviews of plans, analyses and 
 Sonnet 5.5 (pre-screening and second blind scorer). In the review study GPT Sol also served as
 one reviewer arm under test. In the study on recurring review errors GPT-6.3 Astra ran the experiment
 and Opus 5.6 recounted the data and wrote the report. In the study on lessons from earlier runs, Opus 5.6 ran the study and wrote the report, and GPT-6.3 Astra judged the findings and reviewed the report. In January 2027
-Opus 5.6 and GPT-6.3 Astra audited the eleven reports, and Opus 5.6 corrected seven of them for this collection. The other four are not yet revised. Contributions are listed per report in its
+Opus 5.6 and GPT-6.3 Astra audited the eleven reports, and Opus 5.6 corrected eight of them for this collection. The other three are not yet revised. Contributions are listed per report in its
 "Contributions" section (CRediT style).
 
 ## Disclaimer

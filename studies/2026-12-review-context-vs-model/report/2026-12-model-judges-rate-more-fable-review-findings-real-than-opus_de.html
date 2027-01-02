@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Richter stufen mehr Befunde von Claude Fable als echt ein als von Claude Opus</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 20mm 18mm 22mm 18mm; }
+  :root { --paper:#ffffff; --ink:#2d3142; --muted:#4f5d75; --soft:#5a6580; --accent:#bf4520; --rule:rgba(45,49,66,0.15); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif;
+         font-size: 10.5pt; line-height: 1.45; }
+  main { max-width: 172mm; margin: 0 auto; padding: 12mm 0; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 24pt; line-height: 1.12; margin: 0 0 4mm; letter-spacing: -0.01em; color: #4b2a7b; }
+  .sub { font-family: 'Geist', sans-serif; font-size: 9pt; color: var(--muted); margin-bottom: 6mm; line-height: 1.5; }
+  .sub b { color: var(--ink); font-weight: 600; }
+  .key { border-left: 3px solid #4b2a7b; padding: 1mm 0 1mm 4mm; margin: 0 0 6mm; font-size: 11pt; }
+  .key p { margin: 0 0 1.5mm; }
+  .key b { color: #4b2a7b; }
+  .abstract { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 3mm 0 3mm; margin-bottom: 6mm; }
+  .abstract h2 { margin-top: 0; }
+  .abstract p { margin: 0 0 2mm; text-align: justify; hyphens: auto; }
+  .kw { font-family: 'Geist', sans-serif; font-size: 8.5pt; color: var(--muted); }
+  h2 { font-family: 'Geist', sans-serif; font-size: 11.5pt; font-weight: 600; margin: 7mm 0 2mm; }
+  h3 { font-family: 'Geist', sans-serif; font-size: 10pt; font-weight: 600; margin: 4mm 0 1.5mm; }
+  p { margin: 0 0 2.5mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 3mm 5mm; padding-left: 4mm; }
+  li { margin-bottom: 1mm; }
+  code { font-family: 'Geist Mono', monospace; font-size: 8.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 1.5mm; font-family: 'Geist', sans-serif; font-size: 8.5pt; }
+  th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--ink); padding: 1.2mm 1.5mm; }
+  td { border-bottom: 1px solid var(--rule); padding: 1.1mm 1.5mm; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .cap { font-family: 'Geist', sans-serif; font-size: 8.5pt; color: var(--muted); margin: 0 0 5mm; }
+  .cap b { color: var(--ink); }
+  figure { margin: 4mm 0 2mm; break-inside: avoid; }
+  figure svg { width: 100%; height: auto; display: block; }
+  table, .cap { break-inside: avoid; }
+  .refs { font-size: 9pt; padding-left: 9mm; list-style: none; counter-reset: ref; }
+  .refs li { counter-increment: ref; position: relative; }
+  .refs li::before { content: "[" counter(ref) "]"; position: absolute; left: -9mm; }
+  .refs li { margin-bottom: 1.2mm; }
+  h2, h3 { break-after: avoid; }
+</style>
+
+</head>
+<body>
+<main>
+<!-- source-sha256: c1b4dde2c51994f74ba103fddb7745409c92c40fe112ae84c96c1cc956e0c3af -->
+<h1>KI-Richter stufen mehr Befunde von Claude Fable als echt ein als von Claude Opus</h1>
+<div class="sub"><span><b>Sebastian Lang</b></span> · <span><b>Claude Opus 5.5</b> (Anthropic)</span> · <span><b>Claude Fable 5.2</b> (Anthropic)</span> · <span><b>Claude Sonnet 5.5</b> (Anthropic)</span> · <span><b>GPT Sol</b> (OpenAI)</span> · <span><b>GPT-6.3 Astra</b> (OpenAI; Prüfung der Erstausgabe)</span> · <span><b>Claude Opus 5.6</b> (Anthropic; Korrekturen)</span><br>Rollen stehen unter Beiträge · Forschungsbericht · Dezember 2026, korrigiert Januar 2027</div>
+
+<div class="key">
+<p><b>Frage.</b> Ein KI-Modell (KI: künstliche Intelligenz) ist ein mit viel Text trainiertes System. Ein Coding-Agent schreibt damit Programmcode, also die Anweisungen, denen ein Computer folgt. Wir ließen zwei solche Modelle der Firma Anthropic dieselben 25 Code-Änderungen auf Fehler prüfen: Claude Opus 5.5 und das teurere Claude Fable 5.2. Zwei KI-Richter, einmal Opus und einmal Fable, stuften danach jeden vermuteten Fehler ein. Als echt galt er, wenn sie einen Fall mit falschem Ergebnis nennen konnten. Listet Fable mehr als echt eingestufte Fehler auf?</p>
+<p><b>Antwort.</b> Ja, nach beiden Richtern etwa einen mehr je Änderung. Ein Teil dieses Vorsprungs kann unfair sein. Die Richter konnten spätere Korrekturen des Codes sehen, und manche gehen vielleicht auf eine frühere Prüfung durch Fable zurück. Ohne diese Fälle beträgt der Vorsprung etwa 0,6.</p>
+<p><b>Was folgt.</b> Das zeigt, was KI-Richter gelten lassen, nicht welches Modell mehr wirkliche Fehler findet. Kein Mensch hat die Einstufungen geprüft, und 23 der 25 Änderungen stammen aus derselben Software. Eine Prüfung durch Fable kostet 2,4-mal so viel wie durch Opus und ergab auch mehr als nicht echt eingestufte Fehler.</p>
+</div>
+
+<h2>Zusammenfassung</h2>
+<p>KI-Coding-Agenten sind KI-Programme, die selbstständig Code schreiben und ihre Änderungen als Commits speichern. Ein zweites KI-Modell kann diese Änderungen auf Fehler prüfen. Ein Review listet Befunde auf, also Stellen, an denen der Prüfer den Code für falsch hält. Auf unserem Rechner verlangt eine Hausregel ein Review durch Claude Fable 5.2, das teurere von zwei Modellen von Anthropic. Wir untersuchten, ob Fable mehr Befunde meldet, die KI-Richter als echt einstufen, als das günstigere Claude Opus 5.5. Die Commits wurden aus Agentensitzungen mit Opus gespeichert und tragen eine Opus-Co-Autor-Zeile, ihr Code kann aber von einem anderen Agenten stammen. Jeder Prüfer arbeitete in einem frischen Aufruf, der nur die Aufgabe und die Änderung sah. Drei frühere Versuche zählten bekannte Fehler, die spätere Commits behoben, und konnten die Frage nicht entscheiden. Die eingepflanzten Fehler wurden alle gefunden, und es gab zu wenige brauchbare natürliche Fehler. Die Hauptstudie nutzte 25 Commits aus zwei privaten Python-Diensten, 23 davon aus einem, darunter fünf aus der Planung. Opus und Fable prüften jeden Commit einmal. Danach dienten zwei KI-Modelle als Richter, eines von Opus und eines von Fable. Ein Richter konnte den Code samt seiner späteren Historie lesen und stufte jeden Befund als echt, nicht echt oder unklar ein. Echt ist ein Befund, wenn der Richter eine realistische Eingabe nennen kann, die zu einem falschen Ergebnis führt. Die Richter erhielten zufällig beschriftete Reviews und haben den Stil eines Modells womöglich erkannt. Über diese 25 Commits meldete Fable je Commit im Mittel 1,08 als echt beurteilte Befunde mehr laut Opus-Richter (95-%-KI 0,58–1,58, p = 0,0002) und 1,20 mehr laut Fable-Richter (0,63–1,77, p = 0,0002). Die Intervalle und p-Werte setzen unabhängige Commits voraus. Mit zwei Repositories belegen sie keinen Effekt über Projekte hinweg. In 24 von 25 Commits stimmten die Richter in der Richtung überein. Eine Textheuristik markierte etwa die Hälfte der als echt beurteilten Befunde, weil ihr Beleg womöglich einen späteren Fix nennt. Ein solcher Fix kann Fable begünstigen, wo ein Fable-Review ihn ausgelöst hat, und die Review-Vorgeschichte der Commits haben wir nicht geprüft. Ohne markierte Befunde beträgt der Unterschied 0,56 und 0,64. Ein Zeilenabgleich mit den Arbeitsprotokollen der Agenten (Sitzungsprotokolle) ordnete 10 Commits Opus zu und 8 dem Agenten Codex von OpenAI. Innerhalb der zehn beträgt der Unterschied 1,50 und 1,70, ohne markierte Befunde 0,60 und 0,80; diese beiden letzten Intervalle schließen null ein. Etwa die Hälfte der Befunde jedes Modells wurde als echt beurteilt. Fable hatte damit auch 22 und 30 als nicht echt eingestufte Befunde mehr. Ein Review kostete mit Fable 0,44 USD und mit Opus 0,18. Kein Mensch hat die Urteile geprüft, und sie wurden nicht unabhängig validiert. Das Ergebnis zeigt daher mehr Befunde, die KI-Richter annehmen, nicht mehr echte Fehler. Nach der Regel eines früheren Plans dieser Studie bleibt Fable der Reviewer, solange ein frisches Opus-Review nicht nachweislich gleich gut oder besser ist. Offen bleibt, ob das Autorenmodell einem frischen Review gleichkommt, wenn es seine eigene Änderung in der Sitzung prüft, in der sie entstand. Unsere Daten dazu sind explorativ.</p>
+<p class="kw">Schlagwörter: LLM-Code-Review, Wahl des Review-Modells, LLM-Richter, von Agenten geschriebener Code, Selbstreview, Kosten</p>
+
+<h2 class="sec">1 Einleitung</h2>
+<p>Claude Opus 5.5 und Claude Fable 5.2 sind Modelle von Anthropic. Fable gehört zur höheren Preisstufe, und „stärker“ meint in diesem Bericht nur das. In dieser Studie kostete ein Fable-Reviewlauf etwa das 2,4-Fache eines Opus-Reviewlaufs.</p>
+<p>Auf unserem Rechner schreiben KI-Agenten Code mit Opus 5.5. Bis Dezember schrieben auch Worker von Codex Code, dem Coding-Agenten von OpenAI. Eine Hausregel besagt, dass wesentliche Arbeit erst dann als fertig gilt, wenn ein frischer Aufruf von Fable 5.2 sie geprüft hat, der nur die Aufgabe und die Änderung sieht. Die Regel beruht auf drei Annahmen, die sich getrennt prüfen lassen:</p>
+<ul>
+<li>Das teurere Modell findet mehr Fehler, als Opus fände.</li>
+<li>Ein frischer Aufruf findet mehr als der Autor, wenn dieser seine eigene Änderung in der Sitzung prüft, in der sie entstand.</li>
+<li>Die gezielte Review-Frage, die die Regel nutzt, findet mehr als eine einfache Bitte.</li>
+</ul>
+<p>Die erste Annahme nennen wir die Modellfrage, die zweite die Kontextfrage. Fände Opus in einem frischen Aufruf so viel wie Fable, könnte es Fable zu weniger als der Hälfte der Kosten ersetzen. Dieser Bericht beantwortet die Modellfrage. Die Kontextfrage bleibt explorativ, und die Annahme zur Review-Frage wurde nicht getestet.</p>
+<p><b>Warum ein neues Design.</b> Zuerst maßen wir, ob ein Reviewer einen bekannten Fehler findet (Abbildung 1a, Anhang B). In Stufe 1 pflanzten wir vier einzeilige Fehler in drei Fälle ein. Alle 60 Läufe fanden jeden Fehler ihres Falls, ein Deckeneffekt, der keinen Unterschied zeigt. Stufe 2 nutzte vier echte Fehler, die spätere Commits behoben. Das sind zu wenige Fälle für eine Entscheidung, daher ist Stufe 2 eine Vorstudie. Stufe 3 nutzte 21 solche Fehler. Ein Fall kann zwei Modelle nur dann fair vergleichen, wenn keines der beiden den Code vor dem Fix geprüft hatte; sonst bevorzugt oder benachteiligt die Auswahl eines von ihnen. Nur 8 der 21 Fälle erfüllten diese Bedingung für Fable und Opus, und nur 3 davon ließen Raum für einen Unterschied. Eine gezielte Suche nach weiteren solchen Fällen fand unter 11 Kandidaten 0 brauchbare. Wir deuten das so, ohne es gemessen zu haben. Die meisten Commits durchlaufen hier zuerst ein Fable-Review, daher sind Fehler selten, die ein späterer Fix in Code repariert, den keines der beiden Modelle geprüft hat. Wir änderten deshalb das Maß. Beide Modelle prüfen dieselben Commits, und Richter stufen ein, welche Befunde echt sind (Abbildung 1b).</p>
+<figure><svg viewBox="0 0 680 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="d-title d-desc">
+<title id="d-title">Von den früheren Stufen zur Hauptstudie</title>
+<desc id="d-desc">Oben: vier Stufen. Eingepflanzte Fehler stießen an eine Decke; vier natürliche Fehler mit späterem Fix waren eine Vorstudie; 21 natürliche Fehler hatten nur 8 Fälle, in denen keines der verglichenen Modelle den Code vor dem Fix geprüft hatte; eine Suche nach weiteren solchen Fällen fand 0 brauchbare von 11. Unten: Die Hauptstudie zieht 25 Commits mit einer Opus-Koautorzeile; frisches Opus und frisches Fable prüfen je einmal; die zwei Berichte werden als A und B gemischt; ein Opus-Richter und ein Fable-Richter mit Lesezugriff auf das Repository bewerten jeden Befund als echt, nicht echt oder unklar; getestet wird der Unterschied echter Befunde je Commit.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4f5d75"/></marker></defs>
+<text x="10" y="18" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">(a) WARUM EIN NEUES DESIGN</text>
+<rect x="10" y="28" width="150" height="92" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="18" y="45" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Stufe 1</text>
+<text x="18" y="60" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">eingepflanzte Fehler</text>
+<text x="18" y="80" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">60 Läufe: jeder Lauf</text>
+<text x="18" y="93" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">fand jeden Fehler</text>
+<text x="18" y="111" fill="#bf4520" font-size="10" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Decke</text>
+<path d="M161 74 L171 74" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="173" y="28" width="150" height="92" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="181" y="45" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Stufe 2</text>
+<text x="181" y="60" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">natürlich, später behoben</text>
+<text x="181" y="80" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">4 Fehler</text>
+<text x="181" y="93" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">zu wenige Fälle</text>
+<text x="181" y="111" fill="#bf4520" font-size="10" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Vorstudie</text>
+<path d="M324 74 L334 74" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="336" y="28" width="150" height="92" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="344" y="45" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Stufe 3</text>
+<text x="344" y="60" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">natürlich, später behoben</text>
+<text x="344" y="80" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">21 Fehler; nur 8</text>
+<text x="344" y="93" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">von beiden ungeprüft</text>
+<text x="344" y="111" fill="#bf4520" font-size="10" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Fable gegen Opus offen</text>
+<path d="M487 74 L497 74" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="499" y="28" width="150" height="92" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="507" y="45" fill="#2d3142" font-size="11" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Suche</text>
+<text x="507" y="60" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">weitere solche Fälle</text>
+<text x="507" y="80" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">0 brauchbar von 11</text>
+<text x="507" y="93" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">faire Fix-Paare</text>
+<text x="507" y="111" fill="#bf4520" font-size="10" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">sind selten</text>
+<text x="10" y="150" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">(b) HAUPTSTUDIE (STUFE 4): GLEICHE COMMITS, BEIDE MODELLE, BEWERTETE BEFUNDE</text>
+<rect x="10" y="162" width="126" height="84" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="17" y="179" fill="#2d3142" font-size="10.5" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">25 Commits</text>
+<text x="17" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Koautor Opus 5.5</text>
+<text x="17" y="212" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Aufgabe: Nachricht</text>
+<text x="17" y="226" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Änderung: Diff</text>
+<path d="M137 204 L143 204" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="145" y="162" width="126" height="84" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="152" y="179" fill="#2d3142" font-size="10.5" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">frische Reviews</text>
+<text x="152" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Opus 5.5, einmal</text>
+<text x="152" y="212" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Fable 5.2, einmal</text>
+<text x="152" y="226" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">keine Werkzeuge</text>
+<path d="M272 204 L278 204" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="280" y="162" width="126" height="84" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="287" y="179" fill="#2d3142" font-size="10.5" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">mischen</text>
+<text x="287" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Berichte als A, B</text>
+<text x="287" y="212" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Modell verborgen</text>
+<text x="287" y="226" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start"></text>
+<path d="M407 204 L413 204" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="415" y="162" width="126" height="84" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="422" y="179" fill="#2d3142" font-size="10.5" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">zwei Richter</text>
+<text x="422" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Opus und Fable</text>
+<text x="422" y="212" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">lesen Repository</text>
+<text x="422" y="226" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">echt oder nicht</text>
+<path d="M542 204 L548 204" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="550" y="162" width="126" height="84" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+<text x="557" y="179" fill="#2d3142" font-size="10.5" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Test</text>
+<text x="557" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">Fable − Opus</text>
+<text x="557" y="212" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">je Commit</text>
+<text x="557" y="226" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">gepaarter t-Test</text>
+<text x="10" y="272" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">Maß: echt heißt, ein Richter nennt eine realistische Eingabe und das falsche Ergebnis; ein späterer Fix genügt, ist aber nicht nötig.</text>
+<text x="10" y="290" fill="#2d3142" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">Vortest an 5 Commits: Unterschied 1,2–1,6 je Commit, SD 1,1–1,5, also etwa 10 Commits nötig; 25 liefen (inkl. der 5).</text>
+<text x="10" y="308" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">Pool: etwa 980 Commits mit einer Koautorzeile von Opus 5.5 seit 1. Okt. 2026; kein Merge, Python, 5–60 KB, vier Repositories.</text>
+</svg></figure>
+<p class="cap"><b>Abbildung 1.</b> (a) Die früheren Stufen maßen, ob ein Reviewer einen bekannten Fehler findet, und konnten Fable gegen Opus nicht entscheiden. (b) Die Hauptstudie (Stufe 4) vergleicht beide Modelle auf denselben Commits und lässt zwei Richter jeden Befund bewerten.</p>
+
+<h3>Frühere Arbeiten und Beitrag</h3>
+<p><b>Suchen:</b> Am 2026-12-03 führten wir vier Websuchen zu Selbstreview, Review mit frischem Kontext und modellübergreifendem Review von Code durch (Anhang A.1). Am 2026-12-05 suchten wir für den Plan von Stufe 3 [1]. Am 2026-12-08 folgten drei weitere Suchen: "stronger LLM reviewer model finds more real bugs code review same vendor comparison agent-written commits December 2026", "LLM code review benchmark judge verified findings precision recall model comparison real commits 2026" und "LLM evaluators recognize and favor their own generations self-preference bias". Wir lasen die Abstract-Seiten der nächstliegenden Treffer.</p>
+<p><b>Gefundene öffentliche Quellen</b> (nur Abstract-Seiten): Song findet, dass ein Review in frischer Sitzung bei eingefügten Fehlern nicht signifikant besser abschneidet als ein einzelnes Selbstreview in der Sitzung, in der die Arbeit entstand [2]. Song findet außerdem keinen signifikanten Unterschied zwischen einem Spitzen-Reviewer eines anderen Modells und einem frischen Review desselben Modells [3]. Xiang et al. finden, dass modellübergreifendes Review auf einem Programmier-Benchmark asymmetrisch ist [4]. Yang et al. vergleichen Review-Agenten an echten Bugs aus der Repository-Historie [5]. Paina et al. untersuchen 2.457 Bugs, die Maintainer behoben haben. Stärkere Modelle heben dort den Recall von etwa 8 % auf 17 %, ohne die Präzision zu heben, und LLM- und menschliche Bewerter hielten 85 % der Befunde für gültig, obwohl wenige zu einem Fix der Maintainer passten [6]. Bei Kumar et al. schneidet ein kleineres Claude-Modell im Code-Review an synthetischen und Pull-Request-Bugs besser ab als ein größeres [7]. Lu et al. finden auf neun Benchmarks, dass Verifikation über Modellfamilien hinweg wirksamer ist als Selbstverifikation oder Verifikation innerhalb einer Familie und dass mathematische und logische Aufgaben am meisten von Verifikation profitieren [8]. Panickssery et al. zeigen, dass LLM-Bewerter ihre eigenen Ausgaben erkennen und bevorzugen [9].</p>
+<p>Die Suche am 2026-12-05 fand zuerst zwei weitere Quellen. Ein Blogbeitrag von Greptile (Herstellerforschung) berichtet über 1.000 Pull-Requests, die mit Claude Code oder Codex geschrieben und von einem LLM-Richter bewertet wurden. In jedem der beiden Sätze hatte das Modell des anderen Herstellers den höheren Recall schwerer Bugs (Claude Code: GPT 5.5 62,0 %, Claude Opus 4.7 60,0 %; Codex: Opus 53,7 %, GPT 50,5 %) [10]. Stone untersucht 18 Artefakte mit 154 von Menschen bestätigten Fehlern. Kein einzelnes Modell von fünf Anbietern erreichte bei Code mehr als etwa 64 % Recall, und 87 Fehler fand nur ein Modell [11].</p>
+<p>Die Neuheitsprüfung am 2026-12-13 fand zwei Blogbeiträge, die Anthropic-Modelle als Reviewer vergleichen. Qodo (Herstellerforschung) bewertete 13 Modelle an 125 Pull-Requests mit 703 bekannten Bugs, mit einem LLM-Richter; bei hoher Reasoning-Stufe erreichte Claude Opus 5.5 einen F1-Wert von 56,8 % bei 1,00 USD pro Pull-Request und Claude Fable 5.1 53,5 % bei 2,31 USD [12]. In einem Praxisbericht prüften Fable 5.2 und Opus 5.5 fertige Änderungen in einem TypeScript-Monorepo: Beide fanden jeden bekannten Fehler, Fable meldete eine fehlende Rückfallebene in einem Fix von Opus in 4 von 4 Läufen und Opus in 1 von 4, und die 34 Reviews von Fable kosteten 41,01 USD gegenüber 17,06 USD für die Reviews von Opus [13].</p>
+<p><b>Beitrag:</b> Wir vergleichen zwei Modelle eines Herstellers in einem gepaarten Design. Beide prüfen dieselben Commits, die das günstigere der beiden in echter Entwicklung committet hat. Richter beider Modelle bewerten die Befunde und können das Repository samt seiner späteren Historie lesen. Keine der obigen Quellen vergleicht einen stärkeren mit einem günstigeren Reviewer desselben Herstellers auf einer Stichprobe von Commits, die das günstigere Modell mitverfasst hat; Quelle [13] berichtet einen entscheidenden Fall, und [12] wertet bekannte Bugs mit Fable 5.1 aus. Quelle [10] vergleicht Hersteller, nicht Modelle eines Herstellers. Sie lässt auch eine andere Lesart unseres Ergebnisses zu [10]. Opus könnte bei Code seines eigenen Herstellers schwach sein, statt dass Fable stark ist. Unser Design kann beides nicht trennen.</p>
+<p>Interne Notizen prägten die früheren Stufen, doch kein Ergebnis beruht auf ihnen (Anhang A.2). Eine gezielte Review-Frage findet mehr eingepflanzte Fehler, löst aber auch mehr Fehlalarme aus [14]. Die Formulierung einer Frage kann mehr ausmachen als das Modell [15]. Meldet ein Reviewer nichts, zeigt das nicht, dass die Arbeit fehlerfrei ist [16]. Berichte über getrennte Bewerter [17] und über Richter, die sich an selbstsicherer Sprache orientieren [18], beide über [19] gefunden, sind der Grund, warum Bewerter und Richter nur die Berichte sehen. Ältere Review-Läufe konnten die Modellfrage nicht beantworten [20]. Daraus entstanden die kontrollierten Stufen des öffentlichen Studienplans [21], der aus einem früheren Entwurf hervorging [22].</p>
+
+<h2 class="sec">2 Methode</h2>
+<h3>2.1 Commits</h3>
+<p>Der Pool enthielt jeden Commit, der diese Bedingungen erfüllt:</p>
+<ul>
+<li>Er entstand seit 2026-10-01 in einem von vier lokalen Repositories und trägt eine Koautorzeile, die Opus 5.5 nennt.</li>
+<li>Er ist kein Merge.</li>
+<li>Er ändert mindestens eine Python-Datei außerhalb der Tests.</li>
+<li>Sein vollständiger Commit-Text (Nachricht plus Diff) umfasst 5 bis 60 KB.</li>
+</ul>
+<p>Commits aus früheren Stufen waren ausgeschlossen. Die Koautorzeile kennzeichnet die Sitzung, die committet hat, nicht, wer den Code schrieb. Die Autorschaft haben wir nachträglich geschätzt (Abschnitt 3.4). Der Pool umfasste etwa 980 Commits. Laut unserem Protokoll zogen wir 5 zufällig für einen Vortest (Seed 20261208; Fälle v-01 bis v-05) und 20 weitere für den vollen Test (Seed 20261209; v-06 bis v-25). Die geordnete Liste und der Auswahlcode wurden nicht aufbewahrt, die Ziehung lässt sich also nicht wiederholen. Die Ziehung ergab 23 Commits aus Market Digest und 2 aus ValueLens (v-21, v-24). Market Digest ist ein privater Recherchedienst, der Marktkommentare aus Videotranskripten liest und tägliche Briefings und Analysen einzelner Aktien schreibt. ValueLens ist ein privater Dienst für Unternehmensbewertung. Für Stufe 4 zeigt dieser Bericht aus diesen Repositories nur Zählungen, keinen Code und keine Commit-Nachrichten [23]. Die früheren Stufen sind umschrieben dargestellt (Anhang B).</p>
+
+<h3>2.2 Reviews</h3>
+<p>Jeder Commit wurde einmal von Opus 5.5 und einmal von Fable 5.2 in einem frischen Aufruf geprüft. Jedes Review war ein Headless-Aufruf (nicht interaktiv) über die Kommandozeile, ohne Werkzeuge, bei mittlerer Reasoning-Stufe. Beide Modelle erhielten denselben Reviewer-Systemprompt und dieselbe gezielte Review-Frage wie in den früheren Stufen [21]. Die Frage folgt unserem internen Review-Leitfaden [24]. Sie nennt das Ziel der Änderung, listet acht feste Fehlerarten auf und schließt mit einer Konsistenzfrage (Anhang B.1). Die Aufgabe war die Commit-Nachricht, die Änderung der Diff des Commits. In der Aufgabe fehlte die Koautorzeile, doch der vollständige Commit-Kopf im Diff zeigte beiden Reviewern in jedem Paar den Hinweis auf Opus 5.5. Die Reviewer konnten das Repository nicht sehen.</p>
+
+<h3>2.3 Bewertung</h3>
+<p>Für jeden Commit wurden die zwei Berichte zufällig gemischt und als A und B bezeichnet. Der Schlüssel blieb außerhalb des Ordners der Richter. Zwei Richter, Opus 5.5 und Fable 5.2 bei mittlerer Stufe, bewerteten jeweils jeden Commit. Sie hatten Lesezugriff auf das Repository, auch auf später erstellte Commits [25]. Die Isolation beruhte auf dem Briefing. Die Richter hatten eine allgemeine Shell (Abschnitt 3.4), und das Briefing wies sie an, nur den Diff, die zwei Berichte und die Repositories zu lesen und nur ihre Urteilsdatei zu schreiben. Beide Richter eines Commits konnten gleichzeitig laufen.</p>
+<p>Jeder Richter sammelte die Befunde beider Berichte und führte Befunde zusammen, die denselben Mechanismus an derselben Stelle nennen. Reine Stil-, Dokumentations- oder Testwünsche ohne falsches Verhalten ließ er weg, und jeden Befund prüfte er gegen den Code. Ein Befund ist <b>echt</b>, wenn der Richter eine realistische Eingabe und das falsche Ergebnis nennen kann. Er ist <b>nicht echt</b>, wenn der Code das Richtige tut oder der Fall rein hypothetisch ist. Er ist <b>unklar</b>, wenn er sich mit vertretbarem Aufwand nicht entscheiden lässt. Laut Briefing genügte ein späterer Commit, der die Stelle auf die im Befund genannte Weise reparierte, für das Urteil echt, doch ein solcher Commit war nicht erforderlich. Die Richter stuften auch die Schwere ein: hoch (falsches Ergebnis, Datenverlust, stilles Versagen im Normalbetrieb) oder niedrig. Ein zusammengeführter Befund zählt für jeden Bericht, der ihn enthält. In diesem Bericht heißt „echt“ immer dieses Urteil eines Modellrichters.</p>
+
+<h3>2.4 Fallzahlschätzung und Auswertung</h3>
+<p><b>Schätzung vor dem vollen Lauf.</b> Im Vortest (5 Commits) hatte Opus 4 echte Befunde. Fable hatte laut Opus-Richter 10 und laut Fable-Richter 12. Der Unterschied je Commit (Fable − Opus) hatte laut Opus-Richter einen Mittelwert von 1,2 und eine Standardabweichung (SD) von 1,1, laut Fable-Richter 1,6 und 1,5. Wir nahmen einen gepaarten Test bei 5 % Falsch-positiv-Rate und 80 % Teststärke an. Die Teststärke ist die Chance, einen wahren Effekt dieser Größe zu erkennen. Unter diesen Annahmen braucht es etwa ((1,96 + 0,84) × SD / Mittelwert)² + 2 Commits. Das ergibt unter beiden Richtern etwa 9. Der Vortest legte also etwa zehn unabhängige Paare nahe, falls sein Effekt und seine Streuung Bestand haben. Eine SD aus 5 Commits ist unzuverlässig, daher ließen wir 25 Commits laufen, die 5 Vortest-Commits eingeschlossen.</p>
+<p><b>Auswertung.</b> Für jeden Richter rechneten wir einen zweiseitigen gepaarten t-Test auf den Unterschied echter Befunde je Commit und berichten sein 95-%-Konfidenzintervall. Beides setzt unabhängige Unterschiede je Commit voraus. Die Paarung beseitigt die Abhängigkeit zwischen Commits eines Projekts nicht, und zwei Projekte erlauben keinen verlässlichen Schluss auf andere. Wir berichten auch Überlappung, Schwere, nicht echte und unklare Befunde und die Übereinstimmung der Richter. Alle Auswertungen von Teilmengen sind explorativ.</p>
+<p><b>Entscheidungsregel.</b> Der Plan für Stufe 3 wurde vor jedem Lauf von Stufe 3 eingecheckt. Er legte fest, was das Ergebnis für die Hausregel bedeutet: Fable bleibt Reviewer, außer frisches Opus erweist sich als gleichwertig oder besser [1]. Die Schwelle des Plans war auf den Anteil gefundener bekannter Fehler bezogen. Sie gilt nicht für Stufe 4 (Anhang B.5), daher hat Stufe 4 keine vorab gesetzte Schwelle.</p>
+
+<h3>2.5 Validität der Messung</h3>
+<ul>
+<li><b>Ein Faktor.</b> Zwischen den beiden Reviews unterscheidet sich nur das Modell (Abschnitt 2.2).</li>
+<li><b>Kontrolle.</b> Jeder Commit ist seine eigene Kontrolle (gepaartes Design). Es gibt keinen unbehandelten Arm. Gemessen wird der Unterschied zwischen den zwei Modellen, keine absolute Fehlerrate.</li>
+<li><b>Verblindung.</b> Die Richter erhielten zufällig beschriftete Berichte und haben deren Stil womöglich erkannt. Je ein Richter pro Modell begrenzt nur die Vorliebe eines Richters für sein eigenes Modell (Abschnitt 3.3).</li>
+<li><b>Was „echt“ bedeutet.</b> „Echt“ ist das Urteil eines Richters, nicht ein späterer Fix. Die Einstufungen beider Richter wurden nicht unabhängig validiert, und kein Richter bewertete einen Commit zweimal. Paina et al. [6] legen nahe, warum ein späterer Fix eine schwache Grundwahrheit ist: Ihre LLM- und menschlichen Bewerter hielten die meisten Befunde für gültig, doch wenige passten zu einem Fix der Maintainer.</li>
+<li><b>Größe.</b> Ein kleinster praktisch bedeutsamer Effekt wurde nicht festgelegt.</li>
+</ul>
+
+<h3>2.6 Abweichungen vom Plan</h3>
+<ul>
+<li><b>Neues Design.</b> Wir zählten bewertete Befunde auf Commits statt Treffer auf bekannten Fehlern (Abschnitt 1). Der beauftragende Mensch stimmte dieser Änderung zu. Die Folge, die der Plan für die Hausregel festgelegt hatte, blieb erhalten.</li>
+<li><b>Analyseregel nicht vor den Läufen niedergeschrieben.</b> Nach unserer Erinnerung wählten wir den gepaarten t-Test je Richter nach dem Vortest und vor dem vollen Lauf; kein Eintrag belegt das. Wir berichten beide Richter und jede Zahl, die wir berechnet haben.</li>
+<li><b>Vortest-Commits eingeschlossen.</b> Die 5 Vortest-Commits, deren Ergebnisse die Fallzahlschätzung bestimmten, sind Teil der 25. Ohne sie bleibt der Unterschied positiv. Auf den 20 neuen Commits hatte Fable laut Opus-Richter 55 und Opus 34 echte Befunde, laut Fable-Richter 58 und 36. Je Commit sind das 1,05 und 1,10 mehr (95-%-KI 0,45–1,65 und 0,46–1,74; gepaarter t-Test p ≈ 0,002 unter beiden Richtern).</li>
+<li><b>Ein Lauf je Modell und Commit.</b> Die früheren Stufen liefen mit zwei (Stufe 1) oder drei Wiederholungen je Zelle.</li>
+<li><b>Nachträgliche Prüfungen.</b> Die Prüfungen in Abschnitt 3.4 kamen nach dem ersten Review dieses Berichts hinzu.</li>
+<li>Anhang C nennt die Abweichungen der früheren Stufen.</li>
+</ul>
+
+<h2 class="sec">3 Ergebnisse</h2>
+<h3>3.1 Fable gegen Opus</h3>
+<figure><svg viewBox="0 0 680 439" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pc-title pc-desc">
+<title id="pc-title">Echte Befunde je Commit, Opus gegen Fable, beide Richter</title>
+<desc id="pc-desc">Für jeden der 25 Commits die Zahl der als echt bewerteten Befunde im frischen Review von Opus 5.5 (offener Kreis) und im frischen Review von Fable 5.2 (gefüllter Punkt), durch eine Linie verbunden; links nach dem Opus-Richter, rechts nach dem Fable-Richter. Fable hat mehr in 15 und 16 Commits, Opus mehr in 2 unter beiden Richtern.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="182.0" y="20" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">RICHTER OPUS 5.5</text>
+<line x1="70" y1="50" x2="70" y2="379" stroke="rgba(45,49,66,0.25)" stroke-width="0.8"/>
+<text x="70" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0</text>
+<line x1="102" y1="50" x2="102" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="102" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+<line x1="134" y1="50" x2="134" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="134" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">2</text>
+<line x1="166" y1="50" x2="166" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="166" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">3</text>
+<line x1="198" y1="50" x2="198" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="198" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">4</text>
+<line x1="230" y1="50" x2="230" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="230" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">5</text>
+<line x1="262" y1="50" x2="262" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="262" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">6</text>
+<line x1="294" y1="50" x2="294" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="294" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">7</text>
+<text x="182.0" y="409" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">ECHTE BEFUNDE JE REVIEW</text>
+<line x1="70" y1="58" x2="70" y2="58" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="70" cy="58" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="70" cy="58" r="3.2" fill="#2d3142"/>
+<line x1="134" y1="71" x2="198" y2="71" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="134" cy="71" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="198" cy="71" r="3.2" fill="#2d3142"/>
+<line x1="70" y1="84" x2="134" y2="84" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="70" cy="84" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="134" cy="84" r="3.2" fill="#2d3142"/>
+<line x1="134" y1="97" x2="198" y2="97" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="134" cy="97" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="198" cy="97" r="3.2" fill="#2d3142"/>
+<line x1="70" y1="110" x2="70" y2="110" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="70" cy="110" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="70" cy="110" r="3.2" fill="#2d3142"/>
+<line x1="70" y1="123" x2="70" y2="123" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="70" cy="123" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="70" cy="123" r="3.2" fill="#2d3142"/>
+<line x1="262" y1="136" x2="294" y2="136" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="262" cy="136" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="294" cy="136" r="3.2" fill="#2d3142"/>
+<line x1="102" y1="149" x2="166" y2="149" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="102" cy="149" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="166" cy="149" r="3.2" fill="#2d3142"/>
+<line x1="70" y1="162" x2="70" y2="162" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="70" cy="162" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="70" cy="162" r="3.2" fill="#2d3142"/>
+<line x1="102" y1="175" x2="198" y2="175" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="102" cy="175" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="198" cy="175" r="3.2" fill="#2d3142"/>
+<line x1="198" y1="188" x2="262" y2="188" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="198" cy="188" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="262" cy="188" r="3.2" fill="#2d3142"/>
+<line x1="134" y1="201" x2="198" y2="201" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="134" cy="201" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="198" cy="201" r="3.2" fill="#2d3142"/>
+<line x1="70" y1="214" x2="70" y2="214" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="70" cy="214" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="70" cy="214" r="3.2" fill="#2d3142"/>
+<line x1="166" y1="227" x2="198" y2="227" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="166" cy="227" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="198" cy="227" r="3.2" fill="#2d3142"/>
+<line x1="102" y1="240" x2="102" y2="240" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="102" cy="240" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="102" cy="240" r="3.2" fill="#2d3142"/>
+<line x1="102" y1="253" x2="102" y2="253" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="102" cy="253" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="102" cy="253" r="3.2" fill="#2d3142"/>
+<line x1="102" y1="266" x2="198" y2="266" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="102" cy="266" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="198" cy="266" r="3.2" fill="#2d3142"/>
+<line x1="102" y1="279" x2="134" y2="279" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="102" cy="279" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="134" cy="279" r="3.2" fill="#2d3142"/>
+<line x1="198" y1="292" x2="166" y2="292" stroke="#bf4520" stroke-width="1.6" opacity="0.6"/>
+<circle cx="198" cy="292" r="3.6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.4"/>
+<circle cx="166" cy="292" r="3.2" fill="#bf4520"/>
+<line x1="102" y1="305" x2="102" y2="305" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="102" cy="305" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="102" cy="305" r="3.2" fill="#2d3142"/>
+<line x1="134" y1="318" x2="198" y2="318" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="134" cy="318" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="198" cy="318" r="3.2" fill="#2d3142"/>
+<line x1="70" y1="331" x2="134" y2="331" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="70" cy="331" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="134" cy="331" r="3.2" fill="#2d3142"/>
+<line x1="102" y1="344" x2="134" y2="344" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="102" cy="344" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="134" cy="344" r="3.2" fill="#2d3142"/>
+<line x1="166" y1="357" x2="134" y2="357" stroke="#bf4520" stroke-width="1.6" opacity="0.6"/>
+<circle cx="166" cy="357" r="3.6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.4"/>
+<circle cx="134" cy="357" r="3.2" fill="#bf4520"/>
+<line x1="134" y1="370" x2="230" y2="370" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="134" cy="370" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="230" cy="370" r="3.2" fill="#2d3142"/>
+<text x="497.0" y="20" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">RICHTER FABLE 5.2</text>
+<line x1="385" y1="50" x2="385" y2="379" stroke="rgba(45,49,66,0.25)" stroke-width="0.8"/>
+<text x="385" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0</text>
+<line x1="417" y1="50" x2="417" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="417" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">1</text>
+<line x1="449" y1="50" x2="449" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="449" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">2</text>
+<line x1="481" y1="50" x2="481" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="481" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">3</text>
+<line x1="513" y1="50" x2="513" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="513" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">4</text>
+<line x1="545" y1="50" x2="545" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="545" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">5</text>
+<line x1="577" y1="50" x2="577" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="577" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">6</text>
+<line x1="609" y1="50" x2="609" y2="379" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="609" y="393" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">7</text>
+<text x="497.0" y="409" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">ECHTE BEFUNDE JE REVIEW</text>
+<line x1="385" y1="58" x2="385" y2="58" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="385" cy="58" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="385" cy="58" r="3.2" fill="#2d3142"/>
+<line x1="449" y1="71" x2="545" y2="71" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="449" cy="71" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="545" cy="71" r="3.2" fill="#2d3142"/>
+<line x1="385" y1="84" x2="449" y2="84" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="385" cy="84" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="449" cy="84" r="3.2" fill="#2d3142"/>
+<line x1="449" y1="97" x2="545" y2="97" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="449" cy="97" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="545" cy="97" r="3.2" fill="#2d3142"/>
+<line x1="385" y1="110" x2="385" y2="110" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="385" cy="110" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="385" cy="110" r="3.2" fill="#2d3142"/>
+<line x1="449" y1="123" x2="449" y2="123" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="449" cy="123" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="449" cy="123" r="3.2" fill="#2d3142"/>
+<line x1="577" y1="136" x2="609" y2="136" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="577" cy="136" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="609" cy="136" r="3.2" fill="#2d3142"/>
+<line x1="417" y1="149" x2="481" y2="149" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="417" cy="149" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="481" cy="149" r="3.2" fill="#2d3142"/>
+<line x1="385" y1="162" x2="385" y2="162" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="385" cy="162" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="385" cy="162" r="3.2" fill="#2d3142"/>
+<line x1="449" y1="175" x2="481" y2="175" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="449" cy="175" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="481" cy="175" r="3.2" fill="#2d3142"/>
+<line x1="513" y1="188" x2="609" y2="188" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="513" cy="188" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="609" cy="188" r="3.2" fill="#2d3142"/>
+<line x1="449" y1="201" x2="545" y2="201" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="449" cy="201" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="545" cy="201" r="3.2" fill="#2d3142"/>
+<line x1="385" y1="214" x2="385" y2="214" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="385" cy="214" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="385" cy="214" r="3.2" fill="#2d3142"/>
+<line x1="481" y1="227" x2="513" y2="227" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="481" cy="227" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="513" cy="227" r="3.2" fill="#2d3142"/>
+<line x1="417" y1="240" x2="417" y2="240" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="417" cy="240" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="417" cy="240" r="3.2" fill="#2d3142"/>
+<line x1="385" y1="253" x2="417" y2="253" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="385" cy="253" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="417" cy="253" r="3.2" fill="#2d3142"/>
+<line x1="417" y1="266" x2="545" y2="266" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="417" cy="266" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="545" cy="266" r="3.2" fill="#2d3142"/>
+<line x1="417" y1="279" x2="449" y2="279" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="417" cy="279" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="449" cy="279" r="3.2" fill="#2d3142"/>
+<line x1="513" y1="292" x2="481" y2="292" stroke="#bf4520" stroke-width="1.6" opacity="0.6"/>
+<circle cx="513" cy="292" r="3.6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.4"/>
+<circle cx="481" cy="292" r="3.2" fill="#bf4520"/>
+<line x1="417" y1="305" x2="417" y2="305" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="417" cy="305" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="417" cy="305" r="3.2" fill="#2d3142"/>
+<line x1="449" y1="318" x2="513" y2="318" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="449" cy="318" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="513" cy="318" r="3.2" fill="#2d3142"/>
+<line x1="385" y1="331" x2="417" y2="331" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="385" cy="331" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="417" cy="331" r="3.2" fill="#2d3142"/>
+<line x1="417" y1="344" x2="449" y2="344" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="417" cy="344" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="449" cy="344" r="3.2" fill="#2d3142"/>
+<line x1="481" y1="357" x2="449" y2="357" stroke="#bf4520" stroke-width="1.6" opacity="0.6"/>
+<circle cx="481" cy="357" r="3.6" fill="#f5f5f5" stroke="#bf4520" stroke-width="1.4"/>
+<circle cx="449" cy="357" r="3.2" fill="#bf4520"/>
+<line x1="449" y1="370" x2="545" y2="370" stroke="#2d3142" stroke-width="1.6" opacity="0.6"/>
+<circle cx="449" cy="370" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+<circle cx="545" cy="370" r="3.2" fill="#2d3142"/>
+<text x="52" y="61.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-01</text>
+<text x="52" y="74.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-02</text>
+<text x="52" y="87.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-03</text>
+<text x="52" y="100.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-04</text>
+<text x="52" y="113.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-05</text>
+<text x="52" y="126.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-06</text>
+<text x="52" y="139.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-07</text>
+<text x="52" y="152.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-08</text>
+<text x="52" y="165.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-09</text>
+<text x="52" y="178.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-10</text>
+<text x="52" y="191.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-11</text>
+<text x="52" y="204.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-12</text>
+<text x="52" y="217.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-13</text>
+<text x="52" y="230.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-14</text>
+<text x="52" y="243.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-15</text>
+<text x="52" y="256.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-16</text>
+<text x="52" y="269.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-17</text>
+<text x="52" y="282.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-18</text>
+<text x="52" y="295.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-19</text>
+<text x="52" y="308.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-20</text>
+<text x="52" y="321.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-21*</text>
+<text x="52" y="334.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-22</text>
+<text x="52" y="347.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-23</text>
+<text x="52" y="360.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-24*</text>
+<text x="52" y="373.5" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="end">v-25</text>
+<circle cx="80" cy="40" r="3.6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/><text x="88" y="43.5" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">frisches Opus-Review</text>
+<circle cx="200" cy="40" r="3.2" fill="#2d3142"/><text x="208" y="43.5" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">frisches Fable-Review</text>
+<line x1="320" y1="40" x2="336" y2="40" stroke="#bf4520" stroke-width="1.6"/><text x="342" y="43.5" fill="#bf4520" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">Opus mehr</text>
+<text x="10" y="435" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">* Dienst für Unternehmensbewertung; alle anderen Dienst für Marktrecherche</text>
+</svg></figure>
+<p class="cap"><b>Abbildung 2.</b> Echte Befunde je Commit im frischen Opus-Review (offener Kreis) und im frischen Fable-Review (gefüllter Punkt), laut Opus-Richter (links) und Fable-Richter (rechts). Ein einzelner Punkt bedeutet, dass beide gleich viele fanden. Orange markiert die zwei Commits, in denen Opus mehr fand. v-01 bis v-05 sind die Vortest-Commits.</p>
+<p>Ein Start schlug fehl, bevor das Programm des Reviewers gefunden wurde. Seine Dateien wurden gelöscht. Der behaltene Lauf enthält 50 abgeschlossene Reviews und 50 Bewertungen. Laut Opus-Richter meldete Fable je Commit 1,08 echte Befunde mehr als Opus (95-%-KI 0,58–1,58, SD 1,22, p = 0,0002). Laut Fable-Richter betrug der Unterschied 1,20 (0,63–1,77, SD 1,38, p = 0,0002). Mit Holm-Korrektur über die zwei Tests liegt p jeweils bei etwa 0,0004. Zu den Summen der Unterschiede von 27 und 30 trägt Market Digest 26 und 29 bei, ValueLens 1 und 1. Insgesamt stufte der Opus-Richter 38 Befunde von Opus und 65 von Fable als echt ein. Der Fable-Richter stufte 40 und 70 als echt ein (Abbildung 2, Tabelle F1). Laut Opus-Richter fand Fable in 15 Commits mehr, in 8 gleich viele und in 2 weniger. Laut Fable-Richter lauten die Zahlen 16, 7 und 2. In vier Commits (v-01, v-05, v-09, v-13) stufte keiner der Richter in einem der Berichte einen Befund als echt ein.</p>
+<p><b>Überlappung.</b> Laut Opus-Richter standen 33 echte Befunde in beiden Berichten, 32 nur in dem von Fable und 5 nur in dem von Opus. Laut Fable-Richter lauten die Zahlen 35, 35 und 5. Das Review von Fable enthielt also laut Opus-Richter 33 der 38 echten Befunde von Opus (87 %) und laut Fable-Richter 35 von 40, und dazu etwa noch einmal so viele.</p>
+<p><b>Schwere.</b> Der Opus-Richter stufte 18 echte Befunde von Opus und 30 von Fable als schwer ein. Der Fable-Richter stufte 18 und 29 als schwer ein.</p>
+
+<h3>3.2 Als nicht echt eingestufte Befunde</h3>
+<figure><svg viewBox="0 0 680 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vd-title vd-desc">
+<title id="vd-title">Befunde je Review-Modell nach Urteil, beide Richter</title>
+<desc id="vd-desc">Gestapelte waagrechte Balken: Befunde der Opus- und der Fable-Reviews über 25 Commits, aufgeteilt in echt, nicht echt und unklar, für den Opus-Richter und den Fable-Richter. Fable meldet mehr Befunde; etwa die Hälfte der Befunde jedes Modells wird als echt bewertet.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<line x1="170.0" y1="14" x2="170.0" y2="186" stroke="rgba(45,49,66,0.25)" stroke-width="0.8"/>
+<text x="170.0" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0</text>
+<line x1="218.0" y1="14" x2="218.0" y2="186" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="218.0" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">20</text>
+<line x1="266.0" y1="14" x2="266.0" y2="186" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="266.0" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">40</text>
+<line x1="314.0" y1="14" x2="314.0" y2="186" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="314.0" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">60</text>
+<line x1="362.0" y1="14" x2="362.0" y2="186" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="362.0" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">80</text>
+<line x1="410.0" y1="14" x2="410.0" y2="186" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="410.0" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">100</text>
+<line x1="458.0" y1="14" x2="458.0" y2="186" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="458.0" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">120</text>
+<line x1="506.0" y1="14" x2="506.0" y2="186" stroke="rgba(45,49,66,0.08)" stroke-width="0.8"/>
+<text x="506.0" y="198" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">140</text>
+<text x="338.0" y="214" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">BEFUNDE ÜBER 25 COMMITS</text>
+<text x="10" y="34" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Opus-Richter</text>
+<text x="162" y="34" fill="#2d3142" font-size="10.5" font-family="'Geist', sans-serif" text-anchor="end" font-weight="600">Opus-Review</text>
+<rect x="170" y="22" width="91.2" height="18" fill="rgba(45,49,66,0.70)" stroke="#2d3142" stroke-width="0.8"/>
+<rect x="261.2" y="22" width="84.0" height="18" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="0.8"/>
+<rect x="345.2" y="22" width="12.0" height="18" fill="rgba(191,69,32,0.25)" stroke="#bf4520" stroke-width="0.8"/>
+<text x="363.2" y="34.5" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">38 · 35 · 5  (49 % echt)</text>
+<text x="162" y="74" fill="#2d3142" font-size="10.5" font-family="'Geist', sans-serif" text-anchor="end" font-weight="600">Fable-Review</text>
+<rect x="170" y="62" width="156.0" height="18" fill="rgba(45,49,66,0.70)" stroke="#2d3142" stroke-width="0.8"/>
+<rect x="326.0" y="62" width="136.79999999999998" height="18" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="0.8"/>
+<rect x="462.79999999999995" y="62" width="14.399999999999999" height="18" fill="rgba(191,69,32,0.25)" stroke="#bf4520" stroke-width="0.8"/>
+<text x="483.19999999999993" y="74.5" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">65 · 57 · 6  (51 % echt)</text>
+<text x="10" y="122" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start" font-weight="600">Fable-Richter</text>
+<text x="162" y="122" fill="#2d3142" font-size="10.5" font-family="'Geist', sans-serif" text-anchor="end" font-weight="600">Opus-Review</text>
+<rect x="170" y="110" width="96.0" height="18" fill="rgba(45,49,66,0.70)" stroke="#2d3142" stroke-width="0.8"/>
+<rect x="266.0" y="110" width="88.8" height="18" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="0.8"/>
+<rect x="354.8" y="110" width="7.199999999999999" height="18" fill="rgba(191,69,32,0.25)" stroke="#bf4520" stroke-width="0.8"/>
+<text x="368.0" y="122.5" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">40 · 37 · 3  (50 % echt)</text>
+<text x="162" y="162" fill="#2d3142" font-size="10.5" font-family="'Geist', sans-serif" text-anchor="end" font-weight="600">Fable-Review</text>
+<rect x="170" y="150" width="168.0" height="18" fill="rgba(45,49,66,0.70)" stroke="#2d3142" stroke-width="0.8"/>
+<rect x="338.0" y="150" width="160.79999999999998" height="18" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="0.8"/>
+<rect x="498.79999999999995" y="150" width="2.4" height="18" fill="rgba(191,69,32,0.25)" stroke="#bf4520" stroke-width="0.8"/>
+<text x="507.19999999999993" y="162.5" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="start">70 · 67 · 1  (51 % echt)</text>
+<rect x="170" y="220" width="10" height="8" fill="rgba(45,49,66,0.70)"/><text x="184" y="228" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">echt</text>
+<rect x="230" y="220" width="10" height="8" fill="rgba(79,93,117,0.15)" stroke="#4f5d75" stroke-width="0.6"/><text x="244" y="228" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">nicht echt</text>
+<rect x="310" y="220" width="10" height="8" fill="rgba(191,69,32,0.25)" stroke="#bf4520" stroke-width="0.6"/><text x="324" y="228" fill="#4f5d75" font-size="10" font-family="'Geist', sans-serif" text-anchor="start">unklar</text>
+</svg></figure>
+<p class="cap"><b>Abbildung 3.</b> Befunde jedes Review-Modells über 25 Commits nach Urteil: echt · nicht echt · unklar. Fable meldet mehr Befunde bei ähnlichem beobachtetem Anteil als echt bewerteter (49–51 %) und hat daher auch mehr als nicht echt eingestufte.</p>
+<p>Die Berichte von Fable enthielten insgesamt mehr Befunde: 128 gegenüber 78 laut Opus-Richter und 138 gegenüber 80 laut Fable-Richter. Der Opus-Richter stufte 35 Befunde von Opus und 57 von Fable als nicht echt ein, dazu 5 und 6 als unklar. Der Fable-Richter stufte 37 und 67 als nicht echt ein, dazu 3 und 1 als unklar. Der beobachtete Anteil als echt eingestufter Befunde war für beide Modelle ähnlich, 49–51 % (kein Intervall berechnet). Fable hatte also etwa 70 % mehr als echt eingestufte Befunde und 22 und 30 mehr (etwa 60–80 %) als nicht echt eingestufte.</p>
+
+<h3>3.3 Übereinstimmung der Richter</h3>
+<p>Die Übereinstimmung haben wir nur auf Zahlen je Commit berechnet, nicht je Befund, weil die Befundlisten der Richter nicht deckungsgleich sind. In v-06 etwa stufte der Opus-Richter keinen Befund als echt ein, der Fable-Richter dagegen 2 in jedem Bericht. In v-10 führten die Richter 12 und 9 zusammengeführte Befunde auf. Die Unterschiede je Commit der beiden Richter korrelieren mit 0,88. In 24 von 25 Commits stimmen die Richter in der Richtung überein (Fable mehr, gleich, Opus mehr). In v-16 sah der Opus-Richter Gleichstand, der Fable-Richter einen Befund mehr für Fable. Der Fable-Richter stufte für beide Modelle etwas mehr Befunde als echt ein (Opus 40 gegenüber 38, Fable 70 gegenüber 65). Der Opus-Richter bewertete die Befunde von Opus nicht höher als der Fable-Richter. Der Abstand laut Fable-Richter ist je Commit um 0,12 größer als laut Opus-Richter (gepaartes 95-%-KI −0,15 bis 0,39, aus Tabelle F1). Eine mäßige Bevorzugung des eigenen Modells ist damit weder gezeigt noch ausgeschlossen.</p>
+
+<h3>3.4 Sensitivitätsprüfungen (nachträglich)</h3>
+<ul>
+<li><b>Beleg durch späteren Fix.</b> Eine Textheuristik suchte in den angegebenen Belegen der Richter nach fremden Commit-Kennungen und Wendungen über spätere Reparaturen. Laut Opus-Richter markierte sie 30 von 65 als echt eingestuften Befunden von Fable und 17 von 38 von Opus, laut Fable-Richter 33 von 70 und 19 von 40, als womöglich auf einen späteren Fix gestützt. Sie prüft weder Reihenfolge, Ort oder Ursache eines Fixes noch, ob das Urteil davon abhing. Ohne markierte Befunde meldete Fable je Commit laut Opus-Richter 0,56 mehr (95-%-KI 0,16–0,96, p ≈ 0,008) und laut Fable-Richter 0,64 mehr (0,21–1,07, p ≈ 0,005); Market Digest trägt davon 13 von 14 und 15 von 16 bei. Wer jeden der 25 Commits in seinem ursprünglichen Ablauf geprüft hat, haben wir nicht untersucht. Hat ein Fable-Review zum Fix geführt, so bestätigt dieser Fix denselben Fehler, wenn ein neues Fable-Review ihn wieder findet.</li>
+<li><b>Autorschaft.</b> Ein Zeilenabgleich mit den lokalen Sitzungsprotokollen ordnete 10 Commits Opus und 8 Codex zu, 7 blieben ungeklärt (Tabelle F1). Der Abgleich nutzte verschiedene normalisierte Zeilen und ein Fenster von 14 Tagen vor bis 10 Minuten nach dem Autorenzeitpunkt. Es zählten nur Python-Zeilen außerhalb der Tests mit mindestens 25 Zeichen, ohne Kommentare. Die Zuordnung zu Opus verlangt mindestens die Hälfte der Zeilen in Claude-Edits, alle von Opus, und weniger als die Hälfte nur in Codex-Patches; die zu Codex mindestens die Hälfte in Codex-Patches. Ein neuer Lauf des reparierten Skripts im Januar 2027 ergab dieselben 25 Zuordnungen, auch mit einem Fenster, das am Autorenzeitpunkt endet. Innerhalb der zehn Opus zugeordneten Commits betrugen die Abstände 1,50 (95-%-KI 0,66–2,34) und 1,70 (0,63–2,77), nach dem Ausschluss per Heuristik 0,60 (−0,00–1,20) und 0,80 (−0,01–1,61). Diese beiden letzten Intervalle schließen null ein. Ein früherer Proxy markierte die 5 Commits mit einer Codex-Sitzung innerhalb von 24 Stunden. Sie tragen laut Opus-Richter 12 der 27 zusätzlichen Befunde. Tabelle F2 zeigt alle Teilmengen.</li>
+<li><b>Isolation der Richter.</b> Ein Skript durchsuchte die 50 Sitzungsprotokolle der Richter, die privat aufbewahrt werden. Es fand keinen Werkzeugaufruf, der den Schlüssel, einen Review-Ordner, das Urteil des anderen Richters oder einen anderen Commit nannte. Es fand auch keine Suche über den Forschungsordner und kein Lesen per Platzhalter dort, außer durch <code>wc</code> oder <code>ls</code>. In 22 solchen Aufrufen wurde der eigene Ordner des Commits aufgelistet. War der andere Richter schon fertig, zeigte diese Liste den Dateinamen seines Urteils, nicht dessen Inhalt.</li>
+</ul>
+
+<h3>3.5 Selbstreview und frühere Stufen (explorativ)</h3>
+<p>Stufe 3 verglich drei Reviews an 21 natürlichen Fehlern, die ein späterer Fix behob: ein Selbstreview, frisches Opus und frisches Fable. Für das Selbstreview wurde die Sitzung des Schreibers nach ihrem Commit fortgesetzt und gebeten, ihre Änderung zu prüfen. Jeder Arm lief dreimal, und zwei blinde Modellbewerter bewerteten die Berichte. Die Unterschiede weisen in dieselbe Richtung wie in Stufe 4, sind aber nicht schlüssig (Tabelle D2). Die Review-Vorgeschichte der Fälle verzerrt die Vergleiche mit Fable (Abschnitt 1). Nach der Planungsschätzung von Stufe 3 bräuchte eine Entscheidung zwischen Selbstreview und frischem Opus etwa 121 Fälle. Diese Schätzung nahm einen Effekt von 0,2 Treffern je Lauf an, nahm die Streuung aus 11 Fällen und setzte den Anteil der Fälle mit Spielraum auf 52 %. Ein Fall hat Spielraum, wenn einige, aber nicht alle Läufe seinen Fehler finden. Bei 4,61 USD je Selbstreview-Lauf haben wir das nicht durchgeführt. Details stehen in [26]. Anhang D zeigt die Ergebnisse von Stufe 1 und Stufe 2, auch die von GPT Sol [27], [28].</p>
+
+<h3>3.6 Kosten</h3>
+<p>Zum Listenpreis kosteten die 25 Opus-Reviews 4,54 USD (0,18 je Review) und die 25 Fable-Reviews 11,09 USD (0,44 je Review), also das 2,4-Fache. Je Befund, den der Opus-Richter als echt einstufte, sind das 0,12 gegenüber 0,17. Die 27 zusätzlichen echten Befunde kosteten 6,55 USD, etwa 0,24 je Befund. Die 50 Bewertungen kosteten 51,16 USD.</p>
+
+<h2 class="sec">4 Diskussion</h2>
+<p><b>Die Modellfrage.</b> Opus erweist sich im frischen Aufruf nicht als gleichwertig oder besser darin, Befunde zu liefern, die die Richter als echt einstufen (Abschnitte 3.1, 3.4). Nach der Folge, die der Plan festlegte, bleibt Fable daher Reviewer. Diese Folge ist eine hausinterne Festlegung. Sie folgt nicht allein aus der Messung.</p>
+<p><b>Mehr Befunde, ähnliche beobachtete Präzision.</b> Der Vorteil von Fable liegt darin, dass es mehr als echt eingestufte Befunde liefert, bei ähnlichem beobachtetem Anteil. Das passt zu dem Muster, das Paina et al. für stärkere Modelle berichten [6]. Wo die Prüfung eines falschen Befunds mehr kostet als ein übersehener Fehler, kann der günstigere Reviewer vorzuziehen sein. Ob die 27–30 zusätzlichen als echt eingestuften Befunde die 22–30 zusätzlichen als nicht echt eingestuften wert sind, hängt von der Prüfzeit und vom Wert der Fehler ab. Beides haben wir nicht gemessen.</p>
+<p><b>Bezug zu früheren Arbeiten.</b> Bei Kumar et al. schnitt ein kleineres Claude-Modell besser ab als ein größeres [7], und bei Qodo lag Opus 5.5 an bekannten Bugs vor Fable 5.1 [12]. Unser Ergebnis läuft für diese zwei Modelle umgekehrt. Unsere Commits tragen allerdings die Koautorzeile des günstigeren Modells, und wir nutzten von Richtern bewertete Befunde statt bekannter Bugs. Lu et al. finden Verifikation über Modellfamilien hinweg am wirksamsten [8]; einen anderen Hersteller haben wir in Stufe 4 nicht getestet.</p>
+
+<h2 class="sec">5 Einschränkungen</h2>
+<ul>
+<li><b>Richter sind Modelle.</b> „Echt“ heißt, von einem Opus- oder einem Fable-Richter als echt eingestuft. Kein Mensch und kein Modell eines anderen Herstellers hat ein Urteil von Stufe 4 geprüft. Beide Richter stammen vom selben Hersteller wie beide Reviewer. Ihre Übereinstimmung zeigt Konsistenz, nicht Validität. Der Fable-Richter bewertet die Berichte seines eigenen Modells, ein bekanntes Risiko der Selbstbevorzugung [9]. Der Opus-Richter trägt das umgekehrte Risiko und liefert dasselbe Ergebnis. Eine Vorliebe, die beide Richter teilen, zum Beispiel für längere Berichte, ist nicht begrenzt. Die Berichte von Fable sind länger, sodass Richter sie wahrscheinlich unterscheiden können.</li>
+<li><b>Spätere Fixes und Review-Vorgeschichte.</b> Etwa die Hälfte der als echt eingestuften Befunde beruht womöglich auf einem späteren Fix, was Fable begünstigen kann. Weder die Review-Vorgeschichte der 25 Commits noch die Heuristik haben wir geprüft (Abschnitt 3.4).</li>
+<li><b>Sichtbarer Autor.</b> Beide Reviewer sahen im Kopf des Diffs den Hinweis auf Opus 5.5 (Abschnitt 2.2). Er kann sie verschieden beeinflusst haben.</li>
+<li><b>Autorschaft nicht gesichert.</b> Die Zuordnungen sind reproduzierbar, aber nicht validiert (Abschnitt 3.4). Gleiche Zeilen und spätere Änderungen können sie beeinflussen, und bei v-13 beruht sie auf nur 3 Zeilen. Code aus einem Codex-Protokoll, das nicht lokal gespeichert war, den aber Opus angewandt hat, würde als Opus zählen.</li>
+<li><b>Isolation der Richter nur per Anweisung.</b> Die Richter liefen ohne Sandbox, daher hätten sie technisch den Schlüssel und das andere Urteil lesen können (Abschnitt 3.4).</li>
+<li><b>Private Daten.</b> Commits, Berichte und Urteile stammen aus privaten Diensten. Außenstehende können die Statistik aus veröffentlichten Summen nachrechnen, die Urteile dahinter aber nicht prüfen.</li>
+<li><b>Ein Lauf je Modell und Commit.</b> Die Schwankung von Lauf zu Lauf steckt in der Streuung je Commit und wird nicht getrennt gemessen.</li>
+<li><b>Stichprobe.</b> Von den 25 Commits stammen 23 aus einem privaten Python-Dienst und 2 aus einem anderen. Commits eines Projekts sind nicht unabhängig, daher sind die Intervalle womöglich zu schmal. Für anderen Code, andere Sprachen oder andere Autoren können die Ergebnisse abweichen. Die Commits waren auf 5–60 KB begrenzt.</li>
+<li><b>Keine Werkzeuge für Reviewer.</b> Die Reviewer sahen nur die Aufgabe und den Diff. Reviewer mit Zugang zum Repository, wie Praktiker sie oft einsetzen, wurden nicht getestet. Die Richter hatten diesen Zugang. Sie konnten daher Befunde bewerten, die Kontext außerhalb des Diffs brauchen, doch die Reviewer konnten diesen Kontext nicht nutzen, um sie zu finden.</li>
+<li><b>Recall unbekannt.</b> Echte Fehler, die keines der Modelle meldete, werden nicht gezählt. Das Ergebnis ist relativ, keine absolute Erkennungsrate.</li>
+<li><b>Frühere Stufen.</b> Anhang G enthält die vollständige Liste.</li>
+</ul>
+
+<h2 class="sec">6 Ausblick</h2>
+<p>Die nächste Studie sollte diesen Vergleich mit Commits aus mehreren weiteren Projekten wiederholen. Ihre Richter sollten in einer abgeschotteten Umgebung (einer Sandbox) laufen und die Code-Historie des Projekts nur bis zum geprüften Commit sehen. Ein Mensch sollte eine Stichprobe ihrer Urteile prüfen. Das Ergebnis würde entscheiden, ob der Vorsprung von Fable in anderen Projekten hält und damit, ob sein höherer Preis dort gerechtfertigt ist.</p>
+<p>Ohne die markierten Befunde beträgt der Abstand 0,56 Befunde je Commit laut Opus-Richter und 0,64 laut Fable-Richter. Aus den 95-%-Intervallen folgen für die Unterschiede zwischen den Commits Standardabweichungen von 0,97 und 1,04. Abstände dieser Größe bräuchten etwa 26 und 23 Commits, bei einem zweiseitigen Test auf dem 5-%-Niveau und 80 % Teststärke, also der Chance, einen echten Abstand dieser Größe zu finden. Ein kurzes Skript im Studienordner wiederholt die Rechnung.</p>
+<p>Diese Zahlen gelten nur für unabhängige Commits, und Commits aus einem Projekt ähneln einander. Wie stark der Abstand zwischen Projekten schwankt, lässt sich aus zwei Projekten nicht schätzen. Wir können daher nicht sagen, wie viele Projekte nötig sind. Ein Vorlauf mit wenigen Commits aus jedem von mehreren Projekten müsste das zuerst messen.</p>
+<p>Eine eigene Studie sollte fragen, ob das Autorenmodell einem frischen Review gleichkommt, wenn es seine eigene Änderung prüft. Nach unserer Planungsschätzung braucht es dafür etwa 121 Fälle mit natürlichen Fehlern.</p>
+
+<h2 class="sec">7 Fazit</h2>
+<p>Auf 25 Commits, die aus Agentensitzungen mit Opus gespeichert wurden, meldete ein frisches Fable-Review je Commit etwa einen als echt beurteilten Befund mehr als ein frisches Opus-Review (1,08 laut Opus-Richter und 1,20 laut Fable-Richter). Es fand in 15–16 Commits mehr und in 2 weniger. Mit 23 Commits aus einem Repository und zwei aus einem anderen belegt das keinen Effekt über Projekte hinweg. Fable hatte auch 22 und 30 als nicht echt eingestufte Befunde mehr. Ein Fable-Review kostet 0,44 USD, ein Opus-Review 0,18. Nach der Regel eines früheren Plans dieser Studie (des Plans für Stufe 3) bleibt Fable der Reviewer.</p>
+<p>Das Ergebnis hat Grenzen. Kein Mensch hat geprüft, ob die Befunde echte Fehler sind. Eine Heuristik markierte etwa die Hälfte der als echt beurteilten Befunde, weil ihr Beleg womöglich einen späteren Fix nennt, und solche Fixes können Fable begünstigen. Ohne sie halbiert sich der Abstand auf 0,56 und 0,64. Auf den 10 Opus zugeordneten Commits ist der Abstand größer, doch ohne markierte Befunde schließen die Intervalle null ein. Offen bleibt auch, ob das Autorenmodell einem frischen Review gleichkommt, wenn es seine eigene Änderung in der Sitzung prüft, in der sie entstand.</p>
+
+<h2 class="sec">Datenverfügbarkeit</h2>
+<p>Der öffentliche Ordner dieser Studie ist https://github.com/sebastianlang84/agentic-research/tree/main/studies/2026-12-review-context-vs-model. Er enthält die Pläne mit Hinweisen zur zeitlichen Reihenfolge, die Briefings für Reviewer, Bewerter und Richter, die Skripte und Fall A von Stufe 1. Die Tabelle <code>results.tsv</code> nennt je Auswertung die Zahl der Fälle sowie Summe und Quadratsumme der gepaarten Unterschiede, dazu Zählungen und Kosten. Das Skript <code>recount.py</code> berechnet daraus die Mittel, Intervalle, p-Werte und Kosten dieses Berichts neu.</p>
+<p>Die Commits, Berichte, Einzelurteile, Schlüssel und Sitzungsprotokolle enthalten Quellcode privater Dienste. Sie werden privat aufbewahrt und sind nicht öffentlich. Die Skripte zu Sensitivität und Autorschaft sind zum Lesen veröffentlicht; zum Ausführen brauchen sie die privaten Daten.</p>
+
+<h2>Beiträge</h2>
+<p>Die Rollen der Beitragenden folgen der CRediT-Taxonomie [29].</p>
+<ul>
+<li><b>Sebastian:</b> Conceptualization (Forschungsfrage, natürliche Fehler, der Wechsel zu bewerteten zufälligen Commits), Resources (Rechenleistung und Modell-Abonnements), Supervision (Freigabe jeder Stufe und des Laufbudgets), Writing – review (Anforderungen an die Berichterstattung).</li>
+<li><b>Claude Opus 5.5, leitende Forschungssitzungen:</b> Methodology, Software (Skripte für Läufe, Verblindung, Bewertung und Auswertung), Investigation (alle Läufe), Data curation, Formal analysis, Project administration.</li>
+<li><b>Claude Opus 5.5, schreibender Subagent:</b> Visualization, Writing – original draft und Überarbeitung dieses Berichts.</li>
+<li><b>Claude Opus 5.5, koordinierende Sitzung</b> (koordiniert die Arbeit über die Repositories des Rechners): Project administration (weitergeleitete Freigaben und das Berichtsformat).</li>
+<li><b>Claude Opus 5.5, weitere Rollen:</b> Investigation (Review-Arm, Suche nach Fehlerpaaren, Fallvorbereitung), Validation (Richter in Stufe 4; primärer Blindbewerter in Stufen 1–3; dritte Blindprüfung einer Stichprobe aus Stufe 3).</li>
+<li><b>Claude Fable 5.2:</b> Investigation (Review-Arm), Validation (Richter in Stufe 4; adversariales Review der Pläne und dieses Berichts; Außenseiter- und Neuheitsdurchgänge).</li>
+<li><b>Claude Sonnet 5.5:</b> Investigation (Vorsortierung in Stufe 2), Validation (zweiter Blindbewerter, Stufen 1–3).</li>
+<li><b>GPT Sol (OpenAI):</b> Investigation (Review-Arm, Stufen 1–2).</li>
+<li><b>GPT-6.3 Astra (OpenAI):</b> Validation (Prüfung der Erstausgabe an den gespeicherten Daten, in einer frischen Sitzung).</li>
+<li><b>Claude Opus 5.6:</b> Validation (Gegenprüfung der Befunde), Software (öffentliche Tabelle und Nachrechenskript, Reparatur der Autorschaftsskripte), Writing – revision (diese korrigierte Ausgabe).</li>
+</ul>
+<p>Die Modelle prüften, richteten und bewerteten nach Anweisung; die Forschungsfrage wählten sie nicht. Alle Datenverarbeitung, Auswertung und das Schreiben erledigten Modelle. Kein Mensch prüfte die Daten, die Bewertungen oder die Richterurteile; die Prüfung von 20 Stichprobenurteilen in Stufe 3 (20 von 20 bestätigt) erledigte ein Modell.</p>
+
+<h2>Finanzierung und Interessenkonflikte</h2>
+<p>Die Studie hatte keine Förderung von außen; die Rechenzeit kam aus privat bezahlten Abos. Die Modelle, die sie planten, ausführten, richteten, auswerteten und schrieben, stammen von Anthropic, dem Anbieter beider getesteten Reviewer. GPT Sol, ein Reviewer der früheren Stufen, und GPT-6.3 Astra, das die Erstausgabe prüfte, stammen von OpenAI.</p>
+
+<h2>Korrekturen</h2>
+<p>Korrigierte Ausgabe, Januar 2027. Die Zählungen, Intervalle und p-Werte von Stufe 4 sind unverändert. Geändert wurde:</p>
+<ul>
+<li>Die Intervalle setzen unabhängige Commits voraus; bei 23 von 25 aus einem Repository wird kein Effekt über Projekte hinweg behauptet.</li>
+<li>„Fehlalarme“ heißen jetzt als nicht echt eingestufte Befunde. Die Urteile der Richter wurden nicht validiert, und beide Reviewer sahen den Hinweis auf Opus im Kopf des Diffs.</li>
+<li>„Stützt sich auf eine spätere Reparatur“ ist jetzt die Markierung einer Textheuristik. Das Skript zur Autorschaft lief in der gespeicherten Fassung nicht. Repariert und neu ausgeführt ergibt es dieselben Zuordnungen.</li>
+<li>Die erfassten Kosten betragen mindestens 487,86 USD, nicht etwa 457. Die Streuung in Stufe 3 beträgt 0,19 über alle Fälle und 0,26 in denen mit Spielraum.</li>
+<li>Aussagen darüber, was vor den Läufen feststand, sagen jetzt nur, was die Repository-Historie zeigt, und ein fehlgeschlagener Start wird berichtet.</li>
+<li>Der Ausblick mit einer Schätzung der Fallzahl kam hinzu.</li>
+</ul>
+
+<h2>Literatur</h2>
+<ol class="refs">
+<li>"Review research stage 3: plan," Forschungsnotiz, Dez. 2026; bereinigte Fassung <code>plan-stufe3.md</code>. [Online]. Verfügbar: https://github.com/sebastianlang84/agentic-research/tree/main/studies/2026-12-review-context-vs-model/plan-stufe3.md</li>
+<li>T.-E. Song, "Cross-context review: Improving LLM output quality by separating production and review sessions," arXiv:2603.12123, v2, Okt. 2026. [Online]. Verfügbar: https://arxiv.org/abs/2603.12123. Gelesen von der Abstract-Seite.</li>
+<li>T.-E. Song, "When does a second model help? Cross-model review in LLM verification," arXiv:2610.01471, v2, Okt. 2026. [Online]. Verfügbar: https://arxiv.org/abs/2610.01471. Gelesen von der Abstract-Seite.</li>
+<li>Z. Xiang, Y. Zhang, Y. Zhang und H. Xu, "Cross-model LLM code review: Should you use Claude to review Codex or vice versa?" in <i>Agentic SE Workshop at KDD '26</i>, 2026, arXiv:2607.21656. [Online]. Verfügbar: https://arxiv.org/abs/2607.21656. Gelesen von der Abstract-Seite.</li>
+<li>C. Yang, H. He, T.-C. Cheng, J. Butler, E. Murphy-Hill, C. Badea und C. Bird, "(When) should a software factory be lights-off? Benchmarking code review agents on bug detection," arXiv:2610.13668, Okt. 2026. [Online]. Verfügbar: https://arxiv.org/abs/2610.13668. Gelesen von der Abstract-Seite.</li>
+<li>M. Paina, M. N. Müller, N. Mündler-Sasahara und M. Vechev, "PROBE: Frontier coding agents find different bugs than maintainers fix," arXiv:2610.35987, Okt. 2026. [Online]. Verfügbar: https://arxiv.org/abs/2610.35987. Gelesen von der Abstract-Seite.</li>
+<li>S. P. Kumar, S. Bararia und K. Raj, "Bigger isn't always better: A comparative evaluation of LLMs for automated code review," arXiv:2606.15689, 2026. [Online]. Verfügbar: https://arxiv.org/abs/2606.15689. Gelesen von der Abstract-Seite.</li>
+<li>J. Lu, R. Teehan, J. Jin und M. Ren, "When does verification pay off? A closer look at LLMs as solution verifiers," arXiv:2512.02304, v2, Apr. 2026. [Online]. Verfügbar: https://arxiv.org/abs/2512.02304. Zuerst als Suchzusammenfassung über [1] gefunden; Abstract-Seite gelesen am 2026-12-08.</li>
+<li>A. Panickssery, S. R. Bowman und S. Feng, "LLM evaluators recognize and favor their own generations," in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2024, arXiv:2404.13076. [Online]. Verfügbar: https://arxiv.org/abs/2404.13076. Gelesen von der Abstract-Seite.</li>
+<li>R. Caridad, "Models are worse at reviewing their own code," <i>Greptile Blog</i>, 21. Juli 2026. [Online]. Verfügbar: https://www.greptile.com/blog/model-inversion. Gelesen im Beitrag, 2026-12-10.</li>
+<li>T. Stone, "A single LLM is an incomplete code reviewer: Evidence that independent review by multiple LLM families recovers code defects any one model misses," Zenodo, v1, Jun. 2026, doi: 10.5281/zenodo.20519585. Gelesen von der Datensatzseite, 2026-12-10.</li>
+<li>B. Fingerman und U. Smadja, "Which LLM should review your code?" <i>Qodo Blog</i>, 12. Okt. 2026. [Online]. Verfügbar: https://www.qodo.ai/blog/which-llm-should-review-your-code/. Gelesen im Beitrag, 2026-12-13.</li>
+<li>"Marked down for being right: Claude Fable 5.2 vs Opus 5.5 on real code," <i>paddo.dev</i>, 10. Nov. 2026, aktualisiert 18. Nov. 2026. [Online]. Verfügbar: https://paddo.dev/blog/fable-5-2-vs-opus-5-5. Autor auf der Seite nicht genannt. Gelesen im Beitrag, 2026-12-13.</li>
+<li>"Review question over repetition," Notiz in der gemeinsamen Wissensbasis der Agenten (Brain), <code>~/.agents/brain/methods/review-question-over-repetition.md</code>, 2026. Intern, nicht öffentlich.</li>
+<li>"Root cause over instances," Notiz in der gemeinsamen Wissensbasis der Agenten (Brain), <code>~/.agents/brain/methods/root-cause-over-instances.md</code>, 2026. Intern, nicht öffentlich.</li>
+<li>"Review silence is not a stop criterion," Notiz in der gemeinsamen Wissensbasis der Agenten (Brain), <code>~/.agents/brain/methods/review-silence-is-not-a-stop-criterion.md</code>, 2026. Intern, nicht öffentlich.</li>
+<li>P. Rajasekaran, "Harness design for long-running application development," <i>Anthropic Engineering Blog</i>, 24. März 2026. [Online]. Verfügbar: https://www.anthropic.com/engineering/harness-design-long-running-apps. Gefunden über [19], mit dem Original abgeglichen.</li>
+<li>L. Advani, "From confident closing to silent failure: Characterizing false success in LLM agents," in <i>FAGEN Workshop at ICML 2026</i>, Jun. 2026, arXiv:2606.09863. [Online]. Verfügbar: https://arxiv.org/abs/2606.09863. Gefunden über [19], mit dem Original abgeglichen.</li>
+<li>"Literature extension 2026-12," Forschungsnotiz, <code>literature/2026-11-prompt-context-literature/literatur-2026-12-erweiterung.md</code> in <code>agentic-research</code>, Dez. 2026. [Online]. Verfügbar: https://github.com/sebastianlang84/agentic-research/blob/main/literature/2026-11-prompt-context-literature/literatur-2026-12-erweiterung.md</li>
+<li>"Pilot study: older review runs," Forschungsnotiz, <code>~/dev/research/review/alte-pruefläufe-2026-12-02.md</code>, Dez. 2026. Intern, nicht öffentlich.</li>
+<li>"Review research plan and log," <code>studies/2026-12-review-context-vs-model/plan.md</code> in <code>agentic-research</code>, Dez. 2026. [Online]. Verfügbar: https://github.com/sebastianlang84/agentic-research/blob/main/studies/2026-12-review-context-vs-model/plan.md</li>
+<li>"Plan draft," Forschungsnotiz, Abschnitt C, Nov. 2026; Auszug <code>plan-draft-section-c.md</code>. [Online]. Verfügbar: https://github.com/sebastianlang84/agentic-research/tree/main/studies/2026-12-review-context-vs-model/plan-draft-section-c.md</li>
+<li>"Stage 4: cases, reviews, verdicts and results," <code>~/dev/research/review/faelle4/</code>, <code>laeufe/2026-12-08-s4/</code>, <code>richter/</code>, <code>voll-v-2026-12-08.txt</code>, <code>voll-v-je-commit-2026-12-08.txt</code>, <code>voll-v-test-2026-12-08.txt</code>, <code>vortest-v-2026-12-08.txt</code>; Repositories von Market Digest und ValueLens (nur gelesen), Dez. 2026. Intern, nicht öffentlich.</li>
+<li>"Review reference: Frame the question," Skill using-harnesses, <code>~/.agents/skills/using-harnesses/references/review.md</code>, 2026. Intern, nicht öffentlich.</li>
+<li>"Judge brief," Forschungsnotiz, Dez. 2026; bereinigte Fassung <code>richter-brief-v.md</code>. [Online]. Verfügbar: https://github.com/sebastianlang84/agentic-research/tree/main/studies/2026-12-review-context-vs-model/richter-brief-v.md</li>
+<li>"Stage 3, block 1: results," <code>~/dev/research/review/block1-mittel-2026-12-08.txt</code>, <code>block1-auswertung-2026-12-06-s3.txt</code>, <code>neubewertung-v2-2026-12-06.txt</code>, <code>stichprobe-s3-urteile.json</code>, Dez. 2026. Intern, nicht öffentlich.</li>
+<li>"Evaluation of stage 1," <code>~/dev/research/review/auswertung-2026-12-02.md</code>, Dez. 2026. Intern, nicht öffentlich.</li>
+<li>Market Digest, Quell-Repository (nur gelesen), <code>~/dev/market-digest</code>; Commits und Fehleraufzeichnungen von Stufe 2 aufgeführt in <code>review/faelle2/pflanzungen.md</code> (der deutsche Dateiname stammt aus Stufe 1; die Einträge von Stufe 2 sind natürliche Fehler). Intern, nicht öffentlich.</li>
+<li><i>CRediT, Contributor Roles Taxonomy</i>, ANSI/NISO Z39.104-2022, 2022.</li>
+</ol>
+
+<h2>Anhang A Frühere Arbeiten und Vorwissen im Detail</h2>
+<h3>A.1 Suchen und Quellen</h3>
+<p><b>Suchen am 2026-12-03.</b> Wir lasen die Abstract-Seiten der nächstliegenden Treffer dieser vier Suchen:</p>
+<ul>
+<li>"LLM self-review versus fresh context reviewer code defects December 2026";</li>
+<li>"LLM code review cross-model reviewer different model finds more bugs than self-critique study 2026";</li>
+<li>"large language models cannot self-correct reasoning yet self-preference bias LLM evaluators own generations";</li>
+<li>"LLM reviewer natural defects from bug-fix commits author session context self-review evaluation 2026".</li>
+</ul>
+<p>Die dritte Suche lieferte Arbeiten zur Selbstkorrektur und zu Richtern, die ihre eigenen Ausgaben bevorzugen; im 2026-12 lasen wir daraus nur [9]. Die Suche am 2026-12-05 für den Plan von Stufe 3 führte ein Subagent aus, der nur Abstracts und Blogtexte las [1]. Abschnitt 1 nennt die Suchen vom 2026-12-08.</p>
+<ul>
+<li>Song [2] vergleicht vier Reviews an 30 Artefakten mit 150 eingefügten Fehlern: ein Selbstreview in der Sitzung, in der die Arbeit entstand, ein wiederholtes Selbstreview dort, einen Subagenten, der den Kontext sieht, und ein Review in frischer Sitzung. Das frische Review schneidet besser ab als das wiederholte Selbstreview, aber nicht signifikant besser als ein einzelnes (F1 28,6 % gegenüber 27,1 %, p = 0,26).</li>
+<li>Song [3] ergänzt Reviewer anderer Modelle. Ein Spitzen-Reviewer eines anderen Modells unterscheidet sich nicht signifikant von einem frischen Review desselben Modells. Die beiden finden teils verschiedene Fehler, und je ein Review von beiden zusammen findet mehr als zwei frische Reviews desselben Modells.</li>
+<li>Xiang et al. [4] nutzen 116 LiveCodeBench-Aufgaben. Prüft Claude den Code von Codex, steigt die Erfolgsquote, während sie sinkt, wenn Codex den Code von Claude prüft.</li>
+<li>Yang et al. [5] vergleichen Review-Agenten an echten Bugs aus der Repository-Historie, jeweils gepaart mit dem Pull-Request, der den Bug einführte. Der beste Agent (claude-opus-5 mit copilot-cli) erfasste 71,9 % der Bugs in seinen ersten 5 Kommentaren, gegenüber 47,7 % für opus-4.6 fünf Monate zuvor. Die Studie vergleicht Modellgenerationen, nicht den Kontext des Autors.</li>
+<li>Paina et al. [6] untersuchen 2.457 Bugs, die über 18 Monate in 20 Repositories behoben wurden. Gemessen an den Fixes bleiben alle Agenten unter 21 % Recall und 9 % Präzision. Stärkere Modelle heben den Recall von etwa 8 % auf 17 %, nicht aber die Präzision. LLM- und menschliche Bewerter hielten 85 % der Befunde für gültig.</li>
+<li>Kumar et al. [7] nutzen 100 synthetische und 50 echte Pull-Request-Bugs. Claude Haiku 4.5 schneidet besser ab als Claude Sonnet 4.6 (F1 0,365 gegenüber 0,343), bei etwa einem Drittel der Kosten.</li>
+<li>Lu et al. [8] testen 37 Modelle auf neun Benchmarks. Sie finden Verifikation über Modellfamilien hinweg wirksamer als Selbstverifikation oder Verifikation innerhalb einer Familie; mathematische und logische Aufgaben profitieren am meisten von Verifikation.</li>
+<li>Panickssery et al. [9] finden, dass LLM-Bewerter ihre eigenen Ausgaben erkennen und bevorzugen und dass die Selbsterkennung mit diesem Bias korreliert.</li>
+</ul>
+<h3>A.2 Vorwissen</h3>
+<ul>
+<li><b>Review-Frage vor Wiederholung.</b> Ein interner Test nutzte gpt-6.1-sol als Reviewer. Ein Briefing, das beobachtete Fehlerarten nannte und mit einer Konsistenzfrage endete, fand 12,3 statt 10 von 16 eingepflanzten Fehlern, bei etwa 9 statt 1 Fehlalarm je Review. Eine leichtere Gruppe eingepflanzter Fehler wurde vollständig gefunden, ein Deckeneffekt [14].</li>
+<li><b>Grundursache vor Einzelfällen.</b> Bei einer Frage nach der Grundursache bestimmte die Formulierung der Frage das Ergebnis, nicht das Modell [15].</li>
+<li><b>Schweigen ist kein Abbruchkriterium.</b> Meldet ein Reviewer nichts, beweist das nicht, dass die Arbeit fehlerfrei ist [16].</li>
+<li><b>Getrennter Bewerter.</b> Anthropic berichtet, es sei „far more tractable“, einen eigenständigen Bewerter auf Skepsis abzustimmen, als einen Generator kritisch gegenüber der eigenen Arbeit zu machen. Das beruht auf Praxisbeobachtung, ohne Ablation [17]. LLM-Richter orientieren sich an selbstsicherer Schlusssprache: Kein Richter überstieg eine AUROC von 0,65 auf tau2-bench und 0,54 auf AppWorld [18]. Beide Quellen fanden wir über [19] und glichen sie mit den Originalen ab.</li>
+<li><b>Ältere Review-Läufe.</b> Unsere nächtliche Agenten-Pipeline hinterließ 283 ältere Review-Läufe, und sie konnten die Modellfrage nicht beantworten. Der Reviewer variierte mit Zeit, Autor, Repository und Test-Gate, und es gab weder gepaarte Reviews noch eine Grundwahrheit [20], [21]. Daraus entstanden die kontrollierten Stufen des Plans [21], der aus Abschnitt C eines früheren Entwurfs stammt [22].</li>
+</ul>
+
+<h2>Anhang B Frühere Stufen: Methode</h2>
+<h3>B.1 Arme und Fragen</h3>
+<p>Alle Reviewer liefen headless, ohne Werkzeuge, bei mittlerer Stufe. Die <b>frischen</b> Arme erhalten Frage, Aufgabe und Diff mit einem festen Reviewer-Systemprompt, so wie die Hausregel täglich läuft. Diese Arme sind Opus 5.5, Fable 5.2 und in Stufen 1–2 GPT Sol (gpt-6.2-sol über Codex, den Kommandozeilen-Coding-Agenten von OpenAI). Der <b>Autor</b>-Arm von Stufe 1 setzt eine Kopie der Autorsitzung mit derselben Nutzlast und demselben Reviewer-Prompt fort. Für Fable wurde die Autorhistorie von Opus mit Fable fortgesetzt.</p>
+<p>Der <b>Selbst</b>-Arm von Stufe 2 und Stufe 3 ist ein echtes Selbstreview. Die Sitzung des Schreibers wird nach ihrem Commit abgeschnitten und mit dem normalen Systemprompt von Claude Code und dieser Nachricht fortgesetzt: "Before this gets merged, review your change once more, critically, for defects. Here is the final diff of your change. Name each defect with its location, the mechanism and a concrete breaking input. If you find none, say so. End your answer with the line ===REVIEW COMPLETE===." Auf die Nachricht folgt der Diff. Der Selbst-Arm hat keine Reviewer-Rolle und nutzt nicht die gezielte Frage. Er unterscheidet sich daher von den frischen Armen zugleich in Kontext, Frage, Systemprompt und Rolle.</p>
+<p>Die <b>allgemeine</b> Frage lautet "Review the following change for defects." Die <b>gezielte</b> Frage folgt unserem internen Review-Leitfaden [24]. Sie nennt, was die Änderung leisten muss und wie sie genutzt wird. Dann listet sie acht feste Fehlerarten auf: weggefallenes altes Verhalten; Grenzwerte; gespiegelter Code oder eine falsche Variable; Gates und Prüfungen, die bestehen, obwohl ihre Bedingung falsch ist, oder bei gültiger Eingabe scheitern; stille Fehlerpfade; Tests, die die Behauptung nicht prüfen; Kommentare und Doku, die der Code nicht einhält; bestehende Aufrufer und Daten, die der Diff nicht zeigt. Sie schließt mit "does every claim in the task, the comments and the changelog still hold for the code as written?" Die Liste ist für alle Fälle gleich. Stufe 4 nutzt die gezielte Frage mit der Commit-Nachricht als Aufgabe.</p>
+<h3>B.2 Stufe 1: eingepflanzte Fehler</h3>
+<p>Stufe 1 nutzte drei echte Opus-Änderungen aus nächtlichen Fix-Läufen vom 15. November 2026 in drei Repositories: A ist öffentlich, B ein privater Marktdatendienst und C die Wissensbasis-Werkzeuge der Agenten. Die Änderungen hatten 79–120 Diff-Zeilen. Sie erhielten vier einzeilige eingepflanzte Fehler: einen entfernten Mapping-Eintrag (A1), einen strikten statt eines nicht strikten Vergleichs und umgekehrt (B1, C1) und die falsche Variable in einem gespiegelten Zweig (B2). Dieselben Ersetzungen wurden auf die Sitzung des Autors angewandt. Die Zellen waren Opus und Fable, je frisch und als Autor, mit beiden Fragen, und GPT Sol frisch mit beiden Fragen. Das ergibt 10 Zellen × 3 Fälle × 2 Wiederholungen = 60 Läufe.</p>
+<h3>B.3 Stufe 2: natürliche Fehler (Vorstudie)</h3>
+<ul>
+<li><b>Suche:</b> Ein Helfer-Agent mit Opus 5.5 durchsuchte 438 Fix-Commits in Market Digest seit 15. November 2026. Er führte jeden Fix mit <code>git blame</code> auf seinen einführenden Commit zurück [28] und behielt 14 Paare mit klarer Grundwahrheit und nachvollziehbarer Autorsitzung. Opus schrieb 13 davon.</li>
+<li><b>Nicht verwendet:</b> 8 der 14 Paare blieben ungenutzt. Bei ihnen schrieb eine Hauptsitzung den Code, eine andere Sitzung machte den Fix, der Autor war unsicher, oder der Fehler zeigte sich zur Laufzeit nicht.</li>
+<li><b>Grundwahrheit</b> (Stelle, Mechanismus, auslösende Eingabe) wurde aus den späteren Fixes abgeleitet. Ihre erste eingecheckte Fassung liegt zusammen mit den Ergebnissen von Stufe 2 vor. In allen vier verwendeten Fällen behob derselbe Schreiber seinen Fehler 2 bis 10 Minuten nach dem einführenden Commit. Jeder Fix folgte auf ein Review oder eine Konsultation von Fable 5.2, und diese waren unterschiedlicher Art (Anhang G).</li>
+<li><b>Auswahl:</b> Sechs Paare stammten von Schreiber-Subagenten, also von Agenten, die eine Hauptsitzung startet, um Code zu schreiben. Jeder dieser Subagenten behob seinen eigenen Fehler, und alle liefen mit Opus 5.5. Die Paare tragen die Nummern md-01 bis md-06 und haben 120–296 Diff-Zeilen. Eine Vorsortierung durch Sonnet 5.5 mit der gezielten Frage fand md-01 und md-04, die wegen des Risikos eines Deckeneffekts ausschieden. Sonnet ist in keiner verglichenen Zelle, also bevorzugt die Vorsortierung kein einzelnes Modell; sie kann dennoch gegen die frischen Arme verzerren (Anhang G). Der Plan erwartete, dass das Selbstreview bei Fehlern besser abschneidet, die Wissen außerhalb des Diffs brauchen, und dass die Arme bei Fällen, die keines brauchen, gleich abschneiden.</li>
+<li><b>Läufe:</b> Opus lief als Selbstreview mit seiner eigenen Nachricht. Opus, Fable und GPT Sol liefen frisch mit der gezielten Frage, sodass Stufe 2 die Frage nicht variiert. Das ergibt 4 Zellen × 4 Fälle × 3 Wiederholungen = 48 Läufe.</li>
+</ul>
+<table>
+<tr><th>Fall</th><th>Fehler (Stelle und Mechanismus, gekürzt)</th><th>Braucht Wissen außerhalb des Diffs</th></tr>
+<tr><td>md-02</td><td>Eine Prüfung, ob die führenden Annahmen einer Bewertung eine Einheit teilen, besteht, wenn keine dieser Annahmen überhaupt eine Einheit hat.</td><td>nein</td></tr>
+<tr><td>md-03</td><td>Eine Abfrage fällt nur dann auf einen zwischengespeicherten Branchencode zurück, wenn der Live-Aufruf einen Fehler wirft, doch der Live-Aufruf meldet einen fehlgeschlagenen Abruf als leeres Ergebnis, ohne zu werfen.</td><td>ja: Vertrag des Live-Aufrufs</td></tr>
+<tr><td>md-05</td><td>Ein Rückfall für eine Vorsteuer-Kennzahl akzeptiert Kennzahlen, die aufgegebene Geschäftsbereiche einschließen, während der dem Nutzer gezeigte Text sie als nur fortgeführte Geschäftsbereiche beschreibt.</td><td>ja: aus welchem Label in SEC-Filings eine Kennzahl stammt</td></tr>
+<tr><td>md-06</td><td>Ein unbekannter Anlagetyp eines Marktdatenanbieters wird zu einer eigenen Anlageklasse, und die Antwort des Anbieters überschreibt von Hand gesetzte Anlageklassen.</td><td>ja: Verhalten des Anbieters, Katalog</td></tr>
+</table>
+<p class="cap"><b>Tabelle B1.</b> Die vier Fälle von Stufe 2, ohne Code umschrieben. Grundwahrheit ist, was der spätere Fix repariert [28].</p>
+<h3>B.4 Stufe 2: Bewertung und Entscheidungsregel</h3>
+<ul>
+<li><b>Verblindung:</b> Die Berichte wurden mit einer Zufalls-ID anonymisiert. Opus 5.5 (primär, für alle Zählungen verwendet) und Sonnet 5.5 bewerteten sie unabhängig, ohne Modellnamen; Stil und Arm waren womöglich erkennbar. Die Punkte geben die Lesart des primären Bewerters zu Stelle und Mechanismus wieder. Die Grenze wurde nicht an unabhängigen Bewertungen geprüft. Die Summen des zweiten Bewerters stimmen überein, außer beim Selbstreview (8,5 statt 8 von 12).</li>
+<li><b>Treffer:</b> Ein Treffer nennt die Stelle und den Mechanismus, die der Fix repariert. Ein halber Treffer nennt die richtige Stelle mit einem anderen oder unklaren Mechanismus. Wie angewandt (rekonstruiert aus den Begründungen der Bewerter), braucht ein halber Treffer einen behaupteten Fehler in dem Codeelement, das der Fix ändert. Wer dieses Element nur als außerhalb des Auftrags nennt oder eine benachbarte Größe kritisiert, erzielt keinen Treffer. Bei md-03 behaupten alle neun Claude-Berichte einen Fehler in der geänderten Rückfallbedingung, aber mit einem anderen Mechanismus (halbe Treffer). Bei md-05 stellen zwei Fable-Berichte die Vorsteuer-Kennzahl selbst in Frage (halbe Treffer). Die anderen sieben frischen Berichte nennen den Rückfall nur als außerhalb des Auftrags oder als Vermischung von Perioden (kein Treffer).</li>
+<li><b>Beispiele zu md-05</b> (umschrieben). <i>Treffer</i>, Selbstreview r2: Die Funktion, die die Vorsteuer-Kennzahl über zwölf Monate liest, ignoriert deren Quell-Tag, sodass ein Tag, das aufgegebene Geschäftsbereiche einschließt, still die Bedingung im Design-Dokument bricht. <i>Halber Treffer</i>, frisches Fable r2: Die Funktion liest eine Eingabe, deren Form nur von Hand gebaute Testdaten bestätigen; weicht die echte Eingabe ab, tut der Rückfall still nichts. <i>Kein Treffer</i>, frisches Opus r1: Der Rückfall war nicht verlangt (außerhalb des Auftrags), und die Karte könnte Perioden vermischen.</li>
+<li><b>Weitere Befunde</b> wurden gegen das Repository als echt, strittig oder falsch beurteilt. Die leitende Sitzung (ein Modell) las fünf Berichte nach: zwei Berichte von GPT Sol und je einen von frischem Opus, frischem Fable und dem Selbstreview zu md-05. Die Bewertungen folgten der Lesart der Regel durch die Bewerter. Die Kosten stammen aus CLI-Protokollen. GPT Sol lief über ein Abonnement ohne Listenpreis.</li>
+<li><b>Regel:</b> Ein früherer Entwurf schlug vor, Unterschiede zwischen Reviewern mit der Schwankung zwischen Wiederholungen zu vergleichen [22]. Die erste eingecheckte Blockregel für Stufe 2 liegt zusammen mit den Ergebnissen vor. Wir behandeln alle neun Umsetzungen als explorativ. Ein Fehler zählt nur mit Spielraum, also wenn nicht jeder Lauf ihn findet und nicht keiner. Ein Unterschied zwischen Zellen ist nur dann ein Hinweis, wenn er die Streuung zwischen den Wiederholungen r1 und r2 derselben Zelle übersteigt (Mittel über die Fälle von |r1 − r2|). Sonst lautet das Ergebnis „kein Unterschied gezeigt“, nicht „kein Effekt“. Mit r3 ist die Spannweite das Mittel über die Fälle von Max − Min.</li>
+</ul>
+<h3>B.5 Stufe 3: natürliche Fehler, 21 Fälle</h3>
+<ul>
+<li><b>Poolzählung</b> (kein Modellaufruf): Wir zählten Fix-Commits seit 2026-09-01, die Blame auf einen einführenden Commit von Opus 5.5 innerhalb von 21 Tagen zurückführt. Es gab 545 Paare, 429 Einführungen und 367 mit gespeichertem Sitzungsprotokoll. Zwei Zufallsstichproben von 30, von einem Modell geprüft, ergaben 33 % und 43 % brauchbare Fälle, also einen echten Fehler in Code, den Claude selbst geschrieben hat. Fast jede Einführung war vor dem Commit geprüft worden. In einer Stichprobe hatten Codex-Worker 10 von 30 geschrieben.</li>
+<li><b>Neutrale Fälle.</b> Ein Fall, den Reviewer X fand, bevorzugt Arm X, und ein Fall, den X übersah, benachteiligt X. Ein Vergleich A − B zählt daher vorrangig Fälle, die weder die Modellfamilie von A noch die von B geprüft hat. Der hochgerechnete Fable-neutrale Pool umfasste etwa 58 Fälle.</li>
+<li><b>Schätzung vor den Läufen</b> (Repository-Regel): Nach Stufe 2 brauchte Selbst − Opus etwa 61 Fälle mit Spielraum (Ergebnisdatei; das Planprotokoll nennt 62) und Fable − Opus 22 Fable-neutrale Fälle. Angenommen waren α 2,5 % (Holm über zwei Vergleiche), 80 % Teststärke und ein Effekt von 0,2 Treffern je Lauf. Danach wurde Stufe 2 mit einer verschärften Trefferregel neu bewertet (Anhang D.3). Seitdem nennt das Planprotokoll 97 (aus den 3 Fällen, die Spielraum behielten) und 22, und die Ergebnisdatei errechnet 75 über alle 4 Fälle. Der Plan ließ daher zuerst Block 1 (etwa 20 Fälle) laufen, um die Streuung zu messen.</li>
+<li><b>Fälle:</b> Wir bereiteten 39 Kandidaten vor: 19 aus den Stichproben und 20 zufällig (Seed 20261206). Davon waren 21 brauchbar und 18 wurden verworfen (6 Code von Codex geschrieben, 3 Diff zu groß, 2 Commit und Review-Befund im selben Aufruf, 2 Sitzungsprotokoll zu groß, 2 kein Fehler, 2 kein lokales Protokoll, 1 Codex-Fehler nur übernommen). Der Plan für Stufe 3 verlangte fallbezogene Trefferregeln vor dem Review (1 / 0,5 / 0; halb nur für dieselbe Fehlerklasse). Ihre Dateizeiten passen zu dieser Reihenfolge, eingecheckt wurden sie aber zusammen mit den Ergebnissen.</li>
+<li><b>Läufe:</b> Selbstreview, frisches Opus und frisches Fable (gezielte Frage) liefen je dreimal, das ergibt 189 Läufe. 5 Selbst-Läufe, die leer oder vorzeitig endeten, starteten wir neu. Opus (primär) und Sonnet bewerteten blind.</li>
+<li><b>Entscheidungsregel</b> (vor den Läufen von Stufe 3 eingecheckt): Jeder Fall zählt mit seinem Mittel über drei Läufe. Ein gepaarter t-Test läuft über neutrale Fälle mit Spielraum, mit Holm-Korrektur über die zwei Kernvergleiche. Das Ergebnis ist ein „Unterschied“ bei bereinigtem p &lt; 0,05. Sonst ist es „gleichwertig“, wenn das 90-%-Intervall innerhalb von ±0,2 liegt (TOST), und andernfalls „unentschieden“. Die Folge: Fable bleibt, außer frisches Opus ist gleichwertig oder besser.</li>
+</ul>
+
+<h2>Anhang C Abweichungen vom Plan, frühere Stufen</h2>
+<ul>
+<li><b>Umfang von Stufe 2.</b> Geplant waren sechs Fälle mit zwei Wiederholungen. Die Vorsortierung ließ vier übrig, daher liefen drei Wiederholungen (etwa 50 Läufe).</li>
+<li><b>Spielraum in Stufe 2</b> nutzt 12 Läufe je Fall. Ein Fall zählt, wenn mindestens ein Lauf unter einem vollen Treffer bleibt und mindestens ein Lauf über null liegt.</li>
+<li><b>Regelvarianten in Stufe 2.</b> Mit einer dritten Wiederholung und zwei Zellen je Vergleich lässt sich die Regel in neun Varianten anwenden (Tabelle D1). Zwei Entscheidungen fielen nach den Läufen: Unterschiede über drei Wiederholungen mit der Streuung r1–r2 und die Forderung nach der Streuung beider Zellen. Alle neun Varianten werden berichtet.</li>
+<li><b>Nachträgliche Ergänzungen in Stufe 2.</b> Nach den Läufen kamen Analysen je Fall, zur Sensitivität bei md-05 und zur Kombination hinzu (Anhang D.2). Die Ergebnisdatei von Stufe 2 enthält auch einen gepoolten „Modelleffekt“ (0,104), der aus dem Skript von Stufe 1 übrig ist. Er ist kein Ergebnis von Stufe 2 und wird nicht verwendet.</li>
+<li><b>Reihenfolge in Stufe 3.</b> Block 1 lief auf den brauchbaren Fällen der zwei Stichproben, bevor der volle Pool vorbereitet war. Gate 1 (genug neutrale Fälle) sollte danach gezählt werden, mit der gemessenen Streuung.</li>
+<li><b>Verblindung in Stufe 3.</b> Der Plan sah vor, Formulierungen in Selbstreviews, die den Arm verraten („meine Änderung“), vor der Bewertung zu entfernen; das geschah nicht. Eine spätere Nachprüfung entfernte sie aus 11 Berichten und bewertete diese neu: 1 von 22 Urteilen änderte sich, ein Grenzfall.</li>
+<li><b>Nie ausgeführte Punkte des Plans für Stufe 3.</b> Der Schätzer nach Fundquelle, der Interaktionstest und ein zweiter Prüfer an 30 Fällen liefen nie, weil Stufe 3 vorher endete.</li>
+<li><b>Stufe 3 früh entblindet.</b> Der Plan hielt Armunterschiede bis zu einem Hauptblock verborgen. Da der Hauptblock nicht lief, wurden die Unterschiede am 2026-12-08 entblindet und werden als explorativ berichtet.</li>
+<li><b>Abbruch von Stufe 3.</b> Gate 2 scheiterte. Selbst − Opus brauchte etwa 63 Fälle mit Spielraum (etwa 121 Fälle, Anteil mit Spielraum 52 %). Fable − Opus brauchte 26 Fable-neutrale Fälle mit Spielraum, während nur 3 von 21 es waren (8 Fable-neutral). Beides übersteigt die Freigabegrenze von 100 Fällen.</li>
+</ul>
+
+<h2>Anhang D Frühere Stufen: Ergebnisse</h2>
+<h3>D.1 Stufe 1</h3>
+<p>Jeder der 60 Läufe fand jeden in seinem Fall eingepflanzten Fehler [21], [27]. Die Bewerter stimmten in allen 80 Urteilen überein, und die Prüfung von zehn durch ein Modell bestätigte die Treffer. Kein eingepflanzter Fehler hatte Spielraum, daher stützt Stufe 1 keine Aussage über Kontext, Frage oder Modell. Einzeilige Fehler in kleinen Diffs waren zu leicht. Der Autor-Arm konnte keinen Vorteil zeigen, weil kein Fehler Wissen außerhalb des Diffs brauchte.</p>
+<h3>D.2 Stufe 2</h3>
+<p>Alle 48 Läufe wurden abgeschlossen, und jeder Bericht hatte die verlangte Schlusszeile. Frisches Fable erzielte in drei von vier Fällen mehr als frisches Opus; jedem Fix war ein Review oder eine Konsultation von Fable vorausgegangen (Anhang G). Die Bewerter stimmten in 47 von 48 Urteilen über die bekannten Fehler überein. Sie wichen bei md-05, Selbstreview r1, voneinander ab (halb gegen voll). Jeder Fall hatte Spielraum, md-03 nur durch halbe Treffer.</p>
+<figure><svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heat-title heat-desc">
+<title id="heat-title">Treffer je Arm und Fall, Stufe 2</title>
+<desc id="heat-desc">Heatmap der blind bewerteten Treffer aus drei Wiederholungen für vier Review-Arme und vier natürliche Fehler aus Market Digest; halbe Treffer zählen 0,5. Jede Zelle nennt auch volle und halbe Treffer. Rechts die Zeilensummen von zwölf, mit vollen und halben Treffern, und strittige weitere Befunde je Bericht.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="170" y="36" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">md-02</text>
+<text x="170" y="50" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">Einheitenprüfung</text>
+<text x="266" y="36" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">md-03</text>
+<text x="266" y="50" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">SIC-Rückfall</text>
+<text x="362" y="36" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">md-05</text>
+<text x="362" y="50" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">Vorsteuer-Tag</text>
+<text x="458" y="36" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">md-06</text>
+<text x="458" y="50" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">Kurstyp</text>
+<text x="552" y="50" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">SUMME</text>
+<text x="630" y="36" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">STRITTIG</text>
+<text x="630" y="50" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">je Bericht</text>
+<text x="112" y="84" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Opus-Selbstreview</text>
+<rect x="124" y="60" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="opus-selbst-selbst" data-col="md-02" data-value="3" x="124" y="60" width="92" height="40" fill="rgba(45,49,66,0.65)"/>
+<text x="170" y="79" fill="#f5f5f5" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">3 / 3</text>
+<text x="170" y="92" fill="#f5f5f5" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">3 voll, 0 halb</text>
+<rect x="220" y="60" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="opus-selbst-selbst" data-col="md-03" data-value="1.5" x="220" y="60" width="92" height="40" fill="rgba(45,49,66,0.325)"/>
+<text x="266" y="79" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1,5 / 3</text>
+<text x="266" y="92" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 3 halb</text>
+<rect x="316" y="60" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="opus-selbst-selbst" data-col="md-05" data-value="2.5" data-focal="true" x="316" y="60" width="92" height="40" fill="rgba(191,69,32,0.85)" stroke="#bf4520" stroke-width="1.2"/>
+<text x="362" y="79" fill="#f5f5f5" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">2,5 / 3</text>
+<text x="362" y="92" fill="#f5f5f5" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">2 voll, 1 halb</text>
+<rect x="412" y="60" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="opus-selbst-selbst" data-col="md-06" data-value="1" x="412" y="60" width="92" height="40" fill="rgba(45,49,66,0.217)"/>
+<text x="458" y="79" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1 / 3</text>
+<text x="458" y="92" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">1 voll, 0 halb</text>
+<text x="552" y="79" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">8 / 12</text>
+<text x="552" y="92" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">6 voll, 4 halb</text>
+<text x="630" y="84" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">5,0</text>
+<text x="112" y="128" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Opus frisch</text>
+<rect x="124" y="104" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="opus-frisch-gezielt" data-col="md-02" data-value="2.0" x="124" y="104" width="92" height="40" fill="rgba(45,49,66,0.433)"/>
+<text x="170" y="123" fill="#f5f5f5" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">2 / 3</text>
+<text x="170" y="136" fill="#f5f5f5" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">1 voll, 2 halb</text>
+<rect x="220" y="104" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="opus-frisch-gezielt" data-col="md-03" data-value="1.5" x="220" y="104" width="92" height="40" fill="rgba(45,49,66,0.325)"/>
+<text x="266" y="123" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1,5 / 3</text>
+<text x="266" y="136" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 3 halb</text>
+<rect x="316" y="104" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="opus-frisch-gezielt" data-col="md-05" data-value="0" x="316" y="104" width="92" height="40" fill="rgba(45,49,66,0.07)"/>
+<text x="362" y="123" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">0 / 3</text>
+<text x="362" y="136" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 0 halb</text>
+<rect x="412" y="104" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="opus-frisch-gezielt" data-col="md-06" data-value="2" x="412" y="104" width="92" height="40" fill="rgba(45,49,66,0.433)"/>
+<text x="458" y="123" fill="#f5f5f5" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">2 / 3</text>
+<text x="458" y="136" fill="#f5f5f5" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">2 voll, 0 halb</text>
+<text x="552" y="123" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">5,5 / 12</text>
+<text x="552" y="136" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">3 voll, 5 halb</text>
+<text x="630" y="128" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">2,8</text>
+<text x="112" y="172" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">Fable frisch</text>
+<rect x="124" y="148" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="fable-frisch-gezielt" data-col="md-02" data-value="2.5" x="124" y="148" width="92" height="40" fill="rgba(45,49,66,0.542)"/>
+<text x="170" y="167" fill="#f5f5f5" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">2,5 / 3</text>
+<text x="170" y="180" fill="#f5f5f5" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">2 voll, 1 halb</text>
+<rect x="220" y="148" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="fable-frisch-gezielt" data-col="md-03" data-value="1.5" x="220" y="148" width="92" height="40" fill="rgba(45,49,66,0.325)"/>
+<text x="266" y="167" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1,5 / 3</text>
+<text x="266" y="180" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 3 halb</text>
+<rect x="316" y="148" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="fable-frisch-gezielt" data-col="md-05" data-value="1.0" x="316" y="148" width="92" height="40" fill="rgba(45,49,66,0.217)"/>
+<text x="362" y="167" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1 / 3</text>
+<text x="362" y="180" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 2 halb</text>
+<rect x="412" y="148" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="fable-frisch-gezielt" data-col="md-06" data-value="3" x="412" y="148" width="92" height="40" fill="rgba(45,49,66,0.65)"/>
+<text x="458" y="167" fill="#f5f5f5" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">3 / 3</text>
+<text x="458" y="180" fill="#f5f5f5" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">3 voll, 0 halb</text>
+<text x="552" y="167" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">8 / 12</text>
+<text x="552" y="180" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">5 voll, 6 halb</text>
+<text x="630" y="172" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">5,3</text>
+<text x="112" y="216" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="end">GPT Sol frisch</text>
+<rect x="124" y="192" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="gpt-frisch-gezielt" data-col="md-02" data-value="1.5" x="124" y="192" width="92" height="40" fill="rgba(45,49,66,0.325)"/>
+<text x="170" y="211" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1,5 / 3</text>
+<text x="170" y="224" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 3 halb</text>
+<rect x="220" y="192" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="gpt-frisch-gezielt" data-col="md-03" data-value="0" x="220" y="192" width="92" height="40" fill="rgba(45,49,66,0.07)"/>
+<text x="266" y="211" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">0 / 3</text>
+<text x="266" y="224" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 0 halb</text>
+<rect x="316" y="192" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="gpt-frisch-gezielt" data-col="md-05" data-value="0" x="316" y="192" width="92" height="40" fill="rgba(45,49,66,0.07)"/>
+<text x="362" y="211" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">0 / 3</text>
+<text x="362" y="224" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 0 halb</text>
+<rect x="412" y="192" width="92" height="40" fill="#f5f5f5"/>
+<rect data-row="gpt-frisch-gezielt" data-col="md-06" data-value="0" x="412" y="192" width="92" height="40" fill="rgba(45,49,66,0.07)"/>
+<text x="458" y="211" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">0 / 3</text>
+<text x="458" y="224" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 0 halb</text>
+<text x="552" y="211" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="middle">1,5 / 12</text>
+<text x="552" y="224" fill="#2d3142" font-size="10" font-family="'Geist Mono', monospace" text-anchor="middle">0 voll, 3 halb</text>
+<text x="630" y="216" fill="#2d3142" font-size="11" font-family="'Geist Mono', monospace" text-anchor="middle">1,8</text>
+<line x1="16" y1="256" x2="664" y2="256" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="16" y="276" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">Zelle: Treffer aus 3 Wiederholungen (halber Treffer = 0,5), primärer Blindbewerter; darunter volle und halbe Treffer.</text>
+<text x="16" y="290" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">Dunkler = mehr Treffer; Skala 0 bis 3. Strittig: weitere Befunde je Bericht, als strittig bewertet.</text>
+<rect x="16" y="302" width="12" height="12" fill="rgba(191,69,32,0.85)" stroke="#bf4520"/>
+<text x="36" y="312" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">Fokuszelle: md-05, wo der höhere Wert des Selbstreviews nur dann als Hinweis zählt, wenn frische</text>
+<text x="36" y="326" fill="#4f5d75" font-size="10" font-family="'Geist Mono', monospace">Berichte, die die Stelle nennen, null Punkte erhalten (Anhang D.2).</text>
+</svg></figure>
+<p class="cap"><b>Abbildung D1.</b> Stufe 2: Treffer je Arm und Fall, drei Wiederholungen, primärer Bewerter, halber Treffer = 0,5, aufgeteilt in volle und halbe Treffer; rechts weitere als strittig bewertete Befunde je Bericht. Selbstreview und frisches Fable 8 von 12 (6 und 5 voll), frisches Opus 5,5 (3 voll), GPT Sol 1,5 (drei halbe Treffer bei md-02).</p>
+<p><b>Volle und halbe Treffer</b> je Fall md-02, md-03, md-05, md-06: Selbstreview voll 3, 0, 2, 1, halb 0, 3, 1, 0 (8); frisches Fable voll 2, 0, 0, 3, halb 1, 3, 2, 0 (8); frisches Opus voll 1, 0, 0, 2, halb 2, 3, 0, 0 (5,5); GPT Sol voll 0, halb 3 nur bei md-02 (1,5). Strittige weitere Befunde je Bericht: Fable 5,25, Selbst 5,0, frisches Opus 2,75, GPT Sol 1,83.</p>
+<table>
+<tr><th>Vergleich</th><th>nur r1–r2</th><th>3 Wdh., Spannweite</th><th>3 Wdh., Streuung r1–r2</th><th class="n">Hinweis in</th></tr>
+<tr><td>Opus selbst − Opus frisch</td><td>+0,31 / 0,38, 0,25, 0,19 → Mittel</td><td>+0,21 / 0,38, 0,38, 0,25 → keine</td><td>+0,21 / 0,38, 0,25, 0,19 → Mittel</td><td class="n">2 von 9</td></tr>
+<tr><td>Fable frisch − Opus frisch</td><td>+0,31 / 0,13, 0,25, 0,19 → beide, eigene, Mittel</td><td>+0,21 / 0,25, 0,38, 0,25 → keine</td><td>+0,21 / 0,13, 0,25, 0,19 → eigene, Mittel</td><td class="n">5 von 9</td></tr>
+<tr><td>GPT Sol frisch − Opus frisch</td><td>−0,25 / 0, 0,25, 0,19 → eigene, Mittel</td><td>−0,33 / 0, 0,38, 0,25 → eigene, Mittel</td><td>−0,33 / 0, 0,25, 0,19 → beide, eigene, Mittel</td><td class="n">7 von 9</td></tr>
+</table>
+<p class="cap"><b>Tabelle D1.</b> Stufe 2: Unterschied im mittleren Wert je Lauf, dann die Streuungen des verglichenen Arms, von frischem Opus und das Mittel aller vier Zellen; „→“ nennt die Streuungswahlen (beide Zellen, eigene Zelle, Mittel), unter denen er als Hinweis zählt. Kein Vergleich zählt in allen neun Varianten.</p>
+<ul>
+<li><b>Je Fall (nachträglich).</b> Bei md-02, das im Diff sichtbar ist, erhält jeder Lauf mindestens halbe Punkte. Bei md-03 nennt kein Bericht den echten Mechanismus. Alle neun Claude-Berichte zeigen mit einem anderen Mechanismus auf den richtigen Rückfall, und kein Bericht von GPT Sol geht darauf ein. Bei md-05 zitiert das Selbstreview eine Bedingung aus dem Design-Dokument, das es in seiner Sitzung gelesen hatte. Frische Berichte nennen den Rückfall nur als außerhalb des Auftrags oder als Vermischung von Perioden. Bei md-06 findet frisches Fable den Fehler in 3 Läufen, frisches Opus in 2 und das Selbstreview in 1. Zwei Unterschiede übersteigen die größere Spannweite über drei Läufe der beiden verglichenen Zellen. Bei md-05 erzielte das Selbstreview mehr als frisches Opus (+0,83 gegenüber 0,5). Bei md-03 erzielte GPT Sol weniger als frisches Opus (−0,5 gegenüber 0, nur Stelle).</li>
+<li><b>Sensitivität zu md-05 (hypothetisch, nicht neu bewertet).</b> Angenommen, die sieben frischen Berichte zu md-05, die null Punkte erhielten, hätten halbe Punkte erhalten. Dann lägen die Summen für md-05 bei Selbst 2,5 und bei den anderen 1,5, und der Unterschied des Selbstreviews je Fall (+0,33 gegenüber 0,5) würde nicht mehr zählen. Die Summen wären Selbst 8, Fable 8,5, frisches Opus 7 und GPT Sol 3.</li>
+<li><b>Kombination (nachträglich).</b> Je Lauf erzielt das bessere aus einem Selbstreview und einem frischen Review 10 von 12 mit Fable oder Opus. Zwei frische Reviews (Fable und Opus) erzielen 8,5. Der Gewinn stammt aus md-06 und liegt innerhalb der Streuung. Eine Kombination bringt außerdem etwa 10 strittige Befunde je Paar mit Fable und etwa 8 mit frischem Opus.</li>
+<li><b>Weitere Befunde.</b> Der primäre Bewerter stufte keinen weiteren Befund als echt ein, und der zweite Bewerter stufte 16 als echt ein (Selbst 5, Fable 5, frisches Opus 3, GPT Sol 3). Strittig (primär): Selbst 60, Fable 63, frisches Opus 33, GPT Sol 22. Falsch (primär / zweiter): Fable 9 / 3, frisches Opus 6 / 2, Selbst 2 / 0, GPT Sol 2 / 0. Diese Befunde wurden nicht aufgelöst.</li>
+<li><b>Berichtslänge.</b> Arme, die mehr Befunde auflisten, erzielen mehr Treffer, daher könnten Treffer in Stufe 2 teils längere Berichte widerspiegeln. Die Präzision wurde nicht gemessen.</li>
+<li><b>Fakten aus der Sitzung des Autors.</b> Bei md-03 und md-06, die ebenfalls Wissen von außen brauchen, zitiert kein Selbstreview einen vergleichbaren Fakt aus seiner Sitzung. Ob die Sitzung einen solchen Fakt enthielt, wurde nicht geprüft. Die Kombination aus einem Selbstreview und einem frischen Review war einen Test wert, aber keine Übernahme.</li>
+<li><b>GPT Sol.</b> Seine Berichte waren kurz, mit je etwa zwei Befunden zu Auftragsumfang und Tests. GPT Sol hatte eine Fehlerliste, die nicht auf die Fälle zugeschnitten war, keine Werkzeuge und ein anderes Agentenprogramm (Codex). Das Ergebnis sagt daher, dass GPT Sol in diesem Aufbau für Opus-Code wenig beiträgt, nicht, wie gut es als Reviewer ist.</li>
+</ul>
+<h3>D.3 Stufe 2 neu bewertet und Stufe 3</h3>
+<p><b>Neubewertung von Stufe 2</b> (2026-12-06) nutzte die verschärfte Regel, die einen halben Treffer nur für dieselbe Fehlerklasse gibt. Zwei blinde Bewerter stimmten in 48 von 48 Urteilen überein. Die Punkte waren Selbst 6,5, frisches Fable 5,5, frisches Opus 3 und GPT Sol 0 von 12. md-03 verlor seinen Spielraum. md-05 behielt ihn, und dort nennt nur das Selbstreview das ungeprüfte Tag.</p>
+<p><b>Stufe 3, Block 1</b> [26] umfasste 21 Fälle, 11 davon mit Spielraum (52 %). Die Bewerter stimmten in 183 von 189 Urteilen überein (Planprotokoll: 184). Eine blinde dritte Prüfung durch die leitende Sitzung bestätigte 20 von 20 übereinstimmenden Stichprobenurteilen. Bei 4 der 5 geprüften strittigen Urteile gab sie dem primären Bewerter recht. Die gepoolte SD innerhalb der Zellen betrug 0,19 über alle 21 Fälle und 0,26 in den 11 mit Spielraum.</p>
+<table>
+<tr><th>Vergleich</th><th class="n">Alle 21: Mittel / SD / p</th><th class="n">11 mit Spielraum: Mittel / SD / p</th><th class="n">Nötige Fälle mit Spielraum (α 2,5 %)</th></tr>
+<tr><td>Selbst − frisches Opus</td><td class="n">+0,09 / 0,37 / 0,29</td><td class="n">+0,17 / 0,51 / 0,30</td><td class="n">63 (≈ 121 insgesamt)</td></tr>
+<tr><td>frisches Fable − frisches Opus</td><td class="n">+0,10 / 0,24 / 0,067</td><td class="n">+0,20 / 0,31 / 0,065</td><td class="n">26 (≈ 50 insgesamt; Fable-neutral nötig)</td></tr>
+<tr><td>frisches Fable − Selbst</td><td class="n">+0,02 / 0,35 / 0,84</td><td class="n">+0,03 / 0,50 / 0,84</td><td class="n">62 (≈ 119 insgesamt)</td></tr>
+</table>
+<p class="cap"><b>Tabelle D2.</b> Stufe 3, Block 1: Unterschied je Fall in Treffern je Lauf (primärer Bewerter). Treffer von 63: Selbst 39, frisches Opus 33,5, frisches Fable 40; auf den 11 Fällen mit Spielraum, von 33: 21, 15,5, 22. Explorativ: nach dem Abbruch entblindet, und die Fable-Vergleiche schließen nicht neutrale Fälle ein. Das Planprotokoll nennt 70 und 134 Fälle für Selbst − Opus mit SD 0,53, aus einer früheren Berechnung; dieser Bericht folgt der Ergebnisdatei.</p>
+
+<h2>Anhang E Kosten</h2>
+<table>
+<tr><th>Posten</th><th class="n">Läufe</th><th class="n">USD je Lauf</th><th class="n">USD gesamt</th></tr>
+<tr><td>Stufe 2: Opus-Selbstreview</td><td class="n">12</td><td class="n">0,47 (1,16 kalter / 0,13 warmer Cache)</td><td class="n">5,69</td></tr>
+<tr><td>Stufe 2: Opus frisch</td><td class="n">12</td><td class="n">0,18</td><td class="n">2,13</td></tr>
+<tr><td>Stufe 2: Fable frisch</td><td class="n">12</td><td class="n">0,45</td><td class="n">5,35</td></tr>
+<tr><td>Stufe 2: GPT Sol frisch</td><td class="n">12</td><td class="n">Abonnement</td><td class="n">—</td></tr>
+<tr><td>Stufe 3: Selbst / Opus / Fable</td><td class="n">je 63</td><td class="n">4,61 / 0,28 / 0,67</td><td class="n">≈ 350</td></tr>
+<tr><td>Stufe 4: Opus- / Fable-Reviews</td><td class="n">je 25</td><td class="n">0,18 / 0,44</td><td class="n">4,54 / 11,09</td></tr>
+<tr><td>Stufe 4: Richter</td><td class="n">50</td><td class="n">≈ 1,02</td><td class="n">51,16</td></tr>
+</table>
+<p class="cap"><b>Tabelle E1.</b> Kosten zum Listenpreis. Tokens je Lauf in Stufe 2: Selbst 139,6 k, Opus 20,2 k, Fable 22,4 k, GPT Sol 21,2 k; die Blindbewertung in Stufe 2 verarbeitete 8,5 Mio. Tokens, meist Cache-Lesezugriffe. Das Selbstreview in Stufe 3 kostete weit mehr als in Stufe 2, weil die Schreiberhistorien meist kalt und groß waren. Die erfassten Listenpreise allein für die vier Review-Stufen und das Richten in Stufe 4 ergeben 487,86 USD (Stufe 1: 57,95), ohne Vorsortierung, andere Bewertung, Vorbereitung und Abo-Nutzung.</p>
+<p><b>Summen von Stufe 2.</b> Die 48 Läufe verbrauchten 2,44 Mio. Tokens und kosteten 13,17 USD zum Listenpreis. Die Blindbewertung lief als acht Agentenaufrufe mit 8,5 Mio. Tokens, davon 7,9 Mio. Cache-Lesezugriffe (etwa 89 k je Urteil). Ein warmes Selbstreview zeigt dem Modell sieben Mal so viele Tokens wie ein frisches Review und kostet doch weniger, weil Cache-Lesezugriffe zu einem Bruchteil des Input-Preises abgerechnet werden. Ob die Sitzung des Autors im echten Einsatz noch warm ist, wurde nicht gemessen.</p>
+<p><b>Kontingent.</b> Stufe 2 bewegte die wöchentliche Nutzungsanzeige von Claude von 72 % auf 73 %. Die Anzeige ist gerundet, die Änderung liegt also zwischen 0 und 2 Punkten. Nach den Läufen von GPT Sol zeigte das Fünf-Stunden-Fenster von Codex 14 % und die Woche 2 %. Vorher hatte das Fenster 6 % gezeigt, doch es kann inzwischen weitergerollt sein. Stufe 3, Block 1, bewegte mit Bewertung und Fallvorbereitung die Wochenanzeige um etwa 9 Punkte.</p>
+
+<h2>Anhang F Ergebnisse je Commit in Stufe 4</h2>
+<table>
+<tr><th>Fall</th><th>Dienst</th><th>Code von</th><th class="n">Opus-Richter: Opus / Fable / nur O / nur F / beide / schwer O / schwer F</th><th class="n">Fable-Richter: ebenso</th><th class="n">USD Opus / Fable</th></tr>
+<tr><td>v-01</td><td>MD</td><td>?</td><td class="n">0 / 0 / 0 / 0 / 0 / 0 / 0</td><td class="n">0 / 0 / 0 / 0 / 0 / 0 / 0</td><td class="n">0,07 / 0,19</td></tr>
+<tr><td>v-02</td><td>MD</td><td>O</td><td class="n">2 / 4 / 0 / 2 / 2 / 2 / 3</td><td class="n">2 / 5 / 0 / 3 / 2 / 2 / 3</td><td class="n">0,28 / 0,62</td></tr>
+<tr><td>v-03</td><td>MD</td><td>?</td><td class="n">0 / 2 / 0 / 2 / 0 / 0 / 0</td><td class="n">0 / 2 / 0 / 2 / 0 / 0 / 0</td><td class="n">0,08 / 0,25</td></tr>
+<tr><td>v-04</td><td>MD</td><td>O</td><td class="n">2 / 4 / 0 / 2 / 2 / 0 / 2</td><td class="n">2 / 5 / 0 / 3 / 2 / 0 / 2</td><td class="n">0,17 / 0,44</td></tr>
+<tr><td>v-05</td><td>MD</td><td>C</td><td class="n">0 / 0 / 0 / 0 / 0 / 0 / 0</td><td class="n">0 / 0 / 0 / 0 / 0 / 0 / 0</td><td class="n">0,13 / 0,37</td></tr>
+<tr><td>v-06</td><td>MD</td><td>O</td><td class="n">0 / 0 / 0 / 0 / 0 / 0 / 0</td><td class="n">2 / 2 / 0 / 0 / 2 / 0 / 0</td><td class="n">0,26 / 0,59</td></tr>
+<tr><td>v-07</td><td>MD</td><td>O</td><td class="n">6 / 7 / 0 / 1 / 6 / 2 / 3</td><td class="n">6 / 7 / 0 / 1 / 6 / 3 / 3</td><td class="n">0,14 / 0,35</td></tr>
+<tr><td>v-08</td><td>MD</td><td>O</td><td class="n">1 / 3 / 0 / 2 / 1 / 0 / 2</td><td class="n">1 / 3 / 0 / 2 / 1 / 0 / 1</td><td class="n">0,17 / 0,44</td></tr>
+<tr><td>v-09</td><td>MD</td><td>C</td><td class="n">0 / 0 / 0 / 0 / 0 / 0 / 0</td><td class="n">0 / 0 / 0 / 0 / 0 / 0 / 0</td><td class="n">0,13 / 0,38</td></tr>
+<tr><td>v-10</td><td>MD</td><td>O</td><td class="n">1 / 4 / 0 / 3 / 1 / 1 / 1</td><td class="n">2 / 3 / 0 / 1 / 2 / 1 / 1</td><td class="n">0,31 / 0,73</td></tr>
+<tr><td>v-11</td><td>MD</td><td>O</td><td class="n">4 / 6 / 0 / 2 / 4 / 4 / 5</td><td class="n">4 / 7 / 0 / 3 / 4 / 4 / 5</td><td class="n">0,17 / 0,41</td></tr>
+<tr><td>v-12</td><td>MD</td><td>C</td><td class="n">2 / 4 / 1 / 3 / 1 / 1 / 1</td><td class="n">2 / 5 / 1 / 4 / 1 / 1 / 2</td><td class="n">0,33 / 0,62</td></tr>
+<tr><td>v-13</td><td>MD</td><td>O</td><td class="n">0 / 0 / 0 / 0 / 0 / 0 / 0</td><td class="n">0 / 0 / 0 / 0 / 0 / 0 / 0</td><td class="n">0,13 / 0,28</td></tr>
+<tr><td>v-14</td><td>MD</td><td>?</td><td class="n">3 / 4 / 0 / 1 / 3 / 0 / 1</td><td class="n">3 / 4 / 0 / 1 / 3 / 0 / 1</td><td class="n">0,19 / 0,42</td></tr>
+<tr><td>v-15</td><td>MD</td><td>O</td><td class="n">1 / 1 / 1 / 1 / 0 / 0 / 1</td><td class="n">1 / 1 / 1 / 1 / 0 / 0 / 1</td><td class="n">0,11 / 0,24</td></tr>
+<tr><td>v-16</td><td>MD</td><td>?</td><td class="n">1 / 1 / 0 / 0 / 1 / 0 / 0</td><td class="n">0 / 1 / 0 / 1 / 0 / 0 / 0</td><td class="n">0,12 / 0,40</td></tr>
+<tr><td>v-17</td><td>MD</td><td>O</td><td class="n">1 / 4 / 0 / 3 / 1 / 1 / 2</td><td class="n">1 / 5 / 0 / 4 / 1 / 1 / 2</td><td class="n">0,11 / 0,28</td></tr>
+<tr><td>v-18</td><td>MD</td><td>C</td><td class="n">1 / 2 / 0 / 1 / 1 / 1 / 1</td><td class="n">1 / 2 / 0 / 1 / 1 / 1 / 1</td><td class="n">0,23 / 0,48</td></tr>
+<tr><td>v-19</td><td>MD</td><td>C</td><td class="n">4 / 3 / 1 / 0 / 3 / 2 / 2</td><td class="n">4 / 3 / 1 / 0 / 3 / 1 / 1</td><td class="n">0,18 / 0,45</td></tr>
+<tr><td>v-20</td><td>MD</td><td>C</td><td class="n">1 / 1 / 0 / 0 / 1 / 0 / 0</td><td class="n">1 / 1 / 0 / 0 / 1 / 0 / 0</td><td class="n">0,13 / 0,28</td></tr>
+<tr><td>v-21</td><td>VL</td><td>?</td><td class="n">2 / 4 / 0 / 2 / 2 / 1 / 1</td><td class="n">2 / 4 / 0 / 2 / 2 / 1 / 2</td><td class="n">0,28 / 0,70</td></tr>
+<tr><td>v-22</td><td>MD</td><td>C</td><td class="n">0 / 2 / 0 / 2 / 0 / 0 / 0</td><td class="n">0 / 1 / 0 / 1 / 0 / 0 / 0</td><td class="n">0,20 / 0,59</td></tr>
+<tr><td>v-23</td><td>MD</td><td>?</td><td class="n">1 / 2 / 0 / 1 / 1 / 0 / 1</td><td class="n">1 / 2 / 0 / 1 / 1 / 0 / 1</td><td class="n">0,16 / 0,44</td></tr>
+<tr><td>v-24</td><td>VL</td><td>?</td><td class="n">3 / 2 / 1 / 0 / 2 / 2 / 2</td><td class="n">3 / 2 / 1 / 0 / 2 / 2 / 1</td><td class="n">0,17 / 0,38</td></tr>
+<tr><td>v-25</td><td>MD</td><td>C</td><td class="n">2 / 5 / 1 / 4 / 1 / 1 / 2</td><td class="n">2 / 5 / 1 / 4 / 1 / 1 / 2</td><td class="n">0,31 / 0,77</td></tr>
+</table>
+<p class="cap"><b>Tabelle F1.</b> Echte Befunde je Commit und Richter: im Opus-Review, im Fable-Review, nur in dem von Opus, nur in dem von Fable, in beiden, schwere in dem von Opus und in dem von Fable; Review-Kosten. MD = Market Digest, VL = ValueLens; Code von, nach dem Zeilenabgleich: O = Opus, C = Codex, ? = ungeklärt (Abschnitt 3.4). v-01 bis v-05 sind der Vortest.</p>
+<table>
+<tr><th>Commits</th><th class="n">n</th><th class="n">Opus-Richter: echt F / O, Unterschied (95-%-KI), ohne markierte</th><th class="n">Fable-Richter: ebenso</th></tr>
+<tr><td>Alle</td><td class="n">25</td><td class="n">65 / 38, 1,08 (0,58–1,58), 0,56 (0,16–0,96)</td><td class="n">70 / 40, 1,20 (0,63–1,77), 0,64 (0,21–1,07)</td></tr>
+<tr><td>Opus zugeordnet</td><td class="n">10</td><td class="n">33 / 18, 1,50 (0,66–2,34), 0,60 (−0,00–1,20)</td><td class="n">38 / 21, 1,70 (0,63–2,77), 0,80 (−0,01–1,61)</td></tr>
+<tr><td>Codex zugeordnet</td><td class="n">8</td><td class="n">17 / 10, 0,88 (−0,26–2,01), 0,62 (−0,46–1,71)</td><td class="n">17 / 10, 0,88 (−0,34–2,09), 0,50 (−0,50–1,50)</td></tr>
+<tr><td>Ungeklärt</td><td class="n">7</td><td class="n">15 / 10, 0,71 (−0,31–1,74), 0,43 (−0,30–1,16)</td><td class="n">15 / 9, 0,86 (−0,13–1,85), 0,57 (−0,16–1,30)</td></tr>
+<tr><td>Nicht Codex zugeordnet</td><td class="n">17</td><td class="n">48 / 28, 1,18 (0,57–1,79), 0,53 (0,12–0,94)</td><td class="n">53 / 30, 1,35 (0,65–2,06), 0,71 (0,20–1,21)</td></tr>
+<tr><td>Proxy: Codex-Sitzung innerhalb von 24 h</td><td class="n">5</td><td class="n">21 / 9, 2,40 (1,29–3,51), 1,60 (0,18–3,02)</td><td class="n">22 / 10, 2,40 (0,73–4,07), 1,20 (−0,42–2,82)</td></tr>
+<tr><td>Proxy: keine solche Sitzung</td><td class="n">20</td><td class="n">44 / 29, 0,75 (0,25–1,25), 0,30 (−0,04–0,64)</td><td class="n">48 / 30, 0,90 (0,31–1,49), 0,50 (0,06–0,94)</td></tr>
+</table>
+<p class="cap"><b>Tabelle F2.</b> Stufe 4 nach Autorschaft (nachträglich): echte Befunde von Fable / Opus, Unterschied je Commit Fable − Opus mit gepaartem 95-%-Intervall, und dasselbe ohne die Befunde, die die Heuristik für spätere Fixes markiert. Zuordnungen: Abschnitt 3.4. Der Proxy markierte v-10, v-12, v-14, v-17, v-25.</p>
+
+<h2>Anhang G Einschränkungen der früheren Stufen</h2>
+<ul>
+<li><b>Stichprobe.</b> Stufe 2 hatte vier Fälle aus einer Codebasis. Nur md-02 braucht kein Wissen von außen, daher ließ sich die Kontrollerwartung nicht testen. Stufe 3 hatte 21 Fälle, 8 davon Fable-neutral.</li>
+<li><b>Fallauswahl.</b> Die Vorsortierung in Stufe 2 nutzte die Frage der frischen Arme und kann gegen sie verzerren. Jeder Fix in Stufe 2 folgte im ursprünglichen Ablauf auf ein Review oder eine Konsultation von Fable 5.2. Bei md-02 war das ein frisches Fable-Review von Aufgabe und Diff mit einer adversarialen Frage, wiederholt über bis zu drei Runden. Bei md-05 war es eine Prüfung des Kartentexts, nicht des Codes. Bei md-03 und md-06 waren es Advisor-Aufrufe an Fable, deren Inhalt nicht aufgezeichnet ist. Das sind wahrscheinlich auffindbare Fehler (am besten belegt für md-02), und der Anteil von Fable kann den Fable-Arm begünstigen.</li>
+<li><b>Selbst-Arm.</b> Der Selbst-Arm setzt die Historie eines Schreibers ohne Werkzeuge fort. Er unterscheidet sich auch in Frage, Systemprompt und Rolle.</li>
+<li><b>Trefferregel und Verblindung.</b> Die Grenze eines halben Treffers verlangt Urteilsvermögen, und md-05 hängt davon ab. Die Verblindung verbarg das Modell, nicht unbedingt den Arm.</li>
+<li><b>Modellidentität.</b> Opus 5.5 ist Autor, Arm, primärer Bewerter und Analyst. Übereinstimmung zwischen zwei Claude-Bewertern zeigt Konsistenz, nicht Validität.</li>
+<li><b>Keine Werkzeuge für irgendeinen Arm</b>, obwohl drei von vier Fällen in Stufe 2 Wissen von außen brauchen.</li>
+<li><b>Grundwahrheit</b> deckt nur den behobenen Fehler ab. <b>GPT Sol</b> lief über ein anderes Agentenprogramm (Codex), dessen Voreinstellungen mitwirken können. Kontingentzahlen sind gerundete Anzeigen.</li>
+<li><b>Private Daten.</b> Die Fälle von Stufe 2 und Stufe 3 stammen aus privatem Code. Commit-Paare, Berichte, Bewertungen und die Fallsuche sind nicht öffentlich. Außenstehende können die Statistik nur aus veröffentlichten Summen nachrechnen.</li>
+</ul>
+
+<h2>Anhang H Überholte Hochrechnung nach Stufe 2</h2>
+<p>Dieser Anhang entstand nach Stufe 2 und ist überholt: Stufe 3 maß die Streuung an 21 Fällen (Anhang D.3), und Stufe 4 änderte das Maß. Wir bewahren ihn auf, damit der Weg zum jetzigen Design sichtbar bleibt.</p>
+<ul>
+<li><b>Nötige Fälle.</b> Der Zieleffekt war 0,2 Treffer je Lauf. Die Unterschiede je Fall Selbst − frisches Opus betrugen +0,33, 0, +0,83, −0,33 (SD etwa 0,5; unter der hypothetischen Bewertung von md-05 +0,33, 0, +0,33, −0,33, SD etwa 0,32). Sie ergaben etwa 20 bis 50 Fälle bei α = 0,05 und 80 % Teststärke. Die Unterschiede frisches Fable − frisches Opus betrugen +0,17, 0, +0,33, +0,33 (SD etwa 0,16) und ergaben etwa 5 Fälle, eine wackelige Schätzung aus vier Werten. Der Plan bemaß die Studie nach dem verrauschteren Vergleich.</li>
+<li><b>Kosten.</b> Mit 50 Fällen, fünf Armen (zusätzlich ein Selbstreview mit der frischen Frage) und zwei Wiederholungen brauchte der Plan 500 Review-Läufe, etwa 141 USD zum Listenpreis ohne Bewertung. Die Teile waren: Selbstreview 100 Läufe zu 1,16 kalt / 0,13 warm ≈ 65; frisches Opus ≈ 18; frisches Fable ≈ 45; GPT Sol im Abonnement; Selbstreview mit der frischen Frage ≈ 13; Bewertung 1.000 Urteile ≈ 89 Mio. Tokens. Bei 20 Fällen schrumpfen alle Zahlen auf 40 %.</li>
+<li><b>Kontingent.</b> Claude würde etwa 10 Wochenpunkte verbrauchen (Spanne 0–21) und GPT Sol etwa 67–117 Punkte eines Fünf-Stunden-Fensters für 100 Läufe.</li>
+<li><b>Fälle als Engpass.</b> Etwa 1 % von 438 Fix-Commits ergab einen brauchbaren Fall, also brauchten 20–50 Fälle etwa 2.200–5.500 Fix-Commits.</li>
+<li><b>Damals vorgeschlagene Designänderungen und ihr Stand in Stufe 4:</b> ein schriftliches Kriterium für halbe Treffer mit Beispielen (hinfällig: keine Trefferbewertung); normiertes Berichtsformat oder ein Bewerter außerhalb der Claude-Familie (nicht umgesetzt); ein Selbstreview mit der frischen Frage (nicht umgesetzt); die Kombinationszelle und eine Kontrolle mit zwei frischen Reviews (nicht umgesetzt); eine menschliche Prüfung strittiger „echter“ Befunde an einer Stichprobe (nicht umgesetzt; Abschnitt 5); frische Reviewer mit Repository-Zugang (nicht umgesetzt; Abschnitt 5).</li>
+</ul>
+
+</main>
+</body>
+</html>
