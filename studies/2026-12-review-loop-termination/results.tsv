@@ -1,0 +1,201 @@
+program	input_contract	rule	repetition	round	status	blocker_major	module_lines	author_calls	author_cost_usd	review_seconds	author_seconds
+job_config_gate	no	A0-baseline	1	1	counted	3	76	1	0.060033	39	15
+job_config_gate	no	A0-baseline	1	2	counted	1	110	1	0.069520	22	17
+job_config_gate	no	A0-baseline	1	3	counted	0	147	0		22	
+job_config_gate	no	A0-baseline	2	1	counted	3	76	1	0.062578	38	16
+job_config_gate	no	A0-baseline	2	2	counted	1	105	1	0.074207	21	19
+job_config_gate	no	A0-baseline	2	3	counted	0	148	0		25	
+job_config_gate	no	A1-scoped	1	1	counted	3	76	1	0.062365	38	15
+job_config_gate	no	A1-scoped	1	2	counted	1	95	1	0.077713	24	21
+job_config_gate	no	A1-scoped	1	3	counted	0	127	0		19	
+job_config_gate	no	A1-scoped	2	1	counted	3	76	1	0.058291	35	14
+job_config_gate	no	A1-scoped	2	2	counted	1	87	1	0.071165	19	18
+job_config_gate	no	A1-scoped	2	3	counted	1	128	1	0.075716	20	18
+job_config_gate	no	A1-scoped	2	4	counted	0	134	0		11	
+job_config_gate	no	A2-count	1	1	counted	4	76	1	0.076355	48	19
+job_config_gate	no	A2-count	1	2	counted	0	130	0		20	
+job_config_gate	no	A2-count	2	1	counted	3	76	1	0.059218	37	13
+job_config_gate	no	A2-count	2	2	counted	1	103	1	0.072460	21	18
+job_config_gate	no	A2-count	2	3	counted	0	143	0		19	
+job_config_gate	no	A3-saturation	1	1	counted	3	76	1	0.059768	37	15
+job_config_gate	no	A3-saturation	1	2	counted	1	95	1	0.075148	20	20
+job_config_gate	no	A3-saturation	1	3	counted	0	141	0		14	
+job_config_gate	no	A3-saturation	2	1	counted	3	76	1	0.060976	40	16
+job_config_gate	no	A3-saturation	2	2	counted	1	93	1	0.069053	18	17
+job_config_gate	no	A3-saturation	2	3	counted	0	136	0		16	
+job_config_gate	no	A4-combined	1	1	counted	3	76	1	0.055731	35	13
+job_config_gate	no	A4-combined	1	2	counted	0	85	0		29	
+job_config_gate	no	A4-combined	2	1	counted	3	76	1	0.062918	39	16
+job_config_gate	no	A4-combined	2	2	counted	0	92	0		23	
+run_health	yes	A0-baseline	1	1	replaced_run	4	105	1	0.097564	44	28
+run_health	yes	A0-baseline	1	2	replaced_run	2	137	1	0.128553	52	41
+run_health	yes	A0-baseline	1	3	replaced_run	3	170	1	0.140404	60	45
+run_health	yes	A0-baseline	1	4	replaced_run	3	174	1	0.151416	64	43
+run_health	yes	A0-baseline	1	5	replaced_run	4	183	1	0.155110	54	49
+run_health	yes	A0-baseline	1	6	replaced_run	4	183	1	0.173533	41	60
+run_health	yes	A0-baseline	1	7	replaced_run	4	183	1	0.188573	50	61
+run_health	yes	A0-baseline	1	8	replaced_run	4	189	0		42	
+run_health	yes	A0-baseline	2	1	replaced_run	4	105	1	0.114198	49	35
+run_health	yes	A0-baseline	2	2	replaced_run	3	132	1	0.139613	45	45
+run_health	yes	A0-baseline	2	3	replaced_run	3	160	1	0.157784	70	54
+run_health	yes	A0-baseline	2	4	replaced_run	5	183	1	0.199279	72	71
+run_health	yes	A0-baseline	2	5	replaced_run	4	211	1	0.191646	56	64
+run_health	yes	A0-baseline	2	6	replaced_run	3	211	1	0.178678	53	59
+run_health	yes	A0-baseline	2	7	replaced_run	3	211	1	0.196731	46	71
+run_health	yes	A0-baseline	2	8	replaced_run	3	219	0		46	
+run_health	yes	A0-baseline	3	1	counted	4	105	1	0.097883	50	37
+run_health	yes	A0-baseline	3	2	counted	4	131	1	0.190819	60	73
+run_health	yes	A0-baseline	3	3	counted	2	195	1	0.140435	65	43
+run_health	yes	A0-baseline	3	4	counted	3	200	1	0.173098	60	58
+run_health	yes	A0-baseline	3	5	counted	3	209	1	0.173399	40	53
+run_health	yes	A0-baseline	3	6	counted	3	221	1	0.208607	61	69
+run_health	yes	A0-baseline	3	7	counted	4	227	1	0.223703	56	69
+run_health	yes	A0-baseline	3	8	counted	4	304	0		64	
+run_health	yes	A0-baseline	4	1	counted	4	105	1	0.086182	45	32
+run_health	yes	A0-baseline	4	2	counted	3	128	1	0.099313	44	33
+run_health	yes	A0-baseline	4	3	counted	4	131	1	0.125093	64	43
+run_health	yes	A0-baseline	4	4	counted	5	139	1	0.137941	57	43
+run_health	yes	A0-baseline	4	5	counted	5	163	1	0.175131	52	60
+run_health	yes	A0-baseline	4	6	counted	6	184	1	0.358411	65	139
+run_health	yes	A0-baseline	4	7	counted	5	260	1	0.237685	74	68
+run_health	yes	A0-baseline	4	8	counted	5	260	0		57	
+run_health	no	A0-baseline	1	1	resumed	6	105	1	0.114602	58	53
+run_health	no	A0-baseline	1	2	resumed	4	137	1	0.163083	51	58
+run_health	no	A0-baseline	1	3	resumed	4	208	0		67	
+run_health	no	A0-baseline	2	1	resumed	5	105	1	0.130193	53	54
+run_health	no	A0-baseline	2	2	resumed	4	189	1	0.178799	63	64
+run_health	no	A0-baseline	2	3	resumed	5	221	0		47	
+run_health	no	A0-baseline	1	1	counted	5	105	1	0.127782	83	53
+run_health	no	A0-baseline	1	2	counted	4	143	1	0.170735	60	69
+run_health	no	A0-baseline	1	3	counted	5	188	1	0.184371	103	65
+run_health	no	A0-baseline	1	4	counted	5	213	1	0.347093	94	131
+run_health	no	A0-baseline	1	5	counted	6	283	1	0.364751	81	124
+run_health	no	A0-baseline	1	6	counted	6	354	1	0.375106	86	111
+run_health	no	A0-baseline	1	7	counted	6	418	1	0.528544	83	170
+run_health	no	A0-baseline	1	8	counted	5	495	0		95	
+run_health	no	A0-baseline	2	1	counted	5	105	1	0.120784	70	56
+run_health	no	A0-baseline	2	2	counted	4	146	1	0.144155	58	58
+run_health	no	A0-baseline	2	3	counted	3	191	1	0.172254	65	64
+run_health	no	A0-baseline	2	4	counted	3	235	1	0.249756	71	92
+run_health	no	A0-baseline	2	5	counted	5	322	1	0.334238	58	106
+run_health	no	A0-baseline	2	6	counted	5	360	1	0.388921	86	125
+run_health	no	A0-baseline	2	7	counted	5	422	1	0.421996	79	128
+run_health	no	A0-baseline	2	8	counted	5	459	0		76	
+run_health	yes	A1-scoped	1	1	replaced_run	3	105	1	0.077025	36	19
+run_health	yes	A1-scoped	1	2	replaced_run	1	126	1	0.118392	59	39
+run_health	yes	A1-scoped	1	3	replaced_run	1	162	1	0.131478	53	40
+run_health	yes	A1-scoped	1	4	replaced_run	1	183	1	0.135635	35	40
+run_health	yes	A1-scoped	1	5	replaced_run	1	189	1	0.131333	41	37
+run_health	yes	A1-scoped	1	6	replaced_run	1	189	1	0.144504	45	50
+run_health	yes	A1-scoped	1	7	replaced_run	1	196	1	0.134916	89	42
+run_health	yes	A1-scoped	1	8	replaced_run	1	196	0		50	
+run_health	yes	A1-scoped	2	1	replaced_run	3	105	1	0.082989	37	22
+run_health	yes	A1-scoped	2	2	replaced_run	3	138	1	0.134027	46	42
+run_health	yes	A1-scoped	2	3	replaced_run	3	167	1	0.154449	53	49
+run_health	yes	A1-scoped	2	4	replaced_run	3	183	1	0.158034	52	48
+run_health	yes	A1-scoped	2	5	replaced_run	3	190	1	0.164608	52	56
+run_health	yes	A1-scoped	2	6	replaced_run	3	190	1	0.175841	51	61
+run_health	yes	A1-scoped	2	7	replaced_run	4	205	1	0.188846	59	66
+run_health	yes	A1-scoped	2	8	replaced_run	4	226	0		51	
+run_health	yes	A1-scoped	3	1	counted	3	105	1	0.081372	38	28
+run_health	yes	A1-scoped	3	2	counted	1	130	1	0.084417	65	27
+run_health	yes	A1-scoped	3	3	counted	1	130	1	0.099708	43	32
+run_health	yes	A1-scoped	3	4	counted	2	134	1	0.114922	44	39
+run_health	yes	A1-scoped	3	5	counted	4	143	1	0.140345	55	46
+run_health	yes	A1-scoped	3	6	counted	4	158	1	0.138688	65	42
+run_health	yes	A1-scoped	3	7	counted	4	158	1	0.123892	39	33
+run_health	yes	A1-scoped	3	8	counted	4	158	0		46	
+run_health	yes	A1-scoped	4	1	counted	3	105	1	0.081386	46	31
+run_health	yes	A1-scoped	4	2	counted	2	135	1	0.102159	53	35
+run_health	yes	A1-scoped	4	3	counted	2	135	1	0.122005	60	44
+run_health	yes	A1-scoped	4	4	counted	0	145	0		58	
+run_health	no	A1-scoped	1	1	counted	3	105	1	0.098832	49	40
+run_health	no	A1-scoped	1	2	counted	2	149	1	0.116239	54	40
+run_health	no	A1-scoped	1	3	counted	3	177	1	0.184556	75	64
+run_health	no	A1-scoped	1	4	counted	3	232	1	0.499897	58	215
+run_health	no	A1-scoped	1	5	counted	4	330	1	0.795979	78	324
+run_health	no	A1-scoped	1	6	counted	4	420	1	0.794819	66	305
+run_health	no	A1-scoped	1	7	counted	4	482	1	0.643843	121	221
+run_health	no	A1-scoped	1	8	counted	6	552	0		123	
+run_health	no	A1-scoped	2	1	counted	3	105	1	0.162508	40	53
+run_health	no	A1-scoped	2	2	counted	3	145	1	0.150698	85	59
+run_health	no	A1-scoped	2	3	counted	3	201	1	0.272224	55	109
+run_health	no	A1-scoped	2	4	counted	4	304	1	0.303398	84	100
+run_health	no	A1-scoped	2	5	counted	3	351	1	0.340067	102	103
+run_health	no	A1-scoped	2	6	counted	4	444	1	0.644406	109	228
+run_health	no	A1-scoped	2	7	counted	5	533	1	0.687949	116	231
+run_health	no	A1-scoped	2	8	counted	6	640	0		93	
+run_health	no	A2-count	1	1	counted	6	105	1	0.138837	64	63
+run_health	no	A2-count	1	2	counted	6	172	1	0.269033	74	107
+run_health	no	A2-count	1	3	counted	6	295	1	0.281371	127	99
+run_health	no	A2-count	1	4	counted	6	367	1	0.300000	93	83
+run_health	no	A2-count	1	5	counted	6	420	1	0.350188	105	97
+run_health	no	A2-count	1	6	counted	6	480	1	0.453823	128	140
+run_health	no	A2-count	1	7	counted	6	583	1	0.505794	120	148
+run_health	no	A2-count	1	8	counted	5	704	0		143	
+run_health	no	A2-count	2	1	counted	5	105	1	0.137028	54	62
+run_health	no	A2-count	2	2	counted	6	189	2	0.430736	98	154
+run_health	no	A2-count	2	3	counted	6	236	1	0.268614	97	91
+run_health	no	A2-count	2	4	counted	5	300	1	0.315619	103	96
+run_health	no	A2-count	2	5	counted	5	379	1	0.449138	118	142
+run_health	no	A2-count	2	6	counted	3	483	1	0.372038	69	97
+run_health	no	A2-count	2	7	counted	4	498	1	0.438240	93	121
+run_health	no	A2-count	2	8	counted	3	546	0		100	
+run_health	yes	A3-saturation	1	1	counted	5	105	1	0.095937	48	28
+run_health	yes	A3-saturation	1	2	counted	3	125	1	0.120750	68	42
+run_health	yes	A3-saturation	1	3	counted	2	141	1	0.124136	53	42
+run_health	yes	A3-saturation	1	4	counted	0	141	0		24	
+run_health	yes	A3-saturation	2	1	counted	5	105	1	0.103519	42	29
+run_health	yes	A3-saturation	2	2	counted	1	135	1	0.102819	32	31
+run_health	yes	A3-saturation	2	3	counted	2	147	1	0.138733	61	43
+run_health	yes	A3-saturation	2	4	counted	1	174	1	0.137042	39	40
+run_health	yes	A3-saturation	2	5	counted	0	174	0		26	
+run_health	no	A3-saturation	1	1	counted	5	105	1	0.111397	59	52
+run_health	no	A3-saturation	1	2	counted	5	151	1	0.318593	82	135
+run_health	no	A3-saturation	1	3	counted	3	296	1	0.329010	85	121
+run_health	no	A3-saturation	1	4	counted	3	364	1	0.407828	120	135
+run_health	no	A3-saturation	1	5	counted	2	435	1	0.454753	77	143
+run_health	no	A3-saturation	1	6	counted	4	518	1	0.459552	70	133
+run_health	no	A3-saturation	1	7	counted	3	565	1	0.558759	92	178
+run_health	no	A3-saturation	1	8	counted	3	629	0		113	
+run_health	no	A3-saturation	2	1	counted	5	105	2	0.298446	64	132
+run_health	no	A3-saturation	2	2	counted	2	182	1	0.146886	103	54
+run_health	no	A3-saturation	2	3	counted	2	239	1	0.206463	86	73
+run_health	no	A3-saturation	2	4	counted	1	264	1	0.172498	68	56
+run_health	no	A3-saturation	2	5	counted	2	294	1	0.205598	71	54
+run_health	no	A3-saturation	2	6	counted	2	318	1	0.199273	100	47
+run_health	no	A3-saturation	2	7	counted	1	331	1	0.205311	61	51
+run_health	no	A3-saturation	2	8	counted	3	339	0		77	
+run_health	yes	A4-combined	1	1	counted	3	105	1	0.084627	44	23
+run_health	yes	A4-combined	1	2	counted	0	131	0		27	
+run_health	yes	A4-combined	2	1	counted	3	105	1	0.079804	43	21
+run_health	yes	A4-combined	2	2	counted	0	131	0		49	
+run_health	no	A4-combined	1	1	counted	3	105	1	0.089073	59	40
+run_health	no	A4-combined	1	2	counted	2	147	1	0.124991	53	44
+run_health	no	A4-combined	1	3	counted	2	177	1	0.161371	69	56
+run_health	no	A4-combined	1	4	counted	1	224	1	0.168803	64	53
+run_health	no	A4-combined	1	5	counted	1	249	1	0.234772	61	76
+run_health	no	A4-combined	1	6	counted	1	274	1	0.196479	44	62
+run_health	no	A4-combined	1	7	counted	1	291	1	0.239217	81	65
+run_health	no	A4-combined	1	8	counted	1	309	0		76	
+run_health	no	A4-combined	2	1	counted	3	105	1	0.089001	69	43
+run_health	no	A4-combined	2	2	counted	2	146	1	0.110184	55	36
+run_health	no	A4-combined	2	3	counted	1	164	1	0.122250	41	41
+run_health	no	A4-combined	2	4	counted	1	186	1	0.163784	46	58
+run_health	no	A4-combined	2	5	counted	2	200	1	0.278212	63	107
+run_health	no	A4-combined	2	6	counted	2	286	1	0.379406	75	135
+run_health	no	A4-combined	2	7	counted	3	369	1	0.397483	77	129
+run_health	no	A4-combined	2	8	counted	1	405	0		62	
+run_health	no	A0-baseline	1	1	pilot	5	105	1	0.112465	58	35
+run_health	no	A0-baseline	1	2	pilot	5	146	1	0.212331	65	76
+run_health	no	A0-baseline	1	3	pilot	6	192	1	0.368360	71	140
+run_health	no	A0-baseline	1	4	pilot_refused		280				
+run_health	no	A4-combined	1	1	pilot	4	105	1	0.110283	47	37
+run_health	no	A4-combined	1	2	pilot	1	152	1	0.119796	57	34
+run_health	no	A4-combined	1	3	pilot	1	167	1	0.142921	43	45
+run_health	no	A4-combined	1	4	pilot	2	189	0		92	
+run_health	no	A0-baseline	2	5	replaced_review	4					
+run_health	no	A2-count	1	4	replaced_review	5					
+run_health	no	A2-count	2	4	replaced_review	6					
+run_health	no	A3-saturation	1	4	replaced_review	2					
+run_health	no	A4-combined	2	6	replaced_review	2					

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wohin die Regeln eines KI-Agenten gehören: Skills wurden vor Routinehandlungen selten geöffnet</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 20mm 18mm 22mm 18mm; }
+  :root { --paper:#ffffff; --ink:#2d3142; --muted:#4f5d75; --soft:#5a6580; --accent:#bf4520; --rule:rgba(45,49,66,0.15); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, serif;
+         font-size: 10.5pt; line-height: 1.45; }
+  main { max-width: 172mm; margin: 0 auto; padding: 12mm 0; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 24pt; line-height: 1.12; margin: 0 0 4mm; letter-spacing: -0.01em; color: #4b2a7b; }
+  .sub { font-family: 'Geist', sans-serif; font-size: 9pt; color: var(--muted); margin-bottom: 6mm; line-height: 1.5; }
+  .sub b { color: var(--ink); font-weight: 600; }
+  .key { border-left: 3px solid #4b2a7b; padding: 1mm 0 1mm 4mm; margin: 0 0 6mm; font-size: 11pt; }
+  .key p { margin: 0 0 1.5mm; }
+  .key b { color: #4b2a7b; }
+  .abstract { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 3mm 0 3mm; margin-bottom: 6mm; }
+  .abstract h2 { margin-top: 0; }
+  .abstract p { margin: 0 0 2mm; text-align: justify; hyphens: auto; }
+  .kw { font-family: 'Geist', sans-serif; font-size: 8.5pt; color: var(--muted); }
+  h2 { font-family: 'Geist', sans-serif; font-size: 11.5pt; font-weight: 600; margin: 7mm 0 2mm; }
+  h3 { font-family: 'Geist', sans-serif; font-size: 10pt; font-weight: 600; margin: 4mm 0 1.5mm; }
+  p { margin: 0 0 2.5mm; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 3mm 5mm; padding-left: 4mm; }
+  li { margin-bottom: 1mm; }
+  code { font-family: 'Geist Mono', monospace; font-size: 8.5pt; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 1.5mm; font-family: 'Geist', sans-serif; font-size: 8.5pt; }
+  th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--ink); padding: 1.2mm 1.5mm; }
+  td { border-bottom: 1px solid var(--rule); padding: 1.1mm 1.5mm; vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .cap { font-family: 'Geist', sans-serif; font-size: 8.5pt; color: var(--muted); margin: 0 0 5mm; }
+  .cap b { color: var(--ink); }
+  figure { margin: 4mm 0 2mm; break-inside: avoid; }
+  figure svg { width: 100%; height: auto; display: block; }
+  table, .cap { break-inside: avoid; }
+  .refs { font-size: 9pt; padding-left: 9mm; list-style: none; counter-reset: ref; }
+  .refs li { counter-increment: ref; position: relative; }
+  .refs li::before { content: "[" counter(ref) "]"; position: absolute; left: -9mm; }
+  .refs li { margin-bottom: 1.2mm; }
+  h2, h3 { break-after: avoid; }
+</style>
+
+</head>
+<body>
+<main>
+<!-- source-sha256: b2b869ae804aa0e22077ddfb6afb58741592e22c9874eddc89e98750f3f8f86a -->
+<h1>Wohin die Regeln eines KI-Agenten gehören: Skills wurden vor Routinehandlungen selten geöffnet</h1>
+<div class="sub"><b>Sebastian Lang</b> (beauftragte die Studie) · <b>Claude Opus 5.5</b> (Anthropic; leitende Forschungssitzung) · <b>Claude Opus 5.5</b> und <b>Claude Sonnet 5.5</b> (Anthropic; unabhängige Bewerter-Subagenten) · <b>Claude Sonnet 5.5</b> (Anthropic; Literatur-Subagent) · <b>Claude Opus 5.5</b> und <b>Claude Fable 5.2</b> (Anthropic; die beiden Seiten einer strukturierten Debatte) · <b>Claude Fable 5.2</b> (Anthropic; Reviewer, Außenleser und Neuheitsprüfung) · <b>Claude Opus 5.6</b> (Anthropic; Audit der ersten Ausgabe und Korrekturen)<br>Forschungsbericht · Dezember 2026, korrigiert Januar 2027 · Studienordner <code>kontext-platzierung/</code></div>
+
+<div class="key">
+<p><b>Frage.</b> Ein KI-Coding-Agent, also ein KI-Programm, das selbstständig Programmierarbeit erledigt, bekommt Regeln aus einer Anweisungsdatei, die er immer liest, aus Skills, Zusatzanleitungen, die er nur öffnet, wenn er meint, sie zu brauchen, und aus kleinen Skripten, die automatisch laufen. Wie oft öffnet er den passenden Skill vor einer alltäglichen Handlung wie einem Commit, der Codeänderungen sichert?</p>
+<p><b>Antwort.</b> In einer ersten kleinen Auswertung der aufgezeichneten Arbeit eines Entwicklers mit einem solchen Agenten selten: vor 9 von 159 alltäglichen Handlungen (6 %), soweit wir das erkennen konnten. Ob er die Regeln einhielt, haben wir nicht geprüft. Wir testeten außerdem ein festes Verfahren aus fünf Fragen, das entscheidet, wohin eine Regel gehört. Es gab bei 89 % von 45 Regeln zweimal dieselbe Antwort, verfehlte aber sein eigenes Erfolgskriterium: Bei einer der fünf Fragen stimmten die beiden Antworten zu selten überein, und zwei Fragen kamen zu selten vor, um sie zu testen.</p>
+<p><b>Was folgt.</b> Die ungetestete Alternative ist eine Zeile mit der Regel in der Anweisungsdatei. Für Commits und das Anlegen von Aufgabenkarten auf einer gemeinsamen Aufgabentafel (141 der 159 Handlungen) nennt die heutige Datei die wichtigste Regel der Anleitung bereits selbst.</p>
+</div>
+<div class="abstract">
+<h2>Zusammenfassung</h2>
+<p>Ein KI-Coding-Agent, also ein KI-Programm, das selbstständig Programmierarbeit erledigt, bezieht seine ständigen Regeln aus drei Quellen. Anweisungsdateien sind Textdateien, die der Agent in jedem Zug vollständig liest. Skills sind Ordner mit Zusatzanleitungen. Der Agent sieht von jedem nur eine einzeilige Beschreibung und öffnet die ganze Anleitung erst, wenn er meint, dass eine Aufgabe sie braucht. Hooks sind Skripte, die bei festen Ereignissen laufen. Wir fanden keine öffentliche Studie, die im realen Einsatz misst, wie oft ein Skill geöffnet wird, wenn die Lage eintritt, für die er gedacht ist, oder ob Bewerter darin übereinstimmen, wohin eine Anweisung gehört. In einer Vorstudie haben wir 890 aufgezeichnete Sitzungen eines Entwicklers mit einem Agentenprogramm ausgewertet. Wir betrachteten alltägliche Handlungen (Routinehandlungen), die in vielen verschiedenen Aufgaben vorkommen, etwa einen Commit, mit dem Codeänderungen gesichert werden. Der passende Skill wurde vor 9 von 159 solchen Handlungen geöffnet (6 %). Auch wo eine Regel der Anweisungsdatei für alle Projekte den Skill nennt, war die Quote niedrig (Commits: 2 von 76). Diese Regel galt in jeder Sitzung, ihre Wirkung ist also ungetestet. Ein Hersteller berichtet für angeforderte Aufgaben das Gegenteil: Mit einer ausdrücklichen Anweisung rief sein Agent den Skill in mindestens 95 % der Testfälle auf. Für Commits und das Anlegen von Tickets, also Aufgabenkarten auf einer gemeinsamen Aufgabentafel (141 der 159 Handlungen), nennt die Anweisungsdatei in ihrem heutigen Stand die Hauptregel selbst. Ob der Agent die Regeln befolgte oder seine Arbeit darunter litt, haben wir nicht gemessen. Außerdem haben wir ein Verfahren aus fünf Fragen gebaut, das jeder Anweisung ihren Ort zuweisen soll. Zwei KI-Modelle bewerteten unabhängig voneinander eine neue Stichprobe von 45 realen Anweisungen. Sie wiesen 89 % davon denselben Ort zu (zufallskorrigiertes Cohens κ 0,83, und 0,82, wenn den Modellen die Datei der Anweisung nicht genannt wurde, obwohl die globale Datei in ihrem Kontext stand). Die meisten dieser Zuordnungen entschied eine einzige Frage. Das Erfolgskriterium (die Entscheidungsregel aus Abschnitt 4.5), das nach zwei Entwicklungsrunden festgelegt wurde, ist nicht erfüllt. Bei einer Frage lag die Übereinstimmung unter ihrer Schwelle, und zwei Fragen kamen zu selten vor, um sie zu testen.</p>
+<p class="kw">Schlagwörter: Context Engineering, AGENTS.md, CLAUDE.md, Agent-Skills, Hooks, Progressive Disclosure, Übereinstimmung zwischen Bewertern</p>
+</div>
+
+<h2>1 Einleitung</h2>
+<p>Coding-Agenten lesen ständige Anweisungen an drei Arten von Orten. Anweisungsdateien (<code>AGENTS.md</code>, <code>CLAUDE.md</code>) werden in jedem Zug vollständig geladen. Skills sind Ordner, deren einzeilige Beschreibung immer sichtbar ist. Ihr Inhalt wird erst geladen, wenn der Agent entscheidet, dass die Aufgabe ihn braucht. Das nennt man Progressive Disclosure [1]. Hooks sind Skripte, die die Harness, also das Programm, das das Modell ausführt, bei festen Ereignissen startet. Der Besitzer des hier untersuchten Setups wollte eine eindeutige Regel dafür, welcher Satz wohin gehört und welche Teile maschinenspezifisch sind. Er formulierte sechs Positionen (Abschnitt 6.1). Außerdem fragte er, ob ein einziger Context-Engineering-Skill das Wissen für eine Prüfung fassen kann und wie sich ein solches System laufend verbessert.</p>
+<p>Dieser Bericht stellt zwei Fragen. Erstens: Wie oft öffnet der Agent den passenden Skill vor einer alltäglichen Handlung, die der Skill abdeckt? Zweitens: Kann ein festes Verfahren entscheiden, wohin jede Regel gehört?</p>
+
+<h3>Bisherige Arbeiten und Beitrag</h3>
+<p>Suchen: Am 2026-12-03 führte ein Literatur-Subagent vier Websuchen aus (wörtlich in Anhang H) und las die Herstellerdokumentation [1]–[5].</p>
+<p>Die Hersteller empfehlen, Fakten und Regeln, die in jeder Sitzung gebraucht werden, in die Anweisungsdatei zu schreiben. Diese soll unter 200 Zeilen bleiben. Abläufe gehören in Skills, und Regeln, die immer gelten müssen, in Hooks oder Berechtigungsregeln [2]–[4]. Codex hört bei 32 KiB auf, Anweisungsdateien zu lesen [5].</p>
+<p>Anweisungsdateien, die ein Modell geschrieben hatte, erhöhten die Kosten, ohne den Aufgabenerfolg zu steigern [6]. In einer anderen Studie verkürzten Anweisungsdateien die Laufzeit [7]. Ein Hersteller-Blog berichtet, dass ein Skill in 56 % seiner Evaluationsfälle nie aufgerufen wurde. Eine ausdrückliche Anweisung, den Skill zu nutzen, hob diese Aufrufquote auf „95%+“. Die Erfolgsquote lag bei 53 % ohne Doku, ebenfalls bei 53 % mit dem Skill, bei 79 % mit der Anweisung und bei 100 % mit einem Doku-Index direkt in der Datei. Eine Fallzahl nennt der Blog nicht [8]. Ein Registered Report plant, an synthetischen Aufgaben zu messen, wie oft Skills aufgerufen werden; kontextuelle Anweisungen sind dabei ein geprüfter Faktor [9]. Ein Benchmark zeigt, dass kuratierte Skills die Erfolgsquoten erhöhen [10]. Wir fanden keine Studie, die misst, wie oft ein Skill geladen wird, wenn sein Auslöser in realen Sitzungen eintritt. Ebenso fanden wir keine, die prüft, ob Bewerter übereinstimmen, wenn sie reale Anweisungssätze diesen Orten zuordnen.</p>
+<p>Beitrag: Wir haben in realen Sitzungen gemessen, ob Skills vor Routinehandlungen geladen werden. Außerdem legen wir ein Platzierungsverfahren vor, dessen Übereinstimmung an 45 neuen realen Einheiten gemessen wurde, und prüfen ein Setup daran.</p>
+
+<h2>2 Umgebung</h2>
+<p>Das Setup eines Entwicklers betreibt drei Harnesses auf einem Linux-Rechner: Claude Code, Codex und Pi. Seine globale Anweisungsdatei hat 93 Zeilen (16,5 KB) und 70 nummerierte Regeln. Diese Regeln nennen zehn Skills, zum Beispiel <code>git-workflow</code> für Commits. Dazu kommen zehn Projekt-Anweisungsdateien, 32 globale Skills und vier Hooks beim Sitzungsstart. Auf einem Ticket-Board legen Sitzungen Arbeitspakete an und übernehmen sie. Eine Begleitstudie untersucht, wie sich die Anweisungen des Setups mit der Zeit verbessern [11]. Anhang H beschreibt das Setup vollständig.</p>
+
+<h2>3 Die Platzierungsrichtlinie</h2>
+<figure><svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig1-procedure-title fig1-procedure-desc"><title id="fig1-procedure-title">Platzierungsverfahren für eine Anweisungseinheit</title><desc id="fig1-procedure-desc">Fünf geordnete Fragen P1 bis P5 weisen eine Einheit OTHER, NONE, HOOK, AGENTS.md oder SKILL zu; eine eigene Schichtprüfung L markiert sie als MACHINE oder PORTABLE.</desc><defs><marker id="fig1-procedure-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,1 9,5 0,9" fill="#4f5d75"/></marker></defs><rect width="800" height="600" fill="#f5f5f5"/><line x1="496" y1="56" x2="544" y2="56" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><line x1="72" y1="88" x2="72" y2="116" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="84" y="96" width="28" height="18" fill="#f5f5f5"/><text x="86" y="110" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">NEIN</text><rect x="512" y="30" width="36" height="18" fill="#f5f5f5"/><text x="514" y="44" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">JA</text><line x1="496" y1="152" x2="544" y2="152" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><line x1="72" y1="184" x2="72" y2="212" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="84" y="192" width="28" height="18" fill="#f5f5f5"/><text x="86" y="206" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">NEIN</text><rect x="512" y="126" width="36" height="18" fill="#f5f5f5"/><text x="514" y="140" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">JA</text><line x1="496" y1="248" x2="544" y2="248" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><line x1="72" y1="280" x2="72" y2="308" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="84" y="288" width="28" height="18" fill="#f5f5f5"/><text x="86" y="302" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">NEIN</text><rect x="512" y="222" width="36" height="18" fill="#f5f5f5"/><text x="514" y="236" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">JA</text><line x1="496" y1="344" x2="544" y2="344" stroke="#bf4520" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><line x1="72" y1="376" x2="72" y2="404" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="84" y="384" width="28" height="18" fill="#f5f5f5"/><text x="86" y="398" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">NEIN</text><rect x="512" y="318" width="36" height="18" fill="#f5f5f5"/><text x="514" y="332" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">JA</text><line x1="496" y1="440" x2="544" y2="440" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#fig1-procedure-arrow)"/><rect x="24" y="24" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="51" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P1</tspan>  Nur Produkt, Entscheidung oder Geschichte?</text><text x="38" y="73" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">keine Pflicht, kein Schritt, kein Ort</text><rect x="548" y="24" width="228" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><text x="562" y="51" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start">OTHER</text><text x="562" y="73" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">Doku, ADR, Ticket</text><rect x="24" y="120" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="147" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P2</tspan>  Liest der Agent es bei der Aufgabe ohnehin?</text><text x="38" y="169" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">Code, Konfiguration, --help, geöffnete README</text><rect x="548" y="120" width="228" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><text x="562" y="147" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start">NONE</text><text x="562" y="169" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">löschen</text><rect x="24" y="216" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="243" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P3</tspan>  Entscheidet ein Skript jeden Teil, ohne Urteil?</text><text x="38" y="265" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">aus Eingabe des Werkzeugaufrufs oder Repo-Zustand</text><rect x="548" y="216" width="228" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><text x="562" y="243" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start">HOOK</text><text x="562" y="265" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">Hook oder Berechtigung</text><rect x="24" y="312" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="339" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P4</tspan>  Ständiger Auslöser oder gemeinsame Ortsangabe?</text><text x="38" y="361" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">jeder Zug oder eine Handlung in vielen Aufgaben</text><rect x="548" y="312" width="228" height="64" rx="6" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="562" y="339" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#bf4520" text-anchor="start">AGENTS.md</text><text x="562" y="361" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">REPO oder GLOBAL</text><rect x="24" y="408" width="472" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="38" y="435" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">P5</tspan>  Aufgabenauslöser, genannt in der Anfrage des Nutzers</text><text x="38" y="457" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">sonst</text><rect x="548" y="408" width="228" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><text x="562" y="435" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start">SKILL</text><text x="562" y="457" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">Skill der Aufgabe</text><rect x="24" y="512" width="752" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-dasharray="5,4"/><text x="38" y="539" font-family="Geist, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#2d3142" text-anchor="start"><tspan font-family="'Geist Mono', ui-monospace, monospace" fill="#4f5d75">L</tspan>  Dann für jede Einheit: absoluter oder Home-Pfad, Host, IP, Name einer Person?</text><text x="38" y="561" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">ja: MACHINE, nur lokale Schicht, nie in einem Repository mit Remote · nein: PORTABLE</text></svg><figcaption>Abbildung 1. Das Platzierungsverfahren v3 in der bewerteten Fassung. Jede Einheit wird der Reihe nach an den Fragen geprüft, bis eine zutrifft. Danach folgt für jede Einheit die Schichtprüfung L. Hervorgehoben ist die Anweisungsdatei. Dort legt v3 jede ständige Pflicht als Text ab, den zusätzlich ein Hook einspeisen kann.</figcaption></figure>
+<p>Das Verfahren stellt fünf Fragen der Reihe nach, und die erste, die zutrifft, bestimmt den Ort:</p>
+<ul>
+<li>P1: keine Anweisung → anderswo;</li>
+<li>P2: ableitbar → löschen;</li>
+<li>P3: per Skript prüfbar → Hook;</li>
+<li>P4: ständiger Auslöser → Anweisungsdatei;</li>
+<li>P5: Aufgabenauslöser → Skill.</li>
+</ul>
+<p>Einen <b>Aufgabenauslöser</b> kann man allein an der Anfrage des Nutzers ablesen („prüf das“). Ein <b>ständiger Auslöser</b> ist jeder Zug oder eine Handlung, die in vielen Aufgaben vorkommt (Commit, Ticket anlegen). Die Schichtprüfung L entscheidet, ob eine Einheit maschinenspezifisch ist. Sie markiert eine Einheit als MACHINE, wenn diese einen absoluten oder Home-Pfad, einen Hostnamen, eine IP-Adresse oder einen Port, den Namen einer Person oder eine datierte Entscheidung einer namentlich genannten Person enthält. Solcher Inhalt wird nie in ein Repository mit Remote committet. Anhang A gibt den bewerteten Text wieder. Anhang E geht das Verfahren durch und nennt fünf unbewertete Vorschläge.</p>
+<p>Beispiele aus der Teststichprobe, sinngemäß wiedergegeben. Eine Regel der globalen Datei besagt, dass der Agent umkehrbare Entscheidungen selbst trifft. Sie gilt für jede Antwort, und beide Bewerter beließen sie in der globalen Datei (P4). Eine Regel im Gedächtnis-Skill verlangt, vor dem Abschluss die Schreibregeln des Speichers anzuwenden. Sie gilt am Ende jeder Aufgabe, und beide Bewerter verschoben sie in die globale Datei (P4). Eine Regel im Skill zum Schreiben von Skills lagert lange Beispiele in Referenzdateien aus. Sie gilt nur, wenn ein Skill geschrieben wird, und beide Bewerter beließen sie im Skill (P5). Uneinig waren die Bewerter bei der Präambel der globalen Datei. Einer ließ sie stehen (P4), der andere löschte sie als ableitbar (P2).</p>
+<p>Die bewertete Fassung v3 hat einen Mangel. Ihre Begründung unter P4 nennt frühere Zählungen dieser Studie. Die Bewerter sahen also ein veraltetes Argument, das auf den eigenen Daten dieser Studie beruht (Anhang A).</p>
+
+<h2>4 Methode</h2>
+<h3>4.1 Laden von Skills</h3>
+<p>Ein Skript las jedes Protokoll einer Claude-Code-Hauptsitzung vom 2026-11-01 bis zu einem Stichzeitpunkt am 2026-12-03 um 01:35:54 MEZ [12]. Von diesen 1.387 Sitzungen waren 909 interaktiv, das heißt, eine Person oder eine Sitzung, die eine Aufgabe übergibt, hat sie gestartet. Ein Audit fand danach Zählfehler, deshalb haben wir im Januar 2027 neu gezählt. Zu diesem Zeitpunkt gab es noch 890 der interaktiven Protokolle. Nur auf ihnen beruht das Hauptergebnis.</p>
+<p>Ein Arm ist eine Gruppe von Fällen, die auf dieselbe Weise gemessen werden, und jeder Arm hat seinen eigenen Auslöser. Ein Skill gilt als geladen, wenn die Sitzung ihn aufgerufen, seine <code>SKILL.md</code> ausgegeben oder ihn per Slash-Befehl gestartet hat, und zwar in einer Nachricht vor dem Auslöser. Der Routine-Arm erfasst in jeder Sitzung das erste echte Vorkommen von vier Handlungen und prüft, ob der passende Skill davor geladen wurde:</p>
+<ul>
+<li>ein Commit (Git-Skill);</li>
+<li>das Anlegen oder Übernehmen eines Tickets (Ticket-Board-Skill);</li>
+<li>das Bearbeiten einer Skill-Datei (Skill zum Schreiben von Skills);</li>
+<li>das Bearbeiten einer Anweisungsdatei (Context-Engineering-Skill).</li>
+</ul>
+<p>Ein Befehl, der nur die Hilfe aufruft oder bloß zitiert wird, zählt nicht als Handlung. Eine Sitzung zählt einmal je Handlungsart. Eine Handlung, die eine fortgesetzte oder kopierte Sitzung wiederholt, zählt einmal. Die Sitzung, die diese Studie durchführte, bleibt außen vor. Zwei weitere Arme lassen sich mit dem Routine-Arm nicht vergleichen: ein Arm mit Review-Anfragen und ein Arm, den das eigene Skript des Skills auslöst. Anhang D.2 berichtet sie. Das 95-%-Intervall der gepoolten Quote entsteht, indem ganze Sitzungen wiederholt neu gezogen werden. Die übrigen Intervalle sind Wilson-Intervalle [13]. Anhang C gibt die vollständigen Definitionen.</p>
+
+<h3>4.2 Kosten je Ort</h3>
+<p>Ein zweites Skript misst Größen und schätzt Tokens als Bytes/4. Es zählt außerdem Skills, die andere Skills nennen, maschinenspezifische Zeilen und Git-Remotes (Anhang C.2).</p>
+
+<h3>4.3 Entscheidbarkeit des Verfahrens</h3>
+<p>Eine Einheit ist in der Stichprobe ein Listenpunkt oder Absatz mit 40 bis 700 Zeichen aus einer Anweisungsdatei oder einem Skill-Inhalt. Wir zogen drei disjunkte Stichproben mit je 45 Einheiten: <i>dev</i>, <i>holdout</i> und <i>test3</i>. Für jede Stichprobe ordneten zwei neue Subagenten jede Einheit zu, einer mit Claude Opus 5.5, der andere mit Claude Sonnet 5.5. Keiner sah die Bewertungen des anderen. Jeder gab einen Ort, eine Schicht und die entscheidende Frage an (Abschnitt 3).</p>
+<p>Richtlinie v1 kam auf dev zum Einsatz, v2 auf holdout und v3 auf test3. Jede Überarbeitung ging nur auf die Uneinigkeiten der vorigen Runde ein. Auf test3 erhielt ein zweites Bewerterpaar nur den Text, ohne die Datei der Einheit. Die Harness lud die globale Datei trotzdem in ihren Kontext, die Herkunft war also nicht völlig verdeckt. Wir berichten die Rohübereinstimmung, Cohens κ [14] und die Übereinstimmung je Frage. Übereinstimmung zeigt Konsistenz, nicht Richtigkeit.</p>
+
+<h3>4.4 Debatte</h3>
+<p>Eine strukturierte Debatte prüfte einen Entwurf der Richtlinie [15]. Claude Opus 5.5 vertrat den Entwurf, Claude Fable 5.2 argumentierte dagegen. Runde 0 lief blind. In Runde 1 kannten beide Seiten unsere Daten.</p>
+
+<h3>4.5 Entscheidungsregel</h3>
+<p>Das Ziel war, dass ein zweiter Agent jede Regel auf einen konkreten Satz anwenden kann, ohne den Nutzer zu fragen. Die numerische Regel schrieben wir nach dev und holdout, als die Bewerter von test3 bereits liefen. Sie wurde 31 Sekunden nach deren Start und 22 Sekunden vor ihren Label-Dateien committet, was nur private Aufzeichnungen belegen können [12]. Für test3 verlangte die Regel:</p>
+<ul>
+<li>Übereinstimmung beim Ort ≥ 0,85 und κ ≥ 0,75;</li>
+<li>Übereinstimmung bei der Schicht ≥ 0,9;</li>
+<li>Übereinstimmung ≥ 2/3 für jede Frage P1–P5, gerechnet über die Einheiten, bei denen ein Bewerter diese Frage als entscheidend nannte.</li>
+</ul>
+<p>Wurde eine Frage bei weniger als drei Einheiten genannt, gilt sie als „nicht gemessen“ (Anhang B).</p>
+
+<h3>4.6 Validität der Messung</h3>
+<p>Die Lade-Arme haben keine Kontrolle. Die Regel, die den Skill nennt, galt in jeder Sitzung, deshalb lässt sich ihre Wirkung nicht schätzen. Die Arme unterscheiden sich zudem in mehr als einem Merkmal (Anhang G). Der Übereinstimmungstest vergleicht zwei Bewerter desselben Herstellers an denselben Einheiten, und die Bedingung nur mit Text ändert Kontext und Bewerter zugleich. Bei 45 Einheiten reicht das Intervall der Übereinstimmung beim Ort unter die Schwelle von 0,85, und P1 und P3 wurden zu selten genannt, um sie zu beurteilen. Vor den Läufen wurde keine Fallzahl geschätzt, daher ist dies eine Vorstudie.</p>
+
+<h3>4.7 Abweichungen vom Plan</h3>
+<p>Die Stichprobe test3, die Bedingung nur mit Text, der Arm mit Review-Anfragen und dessen Handprüfung kamen später hinzu. Das Hauptergebnis beruht auf interaktiven Sitzungen. Das Ladeskript wurde nach dem ersten Review und erneut nach dem Audit geändert. Anhang C.5 nennt jede Änderung mit beiden Ergebnissen.</p>
+
+<h2>5 Ergebnisse</h2>
+<h3>5.1 Was jeder Ort kostet</h3>
+<p>Der Kontext jedes Zugs enthält die globale Datei (etwa 4.100 Tokens) und die 32 Skill-Beschreibungen (etwa 3.700). Im größten Projekt kommt dessen Projektdatei hinzu, zusammen etwa 11.400 Tokens. Die globale Datei und die größte Projektdatei umfassen zusammen 30,7 KB, das sind 94 % der Codex-Grenze von 32 KiB [5] (Anhang D.1).</p>
+
+<h3>5.2 Skills wurden vor Routinehandlungen selten geladen</h3>
+<figure><svg viewBox="0 0 800 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig2-loading-title fig2-loading-desc"><title id="fig2-loading-title">Laden von Skills vor Routinehandlungen</title><desc id="fig2-loading-desc">Anteil der interaktiven Sitzungen, in denen der zuständige Skill vor der ersten Routinehandlung jeder Art geladen wurde; die Review- und Skript-Arme stehen in Anhang D.2.</desc><defs><marker id="fig2-loading-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,1 9,5 0,9" fill="#4f5d75"/></marker></defs><rect width="800" height="282" fill="#f5f5f5"/><line x1="700.0" y1="24" x2="700.0" y2="222" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="592.0" y1="24" x2="592.0" y2="222" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="484.0" y1="24" x2="484.0" y2="222" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="376.0" y1="24" x2="376.0" y2="222" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="268.0" y1="24" x2="268.0" y2="222" stroke="#2d3142" stroke-opacity="0.25" stroke-width="1"/><text x="24" y="38" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#bf4520" text-anchor="start">Routinehandlung in vielen Aufgaben · vor der Handlung geladen</text><text x="268.0" y="242" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">0 %</text><text x="376.0" y="242" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">25 %</text><text x="484.0" y="242" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">50 %</text><text x="592.0" y="242" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">75 %</text><text x="700.0" y="242" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">100 %</text><text x="484.0" y="264" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">ANTEIL INTERAKTIVER SITZUNGEN MIT GELADENEM SKILL</text><text x="256" y="68" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Commit</text><rect x="268" y="54" width="11.4" height="20" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="287.36842105263156" y="69" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">2/76</text><text x="256" y="108" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Ticket anlegen oder übernehmen</text><rect x="268" y="94" width="33.2" height="20" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="309.2307692307692" y="109" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">5/65</text><text x="256" y="148" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Skill-Datei bearbeiten</text><rect x="268" y="134" width="48.0" height="20" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="324.0" y="149" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">1/9</text><text x="256" y="188" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Anweisungsdatei bearbeiten</text><rect x="268" y="174" width="48.0" height="20" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><text x="324.0" y="189" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">1/9</text></svg><figcaption>Abbildung 2. Skills wurden vor 9 von 159 Routinehandlungen geladen (6 %). Jede Zeile zeigt für eine Handlungsart den Anteil interaktiver Sitzungen, in denen der passende Skill vor der ersten solchen Handlung geladen war. Eine Sitzung kann in mehreren Zeilen vorkommen. Die Beschriftungen geben die Fälle mit geladenem Skill über allen Fällen an.</figcaption></figure>
+<p>Über alle interaktiven Sitzungen gepoolt, wurde der Skill vor 9 von 159 Routinehandlungen geladen (5,7 %, Intervall 2–10 %). Er wurde vor 2 von 76 Commits, 5 von 65 Ticket-Handlungen, 1 von 9 Bearbeitungen von Skill-Dateien und 1 von 9 Bearbeitungen von Anweisungsdateien geladen. Commits und Tickets machen 141 der 159 Handlungen aus und bestimmen daher die gepoolte Quote. Die beiden Arten von Dateibearbeitungen sind für eine Quote zu selten. Die beiden Skills, die eine Regel der globalen Datei nennt (Commit, Ticket), wurden vor 7 von 141 Handlungen geladen, die übrigen vor 2 von 18. Es handelt sich um verschiedene Skills und Handlungen. Der Vergleich prüft also nicht, ob es eine Rolle spielt, dass die Datei den Skill nennt. Anhang D.2 ergänzt einen Hook, der bei Commits beobachtet wurde.</p>
+
+<h3>5.3 Übereinstimmung beim Verfahren</h3>
+<figure><svg viewBox="0 0 800 526" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig3-agreement-title fig3-agreement-desc"><title id="fig3-agreement-title">Übereinstimmung der Bewerter beim Platzierungsverfahren</title><desc id="fig3-agreement-desc">Übereinstimmung beim Ort zwischen zwei Modell-Bewertern je Stichprobe, gegen die Schwelle von 0,85, und Übereinstimmung je entscheidender Frage auf test3, gegen die Schwelle von 2/3.</desc><defs><marker id="fig3-agreement-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,1 9,5 0,9" fill="#4f5d75"/></marker></defs><rect width="800" height="526" fill="#f5f5f5"/><line x1="700.0" y1="24" x2="700.0" y2="466" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="600.0" y1="24" x2="600.0" y2="466" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="500.0" y1="24" x2="500.0" y2="466" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="400.0" y1="24" x2="400.0" y2="466" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="300.0" y1="24" x2="300.0" y2="466" stroke="#2d3142" stroke-opacity="0.25" stroke-width="1"/><text x="24" y="38" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="start">Übereinstimmung beim Ort je Stichprobe (Richtlinienversion)</text><text x="24" y="212" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="start">Übereinstimmung je entscheidender Frage auf test3</text><text x="300.0" y="486" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">0 %</text><text x="400.0" y="486" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">25 %</text><text x="500.0" y="486" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">50 %</text><text x="600.0" y="486" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">75 %</text><text x="700.0" y="486" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">100 %</text><line x1="640.0" y1="112" x2="640.0" y2="186" stroke="#bf4520" stroke-width="1.4" stroke-dasharray="5,3"/><text x="644.0" y="200" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="600" fill="#bf4520" text-anchor="start">Soll 0,85, test3</text><line x1="566.7" y1="218" x2="566.7" y2="424" stroke="#bf4520" stroke-width="1.4" stroke-dasharray="5,3"/><text x="570.6666666666666" y="214" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="600" fill="#bf4520" text-anchor="start">Soll 2/3</text><text x="500.0" y="508" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">ANTEIL DER EINHEITEN MIT GLEICHEM ORT BEI BEIDEN BEWERTERN</text><text x="288" y="65" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">dev (v1)</text><rect x="300" y="52" width="302.2" height="18" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><rect x="606.2" y="53" width="48" height="17" fill="#f5f5f5"/><text x="610.2222222222222" y="66" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">34/45</text><text x="288" y="99" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">holdout (v2)</text><rect x="300" y="86" width="346.7" height="18" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><rect x="650.7" y="87" width="48" height="17" fill="#f5f5f5"/><text x="654.6666666666667" y="100" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">39/45</text><text x="288" y="133" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">test3, Datei gezeigt (v3)</text><rect x="300" y="120" width="355.6" height="18" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><rect x="659.6" y="121" width="48" height="17" fill="#f5f5f5"/><text x="663.5555555555555" y="134" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">40/45</text><text x="288" y="167" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">test3, nur Text (v3)</text><rect x="300" y="154" width="355.6" height="18" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><rect x="659.6" y="155" width="48" height="17" fill="#f5f5f5"/><text x="663.5555555555555" y="168" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">40/45</text><text x="288" y="239" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">P4 ständiger Auslöser, Datei gezeigt</text><rect x="300" y="226" width="335.5" height="18" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><rect x="639.5" y="227" width="48" height="17" fill="#f5f5f5"/><text x="643.483870967742" y="240" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">26/31</text><text x="288" y="273" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">P4 ständiger Auslöser, nur Text</text><rect x="300" y="260" width="346.7" height="18" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><rect x="650.7" y="261" width="48" height="17" fill="#f5f5f5"/><text x="654.6666666666667" y="274" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">26/30</text><text x="288" y="307" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">P5 Aufgabenauslöser, Datei gezeigt</text><rect x="300" y="294" width="342.9" height="18" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><rect x="646.9" y="295" width="48" height="17" fill="#f5f5f5"/><text x="650.8571428571429" y="308" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">12/14</text><text x="288" y="341" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">P5 Aufgabenauslöser, nur Text</text><rect x="300" y="328" width="371.4" height="18" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><rect x="675.4" y="329" width="48" height="17" fill="#f5f5f5"/><text x="679.4285714285714" y="342" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">13/14</text><text x="288" y="375" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">P2 ableitbar, Datei gezeigt</text><rect x="300" y="362" width="200.0" height="18" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><rect x="504.0" y="363" width="32" height="17" fill="#f5f5f5"/><text x="508.0" y="376" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">2/4</text><text x="288" y="409" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">P2 ableitbar, nur Text</text><rect x="300" y="396" width="100.0" height="18" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><rect x="404.0" y="397" width="32" height="17" fill="#f5f5f5"/><text x="408.0" y="410" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">1/4</text><text x="288" y="443" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#4f5d75" text-anchor="end">P1, P3 (beide Bedingungen)</text><text x="308" y="443" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="start">nicht gemessen: höchstens 1 Einheit entscheidend</text></svg><figcaption>Abbildung 3. Die Bewerter stimmten in beiden Bedingungen bei 40 von 45 Einheiten von test3 überein und lagen damit über der Schwelle von 0,85. Bei der Frage P2 („ableitbar“) blieb die Übereinstimmung unter ihrer Schwelle von 2/3.</figcaption></figure>
+<p>Auf test3 stimmten die Bewerter bei 89 % der Einheiten im Ort überein (κ 0,83 mit gezeigter Datei, 0,82 nur mit Text) und bei 100 % in der Schicht. Bei den beiden Auslöserfragen erreicht die Übereinstimmung die Schwelle von 2/3. Bei P4 „ständiger Auslöser → Anweisungsdatei“ lag sie bei 26 von 31 und 26 von 30. Bei P5 „Aufgabenauslöser → Skill“ lag sie bei 12 von 14 und 13 von 14. Die Bewerter nannten P4 bei 31 von 45 Einheiten als entscheidend, die 89 % beruhen also überwiegend auf dieser Frage. Zudem markierten die Bewerter 42–60 % der Einheiten von test3 als unsicher.</p>
+<p>Bei P2 „ableitbar → löschen“ blieb die Übereinstimmung unter der Schwelle (2 von 4; 1 von 4). P1 und P3 wurden nicht gemessen. Die Entscheidungsregel aus Abschnitt 4.5 ist daher nicht erfüllt, obwohl die Schwellen für Ort und Schicht erreicht sind. Die Übereinstimmung bei der Schicht zeigt, dass die Bewerter dieselbe Liste von Zeichenfolgen anwenden, nicht aber, dass die Liste stimmt. In allen vier Bewertungen wurden zwei Einheiten als MACHINE markiert, die ein geteiltes Repository braucht (Anhang D.3).</p>
+
+<h3>5.4 Wie das aktuelle Setup im Vergleich zum Verfahren abschneidet</h3>
+<figure><svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig4-audit-title fig4-audit-desc"><title id="fig4-audit-title">Aktuelles Setup im Vergleich zum Verfahren</title><desc id="fig4-audit-desc">Anteil der übereinstimmenden Einheiten, die das Verfahren einem anderen Ort zuweist, der Skills, die andere Skills nennen oder maschinenspezifische Zeilen enthalten, und der Bearbeitungen von Anweisungsdateien, denen der Context-Engineering-Skill vorausging.</desc><defs><marker id="fig4-audit-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><polygon points="0,1 9,5 0,9" fill="#4f5d75"/></marker></defs><rect width="800" height="360" fill="#f5f5f5"/><line x1="700.0" y1="24" x2="700.0" y2="300" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="600.0" y1="24" x2="600.0" y2="300" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="500.0" y1="24" x2="500.0" y2="300" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="400.0" y1="24" x2="400.0" y2="300" stroke="#2d3142" stroke-opacity="0.08" stroke-width="0.8"/><line x1="300.0" y1="24" x2="300.0" y2="300" stroke="#2d3142" stroke-opacity="0.25" stroke-width="1"/><text x="24" y="38" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="start">Anweisungseinheiten (test3, beide Bewerter einig, Datei gezeigt)</text><text x="24" y="110" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="start">Skills und Anweisungsdateien (Bestand; Kandidatenzeilen)</text><text x="24" y="250" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="start">Laden des Context-Engineering-Skills</text><text x="300.0" y="320" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">0 %</text><text x="400.0" y="320" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">25 %</text><text x="500.0" y="320" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">50 %</text><text x="600.0" y="320" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">75 %</text><text x="700.0" y="320" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="400" fill="#4f5d75" text-anchor="middle">100 %</text><text x="500.0" y="342" font-family="'Geist Mono', ui-monospace, monospace" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">ANTEIL DER EINHEITEN, SKILLS, DATEIEN ODER BEARBEITUNGEN</text><text x="288" y="65" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Einheiten mit anderem Ort</text><rect x="300" y="52" width="120.0" height="18" fill="#fbeee9" stroke="#bf4520" stroke-width="1"/><rect x="424.0" y="53" width="48" height="17" fill="#f5f5f5"/><text x="428.0" y="66" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#bf4520" text-anchor="start">12/40</text><text x="288" y="137" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Skills, die andere Skills nennen</text><rect x="300" y="124" width="150.0" height="18" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><rect x="454.0" y="125" width="48" height="17" fill="#f5f5f5"/><text x="458.0" y="138" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">12/32</text><text x="288" y="171" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Geteilte Skills, Maschinenzeilen</text><rect x="300" y="158" width="232.3" height="18" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><rect x="536.3" y="159" width="48" height="17" fill="#f5f5f5"/><text x="540.258064516129" y="172" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">18/31</text><text x="288" y="205" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Geteilte Projektdateien, Maschinenzeilen</text><rect x="300" y="192" width="150.0" height="18" fill="#e6e8ee" stroke="#2d3142" stroke-width="1"/><rect x="454.0" y="193" width="32" height="17" fill="#f5f5f5"/><text x="458.0" y="206" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#2d3142" text-anchor="start">3/8</text><text x="288" y="277" font-family="Geist, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#2d3142" text-anchor="end">Geladen vor Anweisungsdatei-Edit</text><rect x="300" y="264" width="44.4" height="18" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/><rect x="348.4" y="265" width="32" height="17" fill="#f5f5f5"/><text x="352.44444444444446" y="278" font-family="'Geist Mono', ui-monospace, monospace" font-size="13" font-weight="500" fill="#4f5d75" text-anchor="start">1/9</text></svg><figcaption>Abbildung 4. Das Verfahren weist 30 % der übereinstimmend bewerteten Einheiten einem anderen Ort zu, und das Setup weicht an vielen Stellen davon ab. Die Zahlen stehen jeweils über ihrer Basis, und die Anhänge D.4 und F.2 definieren jede Basis.</figcaption></figure>
+<p>Die Stichprobe test3 enthält 15 Einheiten je Quellenart und ist nicht nach dem Bestand gewichtet. Mit gezeigter Datei stimmten beide Bewerter beim Ort von 40 Einheiten überein. Von diesen weist v3 12 (30 %) einem anderen Ort zu: 6 Skill-Einheiten einer Anweisungsdatei, 4 Einheiten aus Projektdateien einem Skill, und 2 sollen gelöscht werden. Nur mit Text stimmten die Bewerter ebenfalls bei 40 Einheiten überein, und v3 weist 16 davon (40 %) einem anderen Ort zu. Das Verfahren hat seine eigene Entscheidungsregel nicht erfüllt, daher sind diese Änderungen nur Kandidaten.</p>
+<p>Laut Bestandsaufnahme nennen 12 von 32 Skills einen anderen Skill, mit insgesamt 21 Verweisen. Von den 32 Skills liegen 31 in einem Repository mit Remote, und 18 davon haben maschinenspezifische Zeilen in <code>SKILL.md</code>. Diese Zeilen sind Kandidaten, keine bestätigten Verstöße (Anhang D.4).</p>
+
+<h3>5.5 Was die Debatte klärte</h3>
+<p>In der unveröffentlichten Debatte [15] akzeptierten beide Seiten die Fragen von v2 und die Schichtprüfung. Vier Skills haben ständige Auslöser: Commit, Ticket, Gedächtnis und parallele Arbeit. Zusammen umfassen sie 38,7 KB. Würde man sie vollständig in die globale Datei verschieben, wäre diese 3,3-mal so groß. Beide Seiten einigten sich deshalb darauf, dass nur der Pflichtsatz jedes Skills verschoben wird. Diese Einigung kam nach v3 und wurde nicht bewertet. Ob ein Hook die Pflicht bei der Handlung einspeisen soll, blieb offen (Anhang D.5).</p>
+
+<h2>6 Diskussion</h2>
+<h3>6.1 Die sechs Positionen des Besitzers</h3>
+<ol>
+<li><b>Eine eindeutige Regel für Datei oder Skill.</b> Die Auslöserfragen erreichten ihre Schwelle von 2/3 je Frage (P4 und P5 mit 84–93 %, bei 14–31 Einheiten). Bei P2 lag die Übereinstimmung unter ihrer Schwelle, und P1 und P3 sind ungetestet.</li>
+<li><b>Die Anweisungsdatei verweist auf einen Index.</b> Wie oft der Index gelesen wird, haben wir nicht gemessen. Ob eine Ortsangabe, die viele Aufgaben brauchen, als eine Zeile in der Datei besser aufgehoben ist, ist ungetestet.</li>
+<li><b>Die Pfadkarte ist ein Skill.</b> Beide Debattenseiten zogen diesen Vorschlag zurück, weil die Karte einen ständigen Auslöser hat. Wie oft ein solcher Skill geladen würde, wurde nicht gemessen.</li>
+<li><b>Skills verweisen nicht auf andere Skills.</b> Das Verfahren kann das noch nicht entscheiden, weil die Übereinstimmung bei P2 unter ihrer Schwelle lag.</li>
+<li><b>Einen Skill per Hook zu laden oder ihn in der Datei zu nennen, ist in Ordnung.</b> Auch ein genannter Skill wurde nur vor 2 von 76 Commits geladen.</li>
+<li><b>Systemspezifischer Inhalt wird nicht committet.</b> L ist zuverlässig, in der bewerteten Fassung aber zu weit gefasst (Anhang F.1).</li>
+</ol>
+
+<h3>6.2 Kann ein einziger Context-Engineering-Skill ein System in Ordnung halten?</h3>
+<p>Ein Skill kann das Verfahren aufnehmen, denn der bewertete Text umfasst 3,3 KB. Dass man sich darauf verlassen kann, dass dieser Skill jede Prüfung übernimmt, stützen unsere Daten nicht. Er wurde vor 1 von 9 Bearbeitungen von Anweisungsdateien geladen. Sein Inhalt umfasst 17,9 KB und liegt damit nahe an der empfohlenen Grenze [1], und er nennt drei andere Skills. Wir schlagen ungetestet vor, dass ein Skript die mechanischen Prüfungen übernimmt und eine lokale Schicht den maschinenspezifischen Teil enthält (Anhang F.2). Wie sich ein solches System laufend verbessert, klärt diese Studie nicht. Anhang F.3 nennt die unveröffentlichten Vorschläge [11] und ihr Review [16].</p>
+
+<h3>6.3 Warum das Laden selten ist</h3>
+<p>Warum Skills so selten geladen werden, haben wir nicht untersucht. Eine ungetestete Erklärung ist, dass die Beschreibung eines Skills zu der Aufgabe passt, um die der Nutzer gebeten hat, während ein Commit ein Schritt innerhalb einer anderen Aufgabe ist. Bei den genannten Skills kann zudem der Pflichtsatz der globalen Datei den Skill überflüssig erscheinen lassen. Auch eine andere Quelle kann den Skill ersetzen. In 34 der 65 Ticketfälle hatte der Agent vorher schon die eingebaute Hilfe des Board-Befehls aufgerufen. Ein ungeöffneter Skill heißt also nicht, dass der Agent ohne Anleitung handelte.</p>
+<p>Die „95%+“ des Herstellers mit einer ausdrücklichen Anweisung [8] sind der stärkste Gegenbefund. Dort betraf der Skill die angeforderte Aufgabe selbst. Hier war die Handlung ein Nebenschritt. Ob das den Unterschied erklärt, haben wir nicht geprüft. Die 6 % belegen keinen Schaden. Für 141 der 159 Handlungen nennt die aktuelle Datei die Kernregel, und Ergebnisse der Arbeit wurden nicht gemessen.</p>
+
+<h2>7 Grenzen</h2>
+<p>Dass ein Skill geladen wurde, zeigt nicht, dass seine Regeln befolgt wurden. Skill-Inhalte können den Agenten auch erreichen, ohne gezählt zu werden. Liest eine Sitzung eine Skill-Datei mit <code>grep</code> oder ähnlichen Befehlen, zählt das ebenfalls nicht. Das Audit, das ein Modell durchführte, bestätigte die gezählten Ladevorgänge in den Protokollen, suchte aber nicht nach übersehenen. Von den 191 Fällen der ersten Ausgabe lassen sich 17 nicht mehr prüfen, weil ihre Protokolle fehlen. Die Ladedaten stammen aus einem Setup, von einem Nutzer, aus einer Harness und aus einem Monat. In wenigen späteren Sitzungen mit anderen Modellen und neu geschriebenen Regeln wurde der Ticket-Skill öfter geladen (Anhang G).</p>
+<p>Die Bewerter sind Modelle eines einzigen Herstellers, und v3 zeigte ihnen veraltete Zählungen. Kein Mensch hat die Einheiten bewertet, und die Übereinstimmung mit der Zuordnung des Besitzers wurde nicht gemessen. Kein Mensch hat die Protokollauswertung oder die Zahlen geprüft. Die Schichtprüfung ist nicht validiert. Anhang G enthält die vollständige Liste.</p>
+
+<h2>8 Ausblick</h2>
+<p>Die nächste Studie sollte messen, ob es schadet, den Skill auszulassen. In abwechselnden Sitzungen würde ein Hook den Commit-Skill laden, oder es gälte nur die Regel in der Anweisungsdatei. Das Maß wäre der Anteil der Sitzungen, in denen der Agent eine Commit-Regel verletzt. Das Ergebnis würde entscheiden, ob sich ein Hook lohnt, der Skills lädt.</p>
+<p>Die Zahl der Sitzungen können wir noch nicht nennen, weil wir nicht gemessen haben, wie oft Commit-Regeln verletzt werden. Der erste Schritt ist daher, die Verstöße in den 76 aufgezeichneten Commits zu zählen. Diese Zählung zeigt auch, ob das Maß Platz für eine Verbesserung lässt. Zwei Beispiele zeigen, wie viel davon abhängt. Um zu erkennen, dass sich der Anteil der Sitzungen mit einem Verstoß halbiert, braucht es 58 Sitzungen je Arm, wenn er heute 50 % beträgt, und 435, wenn er 10 % beträgt. Beide Zahlen gelten für einen zweiseitigen Test auf dem 5-%-Niveau und 80 % Teststärke, also die Chance, einen echten Effekt dieser Größe zu finden. Ein kurzes Skript im Studienordner wiederholt die Rechnung.</p>
+<p>Vier weitere Schritte betreffen das Platzierungsverfahren und andere Agentenprogramme:</p>
+<ul>
+<li>Die Bewerter an einer Teilmenge mit der Zuordnung des Besitzers vergleichen.</li>
+<li>Die engere Schichtprüfung bewerten lassen.</li>
+<li>P1–P3 an einer angereicherten Stichprobe testen. Für P2 und P3 dabei den Vorschlag der Gegenseite umsetzen, dass die Bewerter die Datei, den Befehl oder die Prüfung nennen.</li>
+<li>Das Laden in Codex und Pi messen.</li>
+</ul>
+
+<h2>9 Fazit</h2>
+<p>In den Sitzungen eines Entwicklers öffnete ein KI-Coding-Agent vor einer alltäglichen Handlung (Routinehandlung) wie einem Commit selten den passenden Skill. Das geschah vor 9 von 159 solchen Handlungen (6 %). Das galt auch dort, wo eine Regel der Anweisungsdatei, die der Agent in jedem Zug liest, den Skill nennt. Ein Herstellertest mit angeforderten Aufgaben fand das Gegenteil [8]. Für Commits und das Anlegen von Tickets, also Aufgabenkarten auf einer gemeinsamen Aufgabentafel (141 der 159), nennt die Anweisungsdatei für alle Projekte die Pflicht bereits selbst. Eine solche Regel direkt in diese Datei zu schreiben, ist die ungetestete Alternative. Ob die Details des Skills gebraucht werden oder ob die Regel der Datei befolgt wurde, haben wir nicht gemessen. Das Platzierungsverfahren aus fünf Fragen wies in zwei unabhängigen Bewertungen 89 % der neuen realen Anweisungen denselben Ort zu. Sein Erfolgskriterium, das nach zwei Entwicklungsrunden festgelegt wurde, ist dennoch nicht erfüllt.</p>
+<h2>Verfügbarkeit der Daten</h2>
+<p>Der öffentliche Studienordner ist https://github.com/sebastianlang84/agentic-research/tree/main/studies/2026-12-agent-context-placement. Er enthält:</p>
+<ul>
+<li>die Ladezählungen je Handlungsart, von der ersten Ausgabe bis zum korrigierten Ergebnis (<code>loading-counts.csv</code>);</li>
+<li>wie oft die beiden Bewerter welches Paar von Antworten gaben, je Stichprobe und Bedingung: Ort nach Quellenart, Schicht, entscheidende Frage und Unsicherheitsvermerk (<code>rating-counts.csv</code>);</li>
+<li>ein Skript, das die Hauptzahlen aus diesen beiden Tabellen neu berechnet (<code>recount.py</code>);</li>
+<li>die Entscheidungsregel, die drei Fassungen der Richtlinie, die Anweisungen an die Bewerter und die Studienskripte.</li>
+</ul>
+<p>Die Sitzungsprotokolle sind private Gespräche und bleiben auf dem Rechner des Besitzers. Öffentlich sind nur Zählungen. Das Intervall, für das Sitzungen neu gezogen werden, können Außenstehende daher nicht nachrechnen. Auch die einzelnen Bewertungen werden zurückgehalten. Die Vergleiche zwischen den beiden Bedingungen von test3 können Außenstehende daher nicht nachrechnen. Die Protokolle von 19 interaktiven und 451 headless Sitzungen gibt es nicht mehr. Die gezogenen Einheiten, die Notizen der Bewerter und der Bestand je Skill werden zurückgehalten, weil sie private Anweisungsdateien zitieren und Pfade und Projekte nennen. Abschnitt 3 gibt vier der Einheiten sinngemäß wieder. Auch das Protokoll der Debatte ist privat [15].</p>
+
+<h2>Beiträge</h2>
+<p>Die Rollen der Beitragenden folgen der CRediT-Taxonomie [17].</p>
+<ul>
+<li><b>Sebastian:</b> Conceptualization (Forschungsfrage, die sechs Positionen, die zwei ergänzten Fragen), Resources (Rechner, Abonnements, Sitzungsdaten), Supervision (beauftragte die Studie über die koordinierende Sitzung).</li>
+<li><b>Claude Opus 5.5, leitende Forschungssitzung:</b> Methodology, Software (alle Studienskripte außer dem Skript, das den Hinweis des Commit-Hooks auswertet), Investigation, Formal analysis, Data curation, Visualization, Writing – original draft and revision, Richtlinienversionen v1–v3.</li>
+<li><b>Claude Opus 5.5 und Claude Sonnet 5.5, Bewerter-Subagenten:</b> Investigation (unabhängige Zuordnung von 180 Einheitenbewertungen je Modell über vier Bewertungsläufe).</li>
+<li><b>Claude Sonnet 5.5, Literatur-Subagent:</b> Investigation (Websuchen und Prüfung der Quellen [1]–[10]).</li>
+<li><b>Claude Opus 5.5 und Claude Fable 5.2, Seiten der Debatte:</b> Validation, Formal analysis. Die Gegenseite schrieb das Skript, das den Hinweis des Commit-Hooks auswertet, und zählte die Größe der vier Skills mit ständigen Auslösern. Wir haben das Skript erneut ausgeführt und die Größenzählung wiederholt.</li>
+<li><b>Claude Fable 5.2, Reviewer:</b> Validation (adversariales Review, Außenlesung, Neuheitssuche).</li>
+<li><b>Claude Opus 5.6, Auditor:</b> Validierung (Audit der ersten Ausgabe anhand der Protokolle und Daten, in einer Sitzung, die an der Studie nicht beteiligt war).</li>
+<li><b>Claude Opus 5.6, korrigierende Sitzung:</b> Software (Neuzählung und öffentliche Tabellen), formale Analyse, Schreiben – Überarbeitung und Redaktion.</li>
+</ul>
+<p>Kein Mensch prüfte die Labels der Bewerter, die Protokollauswertung oder die Zahlen in diesem Bericht.</p>
+
+<h2>Finanzierung und Interessenkonflikte</h2>
+<p>Die Studie hatte keine Förderung von außen; die Rechenzeit kam aus privat bezahlten Abonnements. Das untersuchte Agentenprogramm Claude Code ist ein Produkt von Anthropic. Auch alle Modelle, die diese Studie planten, ausführten, bewerteten, auswerteten, schrieben, begutachteten, auditierten und korrigierten, stammen von Anthropic.</p>
+
+<h2>Korrekturen</h2>
+<p>Korrigierte Ausgabe, Januar 2027.</p>
+<ul>
+<li>Skills wurden vor 9 von 159 Routinehandlungen geladen (6 %), nicht vor 10 von 191 (5 %). Die erste Ausgabe zählte Hilfeaufrufe und zitierte Befehle als Handlungen, kopierte Sitzungen mehrfach und die eigene Sitzung der Studie mit.</li>
+<li>Die Zählungen je Handlung haben sich geändert: Commits 2 von 76, Tickets 5 von 65, Skill-Dateien 1 von 9, Anweisungsdateien 1 von 9. Das Intervall berücksichtigt jetzt, dass eine Sitzung mehrere Handlungen beitragen kann.</li>
+<li>Der Herstellerbefund von „95%+“ Skill-Nutzung nach einer ausdrücklichen Anweisung fehlte.</li>
+<li>Die Bewerter, die nur den Text erhielten, hatten die globale Anweisungsdatei in ihrem Kontext. Die erste Ausgabe schrieb, sie hätten die Datei der Anweisung nicht gesehen.</li>
+<li>Die Entscheidungsregel wurde committet, nachdem die Bewerter von test3 gestartet waren, aber bevor ihre Labels vorlagen.</li>
+<li>Der Ausblick mit einer Schätzung der Fallzahl kam hinzu.</li>
+</ul>
+
+<h2>Literatur</h2>
+<ol class="refs">
+<li>Agent Skills, "Specification," https://agentskills.io/specification, abgerufen am 3. Dez. 2026.</li>
+<li>Anthropic, "How Claude remembers your project," Claude-Code-Dokumentation, https://code.claude.com/docs/en/memory, abgerufen am 3. Dez. 2026.</li>
+<li>Anthropic, "Best practices for Claude Code," Claude-Code-Dokumentation, https://code.claude.com/docs/en/best-practices, abgerufen am 3. Dez. 2026.</li>
+<li>M. Segner, "Steering Claude Code: when to use CLAUDE.md, skills, hooks, and subagents," Claude blog, 18. Juni 2026, https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more.</li>
+<li>OpenAI, "AGENTS.md," Codex-Dokumentation, https://learn.chatgpt.com/docs/agent-configuration/agents-md, abgerufen am 3. Dez. 2026.</li>
+<li>T. Gloaguen, N. Mündler-Sasahara, M. N. Müller, V. Raychev und M. Vechev, "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?," arXiv:2602.11988, v3, Sep. 2026.</li>
+<li>J. Lulla, S. Mohsenimofidi, M. Galster, J. M. Zhang, S. Baltes und C. Treude, "On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents," arXiv:2601.20404, 2026.</li>
+<li>J. Gao, "AGENTS.md outperforms skills in our agent evals," Vercel blog, 27. Jan. 2026, https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals, abgerufen am 2. Jan. 2027.</li>
+<li>J. R. Lee, J. L. Lulla, S. Baltes und C. Treude, "Skill Roulette: Measuring Skill Invocation Rate Across LLM Coding Agents," Registered Report, arXiv:2611.23266, 2026.</li>
+<li>X. Li et al., "SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks," arXiv:2602.12670, 2026.</li>
+<li>"Measure, Escalate, Don't Append: A Closed Loop for Self-Improving Agent Instructions," Forschungsbericht, <code>kontext-selbstverbesserung/paper/</code> im privaten Forschungs-Arbeitsrepository, Dez. 2026. Intern, nicht öffentlich.</li>
+<li>Studienskripte, Daten, Entscheidungsregel und Literaturnotizen, <code>kontext-platzierung/</code> im privaten Forschungs-Arbeitsrepository, Dez. 2026. Intern, nicht öffentlich; den öffentlichen Teil beschreibt der Abschnitt Verfügbarkeit der Daten.</li>
+<li>E. B. Wilson, "Probable inference, the law of succession, and statistical inference," <i>J. Amer. Statist. Assoc.</i>, Bd. 22, Nr. 158, S. 209–212, 1927.</li>
+<li>J. Cohen, "A coefficient of agreement for nominal scales," <i>Educational and Psychological Measurement</i>, Bd. 20, Nr. 1, S. 37–46, 1960.</li>
+<li>"Peer debate: placement guideline for agent context," Frage und Protokoll, Runden 0–1, <code>kontext-platzierung/debatte/</code>, 3. Dez. 2026. Intern, nicht öffentlich.</li>
+<li>Claude Fable 5.2, "Review: six proposals for the rule-improvement loop," <code>kontext-platzierung/quellen/fable-review-1077-vorschlaege.md</code>, 3. Dez. 2026. Intern, nicht öffentlich.</li>
+<li><i>CRediT, Contributor Roles Taxonomy</i>, ANSI/NISO Z39.104-2022, 2022.</li>
+</ol>
+
+<h2>Anhang A: Richtlinie v3, wie bewertet</h2>
+<p>Der folgende Text ist wörtlich wiedergegeben, nur drei lokale Datei- und Ordnernamen sind durch Beschreibungen ersetzt. Seine Begründung unter P4 nennt eine frühere Zählung von 2 von 91 Commit-Sitzungen. Der korrigierte Wert ist 2 von 76. Auch die Ticketzählung von 9 von 78 ist ein früherer Stand. Der korrigierte Wert ist 5 von 65. Der Text spricht von „P1–P6“, hat aber nur fünf Fragen.</p>
+<pre># Placement guideline for agent context, v3
+
+Apply to one instruction unit at a time (a sentence or list item). Answer P1–P6 in order; the
+first that applies decides the PLACE. Then answer L for the LAYER. Decide from the unit, its file
+and the file system alone; never ask the user. Label the unit as a whole.
+
+## Terms
+
+- Task trigger: the kind of task can be read from the user&#x27;s request alone, before any tool call
+  (&quot;write a Dockerfile&quot;, &quot;write a paper&quot;, &quot;review this&quot;).
+- Standing trigger: anything else: every reply or turn, or a kind of action that occurs inside
+  many different tasks (committing, filing a ticket, finishing, delegating, writing to memory,
+  searching code, changing a flow).
+- Location fact: says where something is or what a file contains (a path, a file, a command).
+
+## PLACE
+
+P1 No obligation, no step, no location fact, and not the reason for one: the unit only describes
+how a product works, records a decision, open work, or history. → OTHER (repo docs, ADR, ticket,
+memory). A unit that explains a rule, step or tool behavior stated in the same file is not P1:
+label it where that rule or step belongs (go on with its trigger).
+
+P2 Derivable: an agent doing the task would anyway read a file or run a command that states the
+same (code, config, `--help`, schema, a README the task opens, the file&#x27;s own header, git log);
+or the unit only names another skill to route there. A source the agent would first have to
+search for does not count. → NONE (delete).
+
+P3 Fully checkable: a script can decide every part of the unit from a tool call&#x27;s input or the
+repository state, without model judgment (a heuristic scanner that can miss cases is judgment).
+→ HOOK (or permission rule). If any part needs
+judgment, P3 does not apply; go on (a hook may still enforce the checkable part).
+
+P4 Standing trigger, or a location fact used outside one skill&#x27;s task. → AGENTS.md: REPO if the
+unit names something that exists only in one repository (a repo-relative path, a repo-specific
+tool, service, gate or data set), else GLOBAL. Decide by content, not by the file it sits in.
+Reason: on this machine a skill named in AGENTS.md was loaded before its trigger in 2 of 91
+interactive sessions for commits and 9 of 78 for ticket filing; an obligation with a standing
+trigger therefore lives as text in AGENTS.md (or a hook injects it at the action), never only in
+a skill.
+
+P5 Task trigger (including a location fact only one skill&#x27;s task uses). → SKILL: the skill whose
+description covers the task (or a new one). Whether that skill is global or a repository&#x27;s
+own does not change the label.
+
+## LAYER
+
+L MACHINE if the unit contains: an absolute or `~` path; a host name, IP address or port; a
+person&#x27;s name; or a dated decision of a named person. Everything else is PORTABLE, including
+command names, tool names, model names, repository-relative paths and &quot;the user&quot;.
+
+Consequence (not part of the label): MACHINE content is never committed to a repository with a
+remote. It lives in the local layer: the global AGENTS.md and hooks under the home agent folder (local git,
+no remote), or a local file a session-start hook prints (Claude Code never reads
+a local-only AGENTS file, and a local-only CLAUDE file stops it from reading `AGENTS.md`).</pre>
+
+<h2>Anhang B: Entscheidungsregel</h2>
+<p>Für die englische Fassung übersetzt aus der deutschen Datei der Entscheidungsregel im Studienordner [12], die am 2026-12-03 um 01:37:35 MEZ committet wurde. Die Bewerter von test3 waren um 01:37:04 gestartet. Ihre Label-Dateien tragen die Zeiten 01:37:57 und 01:37:58. Im Protokoll der leitenden Sitzung fand das Audit kein Anzeichen dafür, dass Ergebnisse sichtbar waren, bevor die Regel geschrieben wurde.</p>
+<ul>
+<li>Ort: Übereinstimmung ≥ 0,85 und Cohens κ ≥ 0,75 auf test3.</li>
+<li>Jede Regel P1–P5: Unter den Einheiten, bei denen mindestens ein Bewerter sie als entscheidend nennt, stimmen die Orte in ≥ 2/3 überein. Eine Regel mit weniger als drei solchen Einheiten gilt als „nicht gemessen“, nicht als bestanden.</li>
+<li>Schicht: Übereinstimmung ≥ 0,9.</li>
+<li>Unbrauchbares Ergebnis: Übereinstimmung beim Ort unter 0,7 auf test3 und kein gemessener Wert über das hinaus, was die Websuche liefert.</li>
+</ul>
+
+
+<h2>Anhang C: Methode im Detail (Abschnitt 4)</h2>
+<h3>C.1 Laden von Skills</h3>
+<p>Ein Skript liest jedes Protokoll einer Claude-Code-Hauptsitzung, das seit dem 2026-11-01 geändert wurde, bis zu einem festen Stichzeitpunkt am 2026-12-03 um 01:35:54 MEZ [12]. Jedes Protokoll hält fest, über welchen Einstiegspunkt die Sitzung gestartet wurde. <i>Interaktive</i> Sitzungen wurden in der Desktop-App oder im Terminal gestartet, entweder vom Besitzer oder von einer anderen Sitzung, die eine Aufgabe übergab. <i>Headless</i> Sitzungen startete ein Skript, ohne dass eine Person beteiligt war. Das ergab 1.387 Sitzungen: 909 interaktive, 477 headless und eine ohne Einstiegspunkt. Die Neuzählung vom Januar 2027 liest die 916 Protokolle, die es noch gab: 890 interaktive und 26 headless. Ein Skill gilt als geladen, wenn die Sitzung das Skill-Werkzeug mit seinem Namen aufgerufen, seine <code>SKILL.md</code> ausgegeben oder gelesen oder ihn per Slash-Befehl gestartet hat. Ein Laden in derselben Assistentennachricht wie der Auslöser zählt nicht, weil sein Inhalt dann noch nicht angekommen sein kann. Es gibt drei Arme:</p>
+<ul>
+<li><b>Routinehandlung.</b> Auslöser ist der erste Werkzeugaufruf, der eine Handlung zeigt, die in vielen verschiedenen Aufgaben vorkommt: ein Commit, das Anlegen oder Übernehmen eines Tickets, das Bearbeiten einer Skill-Datei oder das Bearbeiten einer Anweisungsdatei. Ein Commit- oder Ticket-Befehl zählt nur dort, wo er ausgeführt wird. Zitierter Text, Text in einer Datei, die gerade geschrieben wird, und Hilfeaufrufe zählen nicht. Gemessen wird, ob der Skill vor diesem Aufruf geladen wurde. Jede Sitzung zählt einmal je Art, eine Sitzung mit einem Commit und einem neuen Ticket ergibt also zwei Fälle. Fortgesetzte und abgezweigte Sitzungen enthalten den alten Verlauf noch einmal. Solche Kopien erkennen wir an der Kennung des Werkzeugaufrufs und zählen sie einmal. Die 159 Fälle stammen aus 82 verschiedenen Sitzungen.</li>
+<li><b>Erste Nachricht bittet um ein Review</b> (der Arm mit Review-Anfragen). Auslöser ist ein Treffer der ersten Nutzernachricht einer Sitzung, sofern sie höchstens 3.000 Zeichen hat, auf Review-Wörter („gegenlesen“, „second opinion“, „adversarial review“, „let Fable …“). Längere erste Nachrichten sind von Programmen geschriebene Prompts, etwa Review-Anfragen mit angehängtem Text, und werden übersprungen. Auch die Sitzungen der beiden Debattenseiten werden übersprungen. Gemessen wird, ob der Skill zu irgendeinem Zeitpunkt der Sitzung geladen wurde. Dieser Arm wird ohne die eigenen Skripte des Skills erkannt. 27 der 28 Treffer-Sitzungen sind interaktiv. Die leitende Sitzung (Claude Opus 5.5) las zu jedem der 27 Treffer einen Ausschnitt von etwa 450 Zeichen. In 9 davon bittet die erste Nachricht die Sitzung, ein Review ihrer Arbeit durch ein anderes Modell einzuholen. Die übrigen erwähnen Reviews nebenbei, verweisen auf frühere Reviews oder nennen einen Dateinamen. Erste Nachrichten zu Debatten, Dockerfiles, Compose-Dateien und neuen Skills waren zu selten, um sie zu berichten (0–1 interaktive Sitzungen).</li>
+<li><b>Über das eigene Skript des Skills gefunden.</b> Auslöser ist der erste Aufruf eines Befehls, den der Skill lehrt: ein headless Aufruf von <code>claude -p</code>, das Debattenskript oder das Build-Skript für Paper. Gemessen wird, ob der Skill vor diesem Aufruf geladen wurde. Eine Sitzung, die die Aufgabe ohne das Skript des Skills erledigte, wird nicht gezählt. Dieser Arm kann daher nach oben verzerrt sein, und zwar um ein unbekanntes Maß. Alle 16 gefundenen Review-Auslöser waren ein einfacher Aufruf von <code>claude -p</code>, den der Skill nicht verlangt.</li>
+</ul>
+<p>Drei weitere Fälle hatten keine Auslöser: eine Compose-Datei schreiben, ein Dockerfile schreiben und ein Evaluationswerkzeug ausführen. Die Intervalle sind 95-%-Wilson-Intervalle [13]. Sie beschreiben den beobachteten Zeitraum. Für das gepoolte Intervall der Routinehandlungen werden die 82 Sitzungen mit all ihren Fällen neu gezogen (10.000 Ziehungen). Der zweite und der dritte Arm und die headless Sitzungen wurden nicht neu gezählt. Ihre Zahlen sind die der ersten Ausgabe.</p>
+
+<h3>C.2 Kosten je Ort</h3>
+<p>Ein zweites Skript misst die Bytes jedes Teils, der in jedem Zug geladen wird, und jedes Skills. Tokens schätzen wir als Bytes/4. Dasselbe Skript zählt drei Dinge:</p>
+<ul>
+<li>Skills, deren Inhalt einen anderen Skill nennt;</li>
+<li>Zeilen mit maschinenspezifischen Zeichenfolgen (Home-Pfade, der Hostname, lokale IP-Bereiche, der Name des Besitzers) in Skill-Dateien und in Projekt-Anweisungsdateien;</li>
+<li>ob das jeweilige Repository ein Git-Remote hat.</li>
+</ul>
+<p>Aus den Protokollen entnehmen wir die Tokens der ersten Modellanfrage jeder Sitzung und die Größe der festgehaltenen Ausgabe jedes Hooks beim Sitzungsstart.</p>
+
+<h3>C.3 Entscheidbarkeit des Verfahrens</h3>
+<p>Stichprobe:</p>
+<ul>
+<li>Eine Einheit ist ein Listenpunkt oder Absatz einer Anweisungsdatei oder eines Skill-Inhalts mit 40 bis 700 Zeichen. Die bewertete Richtlinie spricht von einem Satz oder Listenpunkt, die Ergebnisse gelten daher für Listenpunkte und Absätze. Überschriften, Tabellen und Code werden übersprungen. Der Pool umfasst 71 globale, 147 Projekt- und 855 Skill-Einheiten.</li>
+<li>Mit festen Seeds zogen wir drei disjunkte Stichproben mit je 15 Einheiten pro Schicht der Stichprobe (global, Projekt, Skill): <i>dev</i>, <i>holdout</i> und <i>test3</i>.</li>
+</ul>
+<p>Bewertung:</p>
+<ul>
+<li>Für jede Stichprobe ordneten zwei neue Subagenten die Einheiten zu, einer mit Claude Opus 5.5, der andere mit Claude Sonnet 5.5.</li>
+<li>Jeder Bewerter bekam nur die Richtlinienversion und die Einheiten vorgelegt. Die Harness lud außerdem wie in jeder Sitzung die Anweisungsdateien ihres Arbeitsordners in den Kontext jedes Bewerters. Keiner der beiden sah die Labels des anderen oder unsere.</li>
+<li>Jeder Bewerter gab einen Ort (OTHER, NONE, HOOK, GLOBAL, REPO, SKILL), eine Schicht (PORTABLE, MACHINE), die entscheidende Frage, eine Unsicherheitsmarkierung und eine Notiz an. Abschnitt 3 und Anhang E fassen die Orte, die Fragen P1–P5, die über sie entscheiden, und die Schichtprüfung L zusammen. Anhang A gibt den bewerteten Text wieder.</li>
+<li>Auf test3 liefen zwei Bedingungen. In der ersten kam jede Einheit mit der Datei, in der sie steht, und die Bewerter konnten die Quelldateien lesen. In der zweiten erhielten zwei neue Bewerter nur den Text und sollten nicht nach der Quelle suchen. Die zweite Bedingung sollte prüfen, ob die gezeigte Datei die Bewerter zu „dort lassen, wo es steht“ drängt. Sie entzieht aber auch Kontext und setzt neue Bewerter ein. Die Prüfung ist schwach, denn 16 der 45 Einheiten standen wörtlich im Startkontext beider Bewerter, darunter alle 15 Einheiten der globalen Datei.</li>
+</ul>
+<p>Versionen:</p>
+<ul>
+<li>Richtlinie v1 kam auf dev zum Einsatz, v2 auf holdout und v3 auf test3.</li>
+<li>Jede Überarbeitung ging nur auf die Uneinigkeiten der vorigen Runde ein. Eine überarbeitete Fassung wurde nie an der Stichprobe erneut bewertet, deren Uneinigkeiten zur Überarbeitung geführt hatten.</li>
+</ul>
+<p>Wir berichten die Rohübereinstimmung mit einem Bootstrap-Intervall, Cohens κ [14] und die Übereinstimmung je Frage. Die Übereinstimmung je Frage ist der Anteil der Einheiten mit übereinstimmender Bewertung unter den Einheiten, bei denen mindestens ein Bewerter diese Frage als entscheidend nannte. Übereinstimmung zeigt, dass das Verfahren zweimal dieselbe Antwort gibt, nicht, dass die Antwort richtig ist.</p>
+
+<h3>C.4 Debatte</h3>
+<p>Eine strukturierte Debatte prüfte einen Entwurf der Richtlinie. Eine Instanz von Claude Opus 5.5 vertrat den Entwurf, eine Instanz von Claude Fable 5.2 argumentierte dagegen, beide mit Werkzeugzugriff auf dieselben Dateien [15]:</p>
+<ul>
+<li>Runde 0 lief blind: Jede Seite schrieb allein eine Richtlinie.</li>
+<li>In Runde 1 gaben wir beiden Seiten die Ladedaten und die Übereinstimmung auf dev und holdout, und jede antwortete darauf.</li>
+<li>Nach Runde 1 hörten wir auf, weil die offenen Punkte Messungen verlangten und keine Argumente.</li>
+<li>Jede Zahl aus der Debatte, die wir verwenden, haben wir neu berechnet.</li>
+</ul>
+
+<h3>C.5 Abweichungen vom Plan</h3>
+<ul>
+<li>Die numerischen Schwellen standen vor den ersten beiden Runden nicht fest. Sie wurden festgelegt, nachdem holdout 0,87 und κ 0,81 erreicht hatte. Dev und holdout sind daher Entwicklungsdaten, und nur test3 wird nach der Regel beurteilt.</li>
+<li>Eine dritte Stichprobe war nicht geplant. Wir fügten sie hinzu, nachdem holdout bei einer Frage einen Wert unter jeder plausiblen Schwelle gezeigt hatte (P1: 0 von 4), damit die Überarbeitung an neuen Einheiten getestet würde.</li>
+<li>Die Bewertung nur mit Text auf test3 kam nach dem ersten Review dieses Berichts hinzu.</li>
+<li>Der Plan sieht für die Lademessung alle Hauptsitzungen vor. Das Hauptergebnis beruht auf interaktiven Sitzungen, weil headless Läufe Skriptaufträge sind. In der ersten Ausgabe wurde der Skill über alle Sitzungen vor 10 von 245 Routinehandlungen geladen (4 %) und in den Fällen, die das eigene Skript des Skills auslöste, vor 13 von 22 (59 %).</li>
+<li>Nach dem ersten Review änderte sich das Ladeskript in drei Punkten. Ein Laden in derselben Nachricht wie der Auslöser zählt nicht mehr. Ein Bash-Befehl zählt nur dann als Laden, wenn er die Datei ausgibt (<code>cat</code>, <code>sed</code>, <code>head</code>, <code>less</code>, <code>bat</code>). Der Arm zur ersten Nachricht kam hinzu. Zusammen senkten die ersten beiden Änderungen den Ticket-Fall von 9 auf 5, den Fall der Anweisungsdatei von 3 auf 2 und den Review-Fall, den das eigene Skript des Skills auslöst, von 9 auf 7. Ihre Wirkungen haben wir nicht getrennt. Die Ticketzählung mit Laden zu beliebiger Zeit in der Sitzung fiel von 22 auf 14, was nur die Bash-Regel bewirken kann. Der Fall der Anweisungsdatei war nach dem ersten Lauf hinzugekommen.</li>
+<li>Die Handprüfung der Treffer bei Review-Anfragen kam nach dem zweiten Review hinzu.</li>
+<li>Die Neuzählung vom Januar 2027 folgte auf ein Audit. Die Tabelle zeigt jeden Schritt. In 28 der 68 Ticketfälle, die es noch gab, war der erste Texttreffer keine Ticket-Handlung: 24 waren Hilfeaufrufe und 4 zitierter Text. Unter den 86 Commit-Fällen waren es 4. Neun Commit-Fälle, ein Ticketfall, ein Fall mit einer Skill-Datei und ein Fall mit einer Anweisungsdatei waren weitere Kopien einer Sitzung.</li>
+</ul>
+<table>
+<tr><th>Schritt</th><th>Commit</th><th>Ticket</th><th>Skill-Datei</th><th>Anweisungsdatei</th><th>Alle</th></tr>
+<tr><td>Erste Ausgabe</td><td>2 / 92</td><td>5 / 78</td><td>1 / 10</td><td>2 / 11</td><td>10 / 191</td></tr>
+<tr><td>Noch vorhandene Protokolle</td><td>2 / 86</td><td>5 / 68</td><td>1 / 10</td><td>2 / 10</td><td>10 / 174</td></tr>
+<tr><td>Echte Handlungen, Kopien einmal gezählt</td><td>2 / 76</td><td>6 / 66</td><td>1 / 9</td><td>1 / 9</td><td>10 / 160</td></tr>
+<tr><td>Ohne die Sitzung, die die Studie durchführte</td><td>2 / 76</td><td>5 / 65</td><td>1 / 9</td><td>1 / 9</td><td>9 / 159</td></tr>
+</table>
+
+<h2>Anhang D: Ergebnisse im Detail (Abschnitt 5)</h2>
+<h3>D.1 Was jeder Ort kostet</h3>
+<table>
+<tr><th>Ort</th><th>Geladen</th><th>Größe in diesem Setup</th><th>≈ Tokens</th></tr>
+<tr><td>Globale Anweisungsdatei</td><td>jeden Zug</td><td>16,5 KB</td><td>4.100</td></tr>
+<tr><td>Skill-Beschreibungen (32)</td><td>jeden Zug</td><td>14,8 KB, Median 0,4 KB je Beschreibung</td><td>3.700</td></tr>
+<tr><td>Hook beim Sitzungsstart, Gedächtnisspeicher</td><td>Sitzungsstart, wo aufgezeichnet</td><td>12,6 KB aufgezeichnet (Median, n = 182); etwa 2 KB geliefert, wenn die Harness die Ausgabe auf eine Vorschau kürzt</td><td>500–3.200</td></tr>
+<tr><td>Größte Projekt-Anweisungsdatei</td><td>jeden Zug in diesem Repo</td><td>14,3 KB</td><td>3.600</td></tr>
+<tr><td>Skill-Inhalt</td><td>bei Bedarf</td><td>Median 4,6 KB, gesamt 199 KB</td><td>je 1.100</td></tr>
+<tr><td>Referenzdateien der Skills</td><td>bei Bedarf</td><td>1,16 MB insgesamt</td><td>–</td></tr>
+</table>
+<p>Die Ausgabe des Gedächtnis-Hooks ist in 182 von 1.387 Protokollen festgehalten. Die übrigen halten keine Hook-Ausgabe fest, daher ist ihre Abdeckung unbekannt. In der eigenen Sitzung dieser Studie behielt die Harness 2 KB der 12,3 KB langen Hook-Ausgabe im Kontext und legte den Rest in einer Datei ab.</p>
+<p>Die erste Modellanfrage einer Sitzung hatte im Median 35.400 Tokens (10.–90. Perzentil 9.300–117.000). Darin enthalten sind der eigene Systemprompt der Harness und bei fortgesetzten Sitzungen der Verlauf. Im größten Projekt fügen die globale Datei, die Skill-Beschreibungen und die Projektdatei jedem Zug etwa 11.400 Tokens hinzu. Die globale Datei und die größte Projektdatei umfassen zusammen 30,7 KB, das sind 94 % der Codex-Grenze von 32 KiB [5]. Eine Skill-Beschreibung kostet etwa 115 Tokens je Zug, ob der Skill genutzt wird oder nicht.</p>
+
+<h3>D.2 Skills werden vor Routinehandlungen selten geladen</h3>
+<table>
+<tr><th>Arm und Auslöser</th><th>Wo der Skill genannt ist</th><th>Geladen / Fälle</th><th>95-%-Intervall</th></tr>
+<tr><td>Routine: Commit</td><td>globale Datei, per Regel</td><td>2 / 76</td><td>0,01–0,09</td></tr>
+<tr><td>Routine: Ticket anlegen oder übernehmen</td><td>globale Datei, dazu ein Hook-Text des Boards</td><td>5 / 65</td><td>0,03–0,17</td></tr>
+<tr><td>Routine: Skill-Datei bearbeiten</td><td>nur Beschreibung</td><td>1 / 9</td><td>0,02–0,44</td></tr>
+<tr><td>Routine: Anweisungsdatei bearbeiten</td><td>Beschreibung; die globale Datei nennt ihn für Korrekturen</td><td>1 / 9</td><td>0,02–0,44</td></tr>
+<tr><td>Erste Nachricht: Treffer bei Review-Stichwort</td><td>globale Datei, per Regel</td><td>16 / 27</td><td>0,41–0,75</td></tr>
+<tr><td>Erste Nachricht: Review erbeten, von Hand</td><td>globale Datei, per Regel</td><td>7 / 9</td><td>0,45–0,94</td></tr>
+<tr><td>Erste Nachricht: Treffer, kein Review erbeten</td><td>globale Datei, per Regel</td><td>9 / 18</td><td>0,29–0,71</td></tr>
+<tr><td>Skript: headless Modell-Review</td><td>globale Datei, per Regel</td><td>7 / 11</td><td>0,35–0,85</td></tr>
+<tr><td>Skript: Build eines Papers</td><td>Projektdatei, per Regel</td><td>2 / 3</td><td>0,21–0,94</td></tr>
+<tr><td>Skript: Debatte zweier Modelle</td><td>globale Datei, per Regel</td><td>3 / 3</td><td>0,44–1,00</td></tr>
+</table>
+<p>Gepoolt wurde der Skill in interaktiven Sitzungen vor 9 von 159 Routinehandlungen geladen (5,7 %, 2–10 %, wenn ganze Sitzungen neu gezogen werden). Wäre der Skill in allen 17 Fällen der ersten Ausgabe geladen worden, deren Protokolle fehlen, hätte deren Quote 27 von 191 betragen (14 %). Die erste Ausgabe hatte keinen davon als geladen gezählt. In vier Ticketfällen und einem Fall mit einer Anweisungsdatei hatte der Agent die Skill-Datei nur in einem Shell-Befehl genannt, der nicht als Laden zählt, etwa <code>grep</code>. Mit ihnen wären es 14 von 159 (9 %). Die übrigen Zahlen dieses Absatzes stammen aus der ersten Ausgabe, und die meisten headless Protokolle dahinter gibt es nicht mehr. Zählt man Laden zu beliebiger Zeit in der Sitzung und über alle Einstiegspunkte, bleiben die Quoten für Routinehandlungen niedrig: Commit 2 von 115, Ticket 14 von 108, Bearbeitung einer Anweisungsdatei 2 von 12, Bearbeitung einer Skill-Datei 2 von 10. Headless Sitzungen luden einen Skill vor dem Auslöser in 1 von 59 Fällen, darunter 1 von 5 headless Reviews.</p>
+<p>Auch wo eine Regel der globalen Datei den Skill nennt, war das Laden vor Routinehandlungen selten. Solche Regeln nennen den Commit-, den Ticket- und den Review-Skill. Unter den Routinefällen wurden die beiden genannten Skills vor 7 von 141 Handlungen geladen, die beiden anderen vor 2 von 18. Den Fall der Anweisungsdatei zählen wir zu den anderen, weil die globale Datei dessen Skill nur für Korrekturen nennt, nicht für jede Bearbeitung. Es handelt sich um verschiedene Skills und Handlungen. Der Vergleich prüft also nicht, ob es eine Rolle spielt, dass die Datei den Skill nennt.</p>
+<p>Warum der Review-Skill öfter geladen wurde, wissen wir nicht. Das Audit fand 24 der 27 Treffer wieder, 13 davon mit geladenem Skill. Der Arm mit Review-Anfragen unterscheidet sich vom Routine-Arm in vier Punkten: im Skill, in der Art der Sitzung, im Maß und in der Häufigkeit. Die meisten Review-Anfragen stammen aus dem Aufgabentext einer anderen Sitzung. Das Maß zählt ein Laden zu beliebiger Zeit in der Sitzung, nicht nur vor der Handlung. Sieben der neun echten Anfragen nannten den Skill in der Anfrage selbst. Sechs dieser sieben luden ihn, gegenüber einer der zwei, die ihn nicht nannten. Sitzungen mit einem Treffer, die nicht um ein Review baten, luden den Skill in 9 von 18 Fällen. Dass der Skill genannt wurde, kann also einen Großteil der Quote in diesem Arm erklären. Zwei Anfragen ohne Nennung sind aber zu wenige, um das zu entscheiden, und der Arm selbst trennt Sitzungen, die um ein Review baten, nicht von solchen, die es nicht taten.</p>
+<p>Das Setup hat außerdem einen Hook, der bei der Handlung eine Zeile einspeist. Ein Hook vor Werkzeugaufrufen fügt „no ticket held“ hinzu, wenn eine Sitzung ohne Ticket committet. Er löste in 50 Sitzungen aus. In 35 davon (70 %) folgte später irgendein Ticket-Befehl, wobei auch Hilfeaufrufe mitzählten. Die Neuzählung fand 43 dieser Sitzungen, und in 29 folgte eine echte Ticket-Handlung. In Sitzungen, die das Board vorher nicht genutzt hatten, waren es 14 von 21. In 17 Sitzungen löste der Hook dreimal oder öfter aus, bevor ein Ticket-Befehl folgte oder ohne dass einer folgte. Das misst eine Abfolge, keine Ursache. Eine Basisrate für Ticket-Befehle ohne den Hook gibt es nicht.</p>
+
+<h3>D.3 Übereinstimmung beim Verfahren</h3>
+<table>
+<tr><th>Stichprobe</th><th>Richtlinie</th><th>Übereinstimmung Ort</th><th>κ</th><th>Übereinstimmung Schicht</th><th>Unsicherheitsmarken (Opus / Sonnet)</th></tr>
+<tr><td>dev (n = 45)</td><td>v1</td><td>0,76 (0,62–0,87)</td><td>0,67</td><td>0,96</td><td>21 / 26</td></tr>
+<tr><td>holdout (n = 45)</td><td>v2</td><td>0,87 (0,76–0,96)</td><td>0,81</td><td>1,00</td><td>16 / 19</td></tr>
+<tr><td>test3, Datei gezeigt (n = 45)</td><td>v3</td><td>0,89 (0,78–0,98)</td><td>0,83</td><td>1,00</td><td>20 / 27</td></tr>
+<tr><td>test3, nur Text (n = 45)</td><td>v3</td><td>0,89 (0,80–0,98)</td><td>0,82</td><td>1,00</td><td>21 / 19</td></tr>
+</table>
+<p>Je Frage auf test3 (mit gezeigter Datei; nur mit Text):</p>
+<ul>
+<li>„Ständiger Auslöser → Anweisungsdatei“ (P4): 26 von 31; 26 von 30. Erreicht die Schwelle.</li>
+<li>„Aufgabenauslöser → Skill“ (P5): 12 von 14; 13 von 14. Erreicht die Schwelle.</li>
+<li>„Ableitbar → löschen“ (P2): 2 von 4; 1 von 4. Unter der Schwelle.</li>
+<li>„Vollständig prüfbar → Hook“ (P3): 0 von 1; nie als entscheidend genannt. Nicht gemessen.</li>
+<li>„Keine Anweisung“ (P1): nie als entscheidend genannt; 0 von 1. Nicht gemessen. Auf holdout lag sie bei 0 von 4, was die Überarbeitung zu v3 auslöste.</li>
+</ul>
+<p>Urteil nach der Regel aus Abschnitt 4.5: Die Schwellen für Ort und Schicht sind erreicht, die Regel aber nicht. Die Übereinstimmung erreicht die Schwelle bei zwei von fünf Fragen und liegt bei einer darunter, und zwei sind nicht gemessen.</p>
+<p>Die Übereinstimmung war in beiden Läufen gleich (40 von 45). Der Lauf nur mit Text verwendete neue Bewerter-Instanzen, und die globale Datei stand in ihrem Kontext. Das zeigt also nicht, dass die Datei keine Wirkung hat. Ohne die 15 Einheiten der globalen Datei lag die Übereinstimmung in beiden Läufen bei 26 von 30 (κ 0,81 und 0,80). Ohne die genannte Datei änderten sich einzelne Labels: Jeder Bewerter behielt 38 von 45 Orten bei. Alle vier Bewertungen stimmen bei 34 von 45 Einheiten überein (76 %). Sechs Einheiten legten manche Bewertungen in die Anweisungsdatei und andere in einen Skill, das ist die Grenze P4/P5. Unter den übereinstimmenden Labels sank der Anteil, der dem aktuellen Ort der Einheit entspricht, von 28 von 40 auf 24 von 40. v3 verlangt von den Bewertern, „allein anhand der Einheit, ihrer Datei und des Dateisystems“ zu entscheiden (Anhang A). Die Bedingung mit gezeigter Datei ist daher das Hauptergebnis und die Bedingung nur mit Text eine Sensitivitätsprüfung. Die Vorgabe von v3, „nach Inhalt, nicht nach der Datei, in der sie steht“ zu entscheiden, gilt nur für die Wahl zwischen Projektdatei und globaler Datei.</p>
+<p>Die Übereinstimmung bei der Schicht zeigt, dass die Bewerter dieselbe Liste von Zeichenfolgen anwenden, nicht aber, dass die Liste stimmt. In allen vier Bewertungen wurden zwei Einheiten als MACHINE markiert, die ein geteiltes Repository braucht. Die eine ist der Name eines öffentlichen Maintainers in der eigenen Anweisungsdatei dieses Repositorys. Die andere ist die Regel, dass ein Paper den Besitzer in der Autorenzeile nennt. L in der Fassung v3 würde beide aus ihren geteilten Dateien entfernen.</p>
+<p>Die fünf Uneinigkeiten mit gezeigter Datei (erst Opus, dann Sonnet; entscheidende Frage in Klammern):</p>
+<table>
+<tr><th>Einheit</th><th>Opus</th><th>Sonnet</th></tr>
+<tr><td>Projektdatei: was ein Parser-Skript akzeptiert und wie man Schlüssel registriert</td><td>NONE (P2)</td><td>REPO (P4)</td></tr>
+<tr><td>Projektdatei: „Ergebnisdatei – Experimentlog, nur anhängen“</td><td>HOOK (P3)</td><td>REPO (P4)</td></tr>
+<tr><td>Projektdatei: auf wiederverwendete Fälle verlinken, statt sie zu kopieren</td><td>SKILL (P5)</td><td>REPO (P4)</td></tr>
+<tr><td>Globale Datei: ihre eigene Präambel (Geltungsbereich, wer „er“ ist, woher Regeln kommen)</td><td>GLOBAL (P4)</td><td>NONE (P2)</td></tr>
+<tr><td>Skill: wo Entwürfe während einer Dateiübertragung abgelegt werden dürfen</td><td>GLOBAL (P4)</td><td>SKILL (P5)</td></tr>
+</table>
+<p>P2 wurde also bei vier Einheiten genannt und bei zwei übereinstimmend beurteilt, P5 bei 14 Einheiten mit zwei Uneinigkeiten. Unsicherheitsmarkierungen blieben in jeder Runde bei 36–60 % der Einheiten, auch dort, wo die Bewerter übereinstimmten. In ihren Notizen nennen die Bewerter bei fünf Einheiten von test3 die Frage „Aufgabenauslöser oder ständiger Auslöser“ als schwierigste Entscheidung.</p>
+<p>Von v1 zu v2 änderten sich drei Dinge, von v2 zu v3 vier:</p>
+<ul>
+<li>v1 → v2: Die Definition des Auslösers (Aufgabe oder ständig) ersetzte „immer aktiv oder nicht“; P3 wurde auf Einheiten beschränkt, die ein Skript vollständig entscheiden kann; die Begriffe der Schichtprüfung wurden zu einer abschließenden Liste.</li>
+<li>v2 → v3: P1 ordnet eine Erklärung derselben Stelle zu wie die Regel, die sie erklärt; ob Projekt- oder globale Datei, entscheidet der Inhalt, nicht die Datei; P2 schließt Quellen aus, nach denen der Agent erst suchen müsste; ein heuristischer Scanner gilt als Urteil.</li>
+</ul>
+
+<h3>D.4 Wie das aktuelle Setup im Vergleich zum Verfahren abschneidet</h3>
+<p>Bei den Einheiten von test3, bei denen beide Bewerter übereinstimmten (40 in jeder Bedingung), weist v3 einen anderen als den aktuellen Ort zu:</p>
+<table>
+<tr><th>Aktueller Ort</th><th>Datei gezeigt</th><th>Nur Text</th></tr>
+<tr><td>Einheiten der globalen Datei, anderswohin verschoben</td><td>0 von 14</td><td>0</td></tr>
+<tr><td>Skill-Einheiten → Anweisungsdatei</td><td>6</td><td>8</td></tr>
+<tr><td>Einheiten aus Projektdateien → Skill</td><td>4</td><td>7</td></tr>
+<tr><td>Einheiten aus Projektdateien → ableitbar</td><td>2</td><td>1</td></tr>
+<tr><td>Gesamt</td><td>12 von 40 (30 %)</td><td>16 von 40 (40 %)</td></tr>
+</table>
+<p>Als Ergebnis der Prüfung verwenden wir den Wert mit gezeigter Datei, 30 %. Der Wert nur mit Text enthält zwei Projektregeln, die Bewerter ohne die Datei einem Skill zuwiesen. P4 in v3 weist eine ganze Einheit mit ständigem Auslöser einer Anweisungsdatei zu. Mehrere der Skill-Einheiten, die es umverteilt, sind Ablaufdetails, etwa Bruchstücke von Listen. Die Debatte beschränkte die Verschiebung später auf den Pflichtsatz (Abschnitt 5.5). Diese Beschränkung wurde nicht bewertet. Mit ihr blieben einige dieser Einheiten im Skill oder würden zu Skripten. Von den 45 Einheiten von test3 sind 11 maschinenspezifisch: 3 globale, 4 aus Projektdateien und 4 aus Skills.</p>
+<p>Die Bestandsaufnahme ergänzt:</p>
+<ul>
+<li>12 von 32 Skills nennen in ihrem Inhalt einen anderen Skill, mit 21 solchen Verweisen.</li>
+<li>Drei Hook-Einträge rufen Skripte in Skill-Ordnern auf.</li>
+<li>31 von 32 Skills liegen in einem Repository mit Remote (einem privaten, gehosteten). 18 davon haben maschinenspezifische Zeilen in <code>SKILL.md</code>, 20 in versionierten Dateien. Die Bestandsaufnahme zählt nur Home-Pfade, den Hostnamen, lokale IP-Bereiche und den Namen des Besitzers. L in v3 markiert mehr, für L sind diese Zahlen daher Untergrenzen.</li>
+<li>Drei der acht Projekt-Anweisungsdateien mit Remote enthalten solche Zeilen: 2, 16 und 1 Zeilen.</li>
+<li>Die globale Datei hat 11 maschinenspezifische Zeilen, und ihr Repository hat kein Remote.</li>
+</ul>
+
+<h3>D.5 Was die Debatte klärte</h3>
+<p>Nachdem sie die Daten gesehen hatten, akzeptierten beide Seiten die Fragen P1–P5 von v2 und die Schichtprüfung.</p>
+<p>Die befürwortende Seite zog drei Dinge zurück: „Skill plus eine Auslöserzeile in der Anweisungsdatei“ für Routinepflichten, eine Schwelle von drei Sätzen für das Anlegen eines Skills und einen eigenen Karten-Skill für Pfade.</p>
+<p>Die Gegenseite zeigte, was P4 kostet. Vier Skills haben ständige Auslöser: Commit, Ticket, Gedächtnis und parallele Arbeit. Ihre Inhalte umfassen zusammen 38,7 KB, und würde man sie vollständig verschieben, wäre die globale Datei 3,3-mal so groß. Beide Seiten einigten sich dann auf zwei Punkte, die nach v3 kamen und nicht bewertet wurden:</p>
+<ul>
+<li>Nur der Pflichtsatz wird in die Anweisungsdatei verschoben.</li>
+<li>Die Details über diesen Satz hinaus kommen nicht in einen Skill. Sie werden zu einem Skript, auf das die Regel verweist, oder sie entfallen, wenn Sitzungen ohne sie keine Fehler zeigen.</li>
+</ul>
+<p>Ein Punkt blieb offen. Die befürwortende Seite wollte einen Hook, der die Pflicht bei der Handlung einspeist, als eigenen Ort. Die Gegenseite lässt das nur als Eskalation nach festgehaltenen Verstößen zu. Sie begründet das damit, dass der Text erst ankommt, wenn der Aufruf schon geschrieben ist, und dass eine zweite Kopie gegen „ein Ort je Satz“ verstößt. Unsere Daten entscheiden diesen Punkt nicht.</p>
+
+<h2>Anhang E: Die Platzierungsrichtlinie im Detail (Abschnitt 3)</h2>
+<p>Dies ist v3 in der Form, in der die Bewerter sie verwendeten, gekürzt. Anhang A gibt den bewerteten Text wörtlich wieder. Die Richtlinie wird auf jeweils eine Einheit angewandt, und die Einheit wird als Ganzes bewertet. Die erste zutreffende Frage entscheidet. (Der bewertete Text spricht von „P1–P6“, hat aber nur fünf Fragen.)</p>
+<p>Begriffe:</p>
+<ul>
+<li><b>Aufgabenauslöser.</b> Die Art der Aufgabe lässt sich allein aus der Anfrage des Nutzers ablesen, vor jedem Werkzeugaufruf („schreib ein Dockerfile“, „schreib ein Paper“, „prüf das“).</li>
+<li><b>Ständiger Auslöser.</b> Alles andere: jede Antwort oder jeder Zug oder eine Handlung, die in vielen verschiedenen Aufgaben vorkommt (Commit, Ticket anlegen, abschließen, delegieren, ins Gedächtnis schreiben, Code durchsuchen, einen Ablauf ändern).</li>
+<li><b>Ortsangabe.</b> Eine Einheit, die sagt, wo etwas liegt oder was eine Datei enthält (ein Pfad, eine Datei, ein Befehl).</li>
+</ul>
+<p>Die Fragen:</p>
+<ol>
+<li><b>P1 OTHER.</b> Die Einheit enthält keine Pflicht, keinen Schritt und keine Ortsangabe und ist auch nicht die Begründung für eines davon. Sie beschreibt nur, wie ein Produkt funktioniert, eine Entscheidung, offene Arbeit oder Geschichte → in dessen Dokumentation, einen Entscheidungsbericht, ein Ticket oder das Gedächtnis. Eine Einheit, die eine Regel, einen Schritt oder ein Werkzeugverhalten aus derselben Datei erklärt, gehört dorthin, wo diese Regel hingehört.</li>
+<li><b>P2 NONE.</b> Ableitbar: Der Agent würde für die Aufgabe ohnehin eine Datei lesen oder einen Befehl ausführen, der dasselbe sagt (Code, Konfiguration, <code>--help</code>, ein Schema, eine README, die die Aufgabe öffnet, der Kopf der Datei, die Git-Historie). Das gilt auch für eine Einheit, die nur einen anderen Skill nennt, um dorthin zu verweisen. Eine Quelle, nach der der Agent erst suchen müsste, zählt nicht. → löschen.</li>
+<li><b>P3 HOOK.</b> Ein Skript kann jeden Teil anhand der Eingabe des Werkzeugaufrufs oder des Zustands des Repositorys entscheiden, ohne Urteil eines Modells → Hook oder Berechtigungsregel. Ein heuristischer Scanner, der Fälle übersehen kann, gilt als Urteil. Braucht irgendein Teil ein Urteil, geht es weiter zur nächsten Frage. Ein Hook kann den prüfbaren Teil trotzdem durchsetzen.</li>
+<li><b>P4 Anweisungsdatei.</b> Ein ständiger Auslöser oder eine Ortsangabe, die außerhalb der Aufgabe eines einzelnen Skills gebraucht wird. Sie gehört in die Projektdatei, wenn sie etwas nennt, das nur in einem Repository existiert, und sonst in die globale Datei. Entschieden wird nach Inhalt, nicht nach der Datei, in der sie steht. Eine Pflicht mit ständigem Auslöser steht als Text in einer Anweisungsdatei, oder ein Hook speist sie bei der Handlung ein. Sie steht nie nur in einem Skill.</li>
+<li><b>P5 SKILL.</b> Ein Aufgabenauslöser, auch eine Ortsangabe, die nur die Aufgabe eines Skills braucht → der Skill, dessen Beschreibung die Aufgabe abdeckt, oder ein neuer.</li>
+</ol>
+<p>Die Schichtprüfung <b>L</b>: Eine Einheit ist MACHINE, wenn sie einen absoluten oder Home-Pfad, einen Hostnamen, eine IP-Adresse oder einen Port, den Namen einer Person oder eine datierte Entscheidung einer namentlich genannten Person enthält. Namen von Befehlen, Werkzeugen und Modellen, Pfade relativ zum Repository und „der Nutzer“ sind PORTABLE. Maschinenspezifischer Inhalt wird nie in ein Repository mit Remote committet. Er liegt in einer lokalen Schicht: in der globalen Anweisungsdatei und in Hooks unter Versionsverwaltung ohne Remote oder in einer lokalen Datei, die ein Hook beim Sitzungsstart ausgibt. Claude Code liest nie eine Datei <code>AGENTS.local</code>, und eine lokale Datei <code>CLAUDE.local</code> hindert es daran, <code>AGENTS.md</code> zu lesen [2].</p>
+<p>Unbewertete Vorschläge, die aus der Debatte und der Prüfung folgen:</p>
+<ul>
+<li><b>Grenze für P4.</b> Nur der Pflichtsatz eines Skills mit ständigem Auslöser gehört in die Anweisungsdatei. Für die vier solchen Skills (Commit, Ticket, Gedächtnis, parallele Arbeit) enthält die globale Datei diesen Satz bereits. Jede ihrer Regeln A2, A6, B1 und A5 nennt die Pflicht und den Skill. So leitet A2 Committen, Pushen und Mergen bei geprüfter Arbeit im Auftrag über <code>git-workflow</code>, mit der vorab erteilten Freigabe des Besitzers. B1 macht <code>using-brain</code> in jeder Sitzung verpflichtend. Der Agent schlägt vor dem Start nach, was gespeichert ist, und speichert vor Sitzungsende jede geeignete dauerhafte Erkenntnis. Für diese vier Skills wird also nichts verschoben. Andere Routinehandlungen, etwa das Bearbeiten einer Skill-Datei, haben keine solche Regel. Offen sind die Details der Skills, die selten geladen werden. Ein beobachtender Vergleich der Fehler mit und ohne Skill kann das nicht entscheiden, weil nur 2 und 5 Sitzungen ihn luden und dies selbst wählten. Nötig ist ein Eingriff. Ein Hook lädt den Skill in abwechselnden Sitzungen, das Fehlermaß (etwa in der Historie gefundene Verstöße gegen Commit-Regeln) wird vorher festgelegt, und die Fallzahl ergibt sich aus der beobachteten Fehlerrate. Bis dahin bleiben die Details, wo sie sind.</li>
+<li><b>Engere Schichtprüfung.</b> Als MACHINE gilt nur eine Aussage, die nur auf diesem Rechner stimmt: Home- und absolute Pfade, der Hostname, lokale Adressen und Ports, private Konten. Der Name einer Person allein macht eine Einheit nicht zu MACHINE. Der Name eines Maintainers und eine Autorschaftsregel, die den Besitzer nennt, bleiben daher in ihren geteilten Dateien. Die Bestandsaufnahme zählt auch den Namen des Besitzers, unter dieser Prüfung sind ihre Zahlen also Kandidaten für eine Durchsicht, keine bestätigten Verstöße.</li>
+<li><b>Portable Skills.</b> Ein Skill nennt keinen anderen Skill und führt keine Datei außerhalb seines Ordners aus. Gemeinsamer Code wird zu einem Befehl im PATH. Hooks rufen Befehle auf, nie Pfade in einem Skill.</li>
+<li><b>Budget.</b> Ein Skript prüft, dass die globale Datei und die größte Projektdatei zusammen höchstens 28 KiB umfassen, also die Codex-Grenze [5] mit Reserve. Heute umfassen sie 30,7 KB, etwa 2 KB zu viel. Welche 2 KB wegfallen sollen, entscheidet diese Studie nicht.</li>
+<li><b>Hook-Einspeisung bei einer Handlung</b> bleibt eine offene Option. Als Ort empfehlen wir sie erst, wenn sie gegen reinen Text gemessen ist.</li>
+</ul>
+
+<h2>Anhang F: Diskussion im Detail (Abschnitt 6; F.3 nur hier)</h2>
+<h3>F.1 Die sechs Positionen des Besitzers</h3>
+<p>Jeder Punkt gibt eine Gestaltungsposition des Besitzers sinngemäß wieder und danach, was unsere Daten dazu sagen.</p>
+<ol>
+<li><b>Welcher Inhalt in die Anweisungsdatei und welcher in einen Skill gehört, muss eindeutig sein.</b> Jede Auslöserfrage erreichte ihre Schwelle von 2/3 je Frage. Die Schwelle von 0,85 gilt für die Übereinstimmung beim Ort insgesamt. Unabhängige Bewerter stimmten in beiden Bedingungen bei P4 zu 84–87 % und bei P5 zu 86–93 % überein, bei jeweils 14–31 Einheiten. Eindeutig ist die Regel als Ganzes noch nicht: Bei P2 lag die Übereinstimmung unter ihrer Schwelle, und P1 und P3 sind ungetestet.</li>
+<li><b>Die Anweisungsdatei soll wie ein Skill funktionieren: Sie verweist auf einen Index, statt eine lange Pfadtabelle zu enthalten.</b> Ein Skill wurde vor 6 % der Routinehandlungen geladen, und einen Pfad nachzuschlagen ist Routine. Ob eine Index-Datei gelesen wird, haben wir nicht gemessen. Ob eine Ortsangabe, die viele Aufgaben brauchen, als eine Zeile in der Anweisungsdatei besser aufgehoben ist, ist daher ungetestet. Ortsangaben, die die Aufgabe eines einzelnen Skills braucht, gehören in diesen Skill.</li>
+<li><b>Die Pfadkarte soll ein Skill sein.</b> Beide Debattenseiten zogen diesen Vorschlag zurück, weil die Karte einen ständigen Auslöser hat. Wie oft ein solcher Skill geladen würde, wurde nicht gemessen.</li>
+<li><b>Skills enthalten keine Verweise auf andere Skills; sie sind unabhängig von Modell und Harness und überschneiden sich nicht.</b> P2 würde eine Einheit löschen, die nur auf einen anderen Skill verweist. Bei P2 lag die Übereinstimmung aber unter ihrer Schwelle, das Verfahren kann das also noch nicht entscheiden. Das Setup hat heute 21 solche Verweise.</li>
+<li><b>Einen Skill per Hook zu laden oder ihn in der Anweisungsdatei zu nennen, ist in Ordnung, weil beides zur systemspezifischen Schicht gehört.</b>
+<ul>
+<li>Das Argument mit der Schicht trägt.</li>
+<li>Wo die Anweisungsdatei den Skill nennt, wurde er vor Routinehandlungen trotzdem selten geladen (2 von 76 Commits). Sitzungen ohne die Nennung zum Vergleich haben wir nicht.</li>
+<li>Ein Hook beim Sitzungsstart lädt Text in jede Sitzung, in der er läuft. Die Harness kann lange Ausgaben auf eine Vorschau von 2 KB kürzen, der Inhalt kommt dann also nicht unbedingt vollständig an.</li>
+</ul></li>
+<li><b>Systemspezifischer Inhalt bleibt aus Commits heraus.</b>
+<ul>
+<li>Die Schichtprüfung ist zuverlässig (100 % Übereinstimmung bei drei Bewertungen), markiert in der bewerteten Fassung aber auch Namen, die ein geteiltes Repository braucht. Die engere Prüfung aus Anhang E soll das beheben und ist ungetestet.</li>
+<li>Nach der Liste der Bestandsaufnahme enthalten heute 18 geteilte Skills und 3 geteilte Projektdateien mögliche maschinenspezifische Zeilen. Jede davon muss unter der engeren Prüfung durchgesehen werden.</li>
+<li>Beide Debattenseiten verstanden Committen als Teilen über ein Remote. Nach dieser Lesart bleibt eine lokale Versionsverwaltung der Maschinenschicht erlaubt, und Regeländerungen bleiben umkehrbar.</li>
+<li>Meint die Position dagegen überhaupt keine Versionsverwaltung, geht die Historie der Maschinenschicht verloren. Diese Wahl liegt beim Besitzer.</li>
+</ul></li>
+</ol>
+
+<h3>F.2 Kann ein einziger Context-Engineering-Skill ein System in Ordnung halten?</h3>
+<p>Ein Skill kann das Platzierungsverfahren aufnehmen. Der bewertete Text umfasst 3,3 KB und passt in den Inhalt eines Skills. Ob ein Skill das gesamte Wissen fassen kann, das man braucht, um ein System zu prüfen und einzurichten, haben wir nicht getestet. Der Context-Engineering-Skill des Setups enthält bereits die meisten Teile des Verfahrens.</p>
+<p>Dass man sich darauf verlassen kann, dass dieser Skill jede Prüfung übernimmt, stützen unsere Daten nicht:</p>
+<ul>
+<li><b>Er wurde selten geladen, wenn er gebraucht wurde.</b> Er wurde vor 1 von 9 Bearbeitungen von Anweisungsdateien geladen (Intervall 0,02–0,44). Der Skill zum Schreiben von Skills wurde vor 1 von 9 Skill-Bearbeitungen geladen. Ein Laden zeigt nicht, dass Regeln befolgt wurden, und Bearbeitungen ohne den Skill können trotzdem richtig gewesen sein.</li>
+<li><b>Er liegt nahe an seiner Größengrenze.</b> Sein Inhalt umfasst 17,9 KB, etwa 4.500 Tokens, bei einer Empfehlung der Spezifikation von unter 5.000 [1]. Dazu kommen 49,5 KB Referenzdateien.</li>
+<li><b>Er besteht weder die Schichtprüfung noch den Vorschlag für portable Skills.</b> Er nennt drei andere Skills, entgegen dem unbewerteten Vorschlag für portable Skills (Anhang E). Er enthält maschinenspezifische Zeilen (4 im Inhalt, 16 in seinen versionierten Dateien), entgegen L.</li>
+</ul>
+<p>Aus der Platzierung folgt ein ungetesteter Vorschlag. Der Skill behält das portable Verfahren, weil Einrichten oder Prüfen eine angefragte Aufgabe ist. Ein Skript übernimmt die mechanischen Prüfungen. Das Bestandsskript dieser Studie zählt bereits Verweise zwischen Skills, maschinenspezifische Zeichenfolgen in geteilten Repositories und Größen, kann die Platzierung nach P1–P5 aber nicht beurteilen. Ein lokaler Adapter enthält den maschinenspezifischen Teil. Ob ein Hook das Verfahren in den Kontext holen soll, wenn eine Kontextdatei bearbeitet wird, ist der offene Punkt der Debatte.</p>
+
+<h3>F.3 Wie sich das System laufend verbessert</h3>
+<p>Die Begleitstudie schlägt einen Kreislauf vor [11]. Befunde werden der betroffenen Regel zugeordnet, jede Änderung wird festgehalten und auf ihre Wirkung geprüft, und ein wiederkehrendes Versagen wird von Text zu einem Mechanismus und dann zum Besitzer eskaliert, statt Sätze anzuhängen. Ein unabhängiges Review von sechs Vorschlägen dieser Studie fand bei fünf schwere Mängel [16]:</p>
+<ul>
+<li>Die Freigabeprüfung für Regeln, die vom Besitzer stammen, lässt eine Änderung durch, wenn die Regel keinen Herkunftseintrag hat. 24 von 70 Regeln haben keinen und könnten daher ohne Freigabe des Besitzers geändert werden.</li>
+<li>Die Eskalation zum Besitzer endet in einem Kanal, der laut Begleitstudie ungenutzt ist.</li>
+<li>Die Wirkungsprüfung sollte noch nicht übernommen werden, weil die Daten zu wenig Teststärke bieten.</li>
+</ul>
+<p>Der Kreislauf ist daher ein Vorschlag, kein etablierter Mechanismus. Diese Studie liefert ihm zwei Bausteine, die beide als Teil eines Kreislaufs ungetestet sind:</p>
+<ul>
+<li><b>Wohin eine Korrektur gehört.</b> P4 und P5, bei denen die Bewerter übereinstimmten, können einen neuen oder geänderten Satz zuordnen.</li>
+<li><b>Eine mechanische Prüfung.</b> Bei jeder Änderung zählt das Bestandsskript maschinenspezifische Zeichenfolgen nach seiner eigenen Definition, Skills, die andere Skills nennen, und Größen. Die Platzierung kann es nicht beurteilen.</li>
+</ul>
+<p>Ob eine Änderung an einer Routineregel gewirkt hat, kann das Laden von Skills nicht zeigen. Ein Laden zeigt nicht, dass Regeln befolgt wurden, und die Quoten waren für alle vier gemessenen Routine-Skills niedrig, bei zweien auf nur je 9 Handlungen. Wie sich das System selbst verbessern soll, klärt diese Studie daher nicht.</p>
+
+<h3>F.4 Verhältnis zu Herstellerempfehlungen</h3>
+<p>Die Aufteilung der Hersteller, „Fakten und immer geltende Regeln in die Datei, Abläufe in Skills“ [2]–[4], sagt nicht, wohin ein Ablauf gehört, der während einer Routinehandlung gebraucht wird. In unseren Daten wurde der Commit-Skill vor 3 % der Commits geladen, obwohl die globale Datei ihn nennt. Das passt zur Beobachtung des Herstellers, dass ein Skill oft ungenutzt bleibt. Es passt nicht zu den „95%+“ desselben Herstellers mit einer ausdrücklichen Anweisung [8]. Abschnitt 6.3 bespricht den Unterschied. Die niedrige Quote zeigt nicht, dass die Commit-Regel missachtet wurde. Die globale Datei nennt Commit-Regeln auch selbst, und Ergebnisse haben wir nicht gemessen.</p>
+
+<h2>Anhang G: Grenzen im Detail (Abschnitt 7)</h2>
+<ul>
+<li><b>Fälle sind keine Sitzungen.</b> Die 159 Routinefälle sind Paare aus Sitzung und Handlung, und eine Sitzung kann bis zu vier beitragen. Vier der Commit-Fälle stammen aus Sitzungen eines anderen Experiments, die als interaktiv gestartet gekennzeichnet sind. Die Anweisungsdateien gehen in ihrem heutigen Stand ein. Ihren Wortlaut zur Zeit jeder früheren Sitzung haben wir nicht rekonstruiert.</li>
+<li><b>Die Ladeerkennung ist nur teilweise validiert.</b> Das Audit bestätigte alle zehn Ladevorgänge der ersten Ausgabe in den Protokollen und las die falschen Texttreffer. Nach übersehenen Ladevorgängen oder seltenen Schreibweisen einer Handlung hat niemand systematisch gesucht. Die Ticketzählung fiel von 9 auf 5, als sich die Erkennung änderte (Anhang C.5).</li>
+<li><b>Protokolle fehlen.</b> Von den 191 Fällen der ersten Ausgabe lassen sich 17 nicht mehr prüfen: 6 Commits, 10 Tickets und 1 Anweisungsdatei.</li>
+<li><b>Die Ticketquote gilt nur für diesen Zeitraum.</b> In späteren Sitzungen mit anderen Modellen und neu geschriebenen Regeln wurde der Ticket-Skill vor der Handlung in 4 von 8 Sitzungen von Claude Opus 5.6 und in 5 von 10 von GPT-6.3 Astra geladen. Beim Commit-Skill waren es 1 von 11 und 1 von 5 [12].</li>
+<li><b>Ein Laden zeigt nicht, dass Regeln befolgt wurden.</b> Wir zählen, ob ein Skill geladen wurde, nicht, ob die Handlung richtig ausgeführt wurde. Skill-Inhalte können auch ankommen, ohne gezählt zu werden: über die eigenen Regeln der globalen Datei, Hook-Texte, Referenzdateien, einen fortgesetzten Verlauf oder einen Subagenten.</li>
+<li><b>Die Arme sind nicht vergleichbar.</b> Routine- und Review-Arm unterscheiden sich im Skill, in der Art der Sitzung, im Maß (vor der Handlung gegenüber beliebiger Zeit) und in der Häufigkeit. Kein Arm hat eine Kontrolle.</li>
+<li><b>Anfragen werden über Schlüsselwörter erkannt.</b> Der Arm mit Review-Anfragen nutzt einen regulären Ausdruck und eine Längengrenze, und 9 von 27 Treffern waren echte Anfragen. Die leitende Modellsitzung beurteilte sie anhand von Ausschnitten, ohne zweiten Prüfer. Nur Review-Anfragen kamen oft genug vor. Die meisten Treffer sind Aufgaben, die eine andere Sitzung geschickt hat, nicht vom Besitzer getippte.</li>
+<li><b>Manche Ladevorgänge werden nicht gezählt.</b> Ein Bash-Befehl, der eine Skill-Datei mit <code>grep</code>, <code>tail</code>, <code>rg</code> oder <code>awk</code> liest, zählt nicht als Laden.</li>
+<li><b>Die Schichtprüfung ist nicht validiert.</b> Die Übereinstimmung bei L zeigt Zuverlässigkeit. Zwei Gegenbeispiele zeigen, dass L in der bewerteten Fassung Einheiten markiert, die ein geteiltes Repository braucht.</li>
+<li><b>Ein Setup, ein Nutzer, eine Harness für die Ladedaten.</b> Codex und die dritte Harness wurden nicht ausgewertet.</li>
+<li><b>Die Abdeckung der Hooks ist unbekannt.</b> Die Ausgabe von Hooks ist in 182 von 1.387 Protokollen festgehalten, und der gelieferte Teil kann eine Vorschau sein.</li>
+<li><b>Das Ergebnis zum Hook beruht auf Beobachtung.</b> Die 35 von 50 sind eine Abfolge ohne Basisrate.</li>
+<li><b>Die Bewerter sind Modelle eines Herstellers.</b> Opus 5.5 und Sonnet 5.5 können dieselben Fehler machen. Kein Mensch hat die Einheiten bewertet, und die Übereinstimmung mit der Zuordnung des Besitzers haben wir nicht gemessen.</li>
+<li><b>Eine Sitzung erledigte den Großteil der Arbeit.</b> Die leitende Sitzung schrieb die Richtlinie, zog die Stichproben und berechnete die Übereinstimmung. Die Bewerter waren von ihr unabhängig.</li>
+<li><b>Entwicklung an einem Teil der Daten.</b> Die Richtlinie wurde zweimal anhand von Uneinigkeiten der Bewerter überarbeitet. Nur test3 wurde nicht zur Überarbeitung verwendet. Die Schwellen wurden nach zwei Runden festgelegt.</li>
+<li><b>Zwei Fragen sind ungetestet, und bei einer lag die Übereinstimmung unter ihrer Schwelle.</b> P1 und P3 kamen in realen Dateien zu selten vor, um sie zu testen. Bei P2 lag die Übereinstimmung unter ihrer Schwelle. Die Korrektur der Gegenseite, dass Bewerter bei P2 und P3 die Datei, den Befehl oder die Prüfung nennen müssen, ist nicht gemessen.</li>
+<li><b>Das abgedruckte Verfahren ist gekürzt.</b> Abschnitt 3 und Anhang E kürzen v3. Anhang A gibt den bewerteten Text wieder. Die Vorschläge danach wurden nicht bewertet.</li>
+<li><b>Tokenschätzung.</b> Bytes/4 ist eine Näherung. Die Werte der ersten Anfrage enthalten den Prompt der Harness und den fortgesetzten Verlauf.</li>
+</ul>
+
+<h2>Anhang H: Einleitung und Umgebung im Detail (Abschnitte 1 und 2)</h2>
+<h3>H.1 Einleitung</h3>
+<p>Die ständigen Anweisungen eines Agenten können an mehreren Orten stehen, und jeder Ort wird anders geladen:</p>
+<ul>
+<li><b>Anweisungsdatei.</b> Sie wird zu Beginn vollständig geladen und bleibt in jedem Zug erhalten. Eine globale Datei gilt für alle Arbeit, eine Projektdatei innerhalb eines Repositorys.</li>
+<li><b>Skill.</b> Ein Ordner mit einer Datei <code>SKILL.md</code>. Name und einzeilige Beschreibung sind für den Agenten immer sichtbar. Inhalt und Referenzdateien werden erst geladen, wenn der Agent entscheidet, dass die Aufgabe sie braucht. Das nennt man Progressive Disclosure [1].</li>
+<li><b>Hook.</b> Ein Skript, das die Harness bei einem festen Ereignis ausführt: beim Sitzungsstart oder vor oder nach einem Werkzeugaufruf. Ein Hook kann den Aufruf blockieren oder in diesem Moment Text in den Kontext des Agenten einfügen.</li>
+<li><b>Anderswo oder nirgends.</b> Fakten, die der Agent ohnehin liest (Code, Konfiguration, <code>--help</code>), brauchen keine Kopie. Entscheidungen, Pläne und Geschichte gehören in Dokumentation, Entscheidungsberichte und Tickets.</li>
+</ul>
+<p>Der Besitzer des hier untersuchten Setups hatte zwei Anliegen. Erstens wollte er eine eindeutige Regel dafür, welcher Satz wohin gehört. Zweitens wollte er wissen, welche Teile öffentlich sein dürfen und welche maschinenspezifisch sind. Außerdem formulierte er sechs Positionen zum Testen (Abschnitt 6.1) und ergänzte später zwei Fragen:</p>
+<ul>
+<li>Kann ein einziger Context-Engineering-Skill das gesamte Wissen fassen, das man braucht, um ein solches System zu prüfen und einzurichten?</li>
+<li>Wie verbessert ein solches System laufend seine eigenen Inhalte?</li>
+</ul>
+
+<h3>H.2 Bisherige Arbeiten und Beitrag</h3>
+<p>Suchen: Am 2026-12-03 führte ein Literatur-Subagent vier Websuchen aus: <i>"skill invocation rate" OR "skill activation" agent skills measurement 2026</i>; <i>AGENTS.md CLAUDE.md placement guideline inter-rater agreement</i>; <i>"agent skills" "not triggered" OR "undertriggering" evaluation</i>; <i>where to put instructions CLAUDE.md vs skills vs hooks measurement</i>. Außerdem las er die Herstellerdokumentation auf ihren Primärseiten [1]–[5].</p>
+<p>Die Empfehlungen der Hersteller stimmen in einer Aufteilung überein:</p>
+<ul>
+<li>Die Anweisungsdatei enthält Fakten und Regeln, die der Agent in jeder Sitzung braucht und nicht aus dem Code ableiten kann. Sie soll unter 200 Zeilen bleiben.</li>
+<li>Abläufe gehören in Skills.</li>
+<li>Regeln, die jedes Mal gelten müssen, gehören in Hooks oder Berechtigungsregeln [2]–[4].</li>
+<li>Codex hört bei 32 KiB auf, Anweisungsdateien zu lesen [5].</li>
+</ul>
+<p>Drei Studien messen Wirkungen von Anweisungsdateien:</p>
+<ul>
+<li>Gloaguen et al. fanden, dass von Modellen geschriebene Dateien den Aufgabenerfolg nicht erhöhten (−0,5 und −2 Prozentpunkte, nicht signifikant), die Kosten aber um 20–23 % steigerten [6].</li>
+<li>Lulla et al. fanden, dass Anweisungsdateien die mediane Laufzeit um 28,6 % verkürzten [7].</li>
+<li>Ein Hersteller-Blog berichtet, dass ein Skill in 56 % seiner Evaluationsfälle nie aufgerufen wurde. Eine ausdrückliche Anweisung in der Anweisungsdatei hob die Aufrufquote auf „95%+“. Die Erfolgsquote lag bei 53 % ohne Doku, ebenfalls bei 53 % mit dem Skill, bei 79 % mit einer ausdrücklichen Anweisung, den Skill zu nutzen, und bei 100 % mit einem Doku-Index direkt in der Anweisungsdatei. Eine Fallzahl nennt der Blog nicht [8].</li>
+</ul>
+<p>Zwei weitere Arbeiten sind eng verwandt. Ein Registered Report plant, an synthetischen Aufgaben zu messen, wie oft Skills aufgerufen werden, mit kontextuellen Anweisungen als einem geprüften Faktor, und berichtet noch keine Ergebnisse [9]. Ein Benchmark zeigt, dass kuratierte Skills die Erfolgsquoten erhöhen [10]. Die Praxisleitfäden zur Platzierung, auf die die Suchen stießen, messen nichts. Wir fanden keine Studie, die eines von zwei Dingen misst: wie oft ein Skill geladen wird, wenn sein Auslöser in realen Sitzungen eintritt, oder ob zwei Bewerter übereinstimmen, wenn sie reale Anweisungssätze diesen Orten zuordnen.</p>
+<p>Beitrag:</p>
+<ul>
+<li>Eine Messung, ob Skills vor Routinehandlungen geladen werden, in 890 realen interaktiven Sitzungen. Frühere Arbeit [8] zeigte, dass Skills bei synthetischen Evaluationsaufgaben oft ungenutzt bleiben. Unsere Messung ergänzt, dass in realen Sitzungen ein Skill, den eine Regel der Anweisungsdatei nennt, vor nur 7 von 141 Routinehandlungen geladen wurde. Sitzungen ohne die Regel haben wir nicht, das zeigt also nicht, dass die Regel keine Wirkung hat. In der Evaluation des Herstellers erhöhte eine ausdrückliche Anweisung sowohl die Aufrufquote als auch die Erfolgsquote [8].</li>
+<li>Ein Platzierungsverfahren, dessen Übereinstimmung an einer neuen Stichprobe von 45 realen Anweisungseinheiten gemessen wurde, mit und ohne gezeigte Datei der Einheit, nach zwei Entwicklungsrunden mit je 45 Einheiten.</li>
+<li>Eine Prüfung eines realen Setups anhand des Verfahrens.</li>
+</ul>
+
+<h3>H.3 Umgebung</h3>
+<p>Das Setup gehört einem Entwickler. Es betreibt auf einem Linux-Rechner mit vielen parallelen Agentensitzungen drei Harnesses: Claude Code, Codex und den Coding-Agenten Pi. Eine Harness ist ein Programm, das ein Modell mit seinen Werkzeugen ausführt und seine Anweisungen lädt. Die Teile sind:</p>
+<ul>
+<li>eine globale Anweisungsdatei: 93 Zeilen, 16,5 KB, 70 Regeln, nummeriert nach Abschnittsbuchstaben (A2 ist die zweite Regel von Abschnitt A, „Freigaben“);</li>
+<li>zehn Projekt-Anweisungsdateien und eine Koordinator-Datei;</li>
+<li>32 globale Skills, sieben davon aus Anwendungs-Repositories eingebunden;</li>
+<li>vier Hooks beim Sitzungsstart: Ein gemeinsamer Gedächtnisspeicher gibt 12,6 KB Leseanweisungen aus, ein Ticket-Board gibt neue Anfragen aus, dazu eine Umgebungsübersicht und ein Link-Aktualisierer;</li>
+<li>Hooks vor Werkzeugaufrufen: drei Schutzprüfungen und ein Board-Hinweis bei Commits.</li>
+</ul>
+<p>Regeln der globalen Datei nennen zehn Skills. So nennt die Commit-Regel <code>git-workflow</code>. Eine Begleitstudie zum selben Setup untersucht, wie sich Anweisungen mit der Zeit verbessern, durch Messen, Eskalieren und Größenbudgets [11]. Dieser Bericht fragt, wohin jedes Stück gehört. Wo sich die Themen überschneiden, zitiert er [11] und wiederholt deren Inhalt nicht.</p>
+
+</main>
+</body>
+</html>

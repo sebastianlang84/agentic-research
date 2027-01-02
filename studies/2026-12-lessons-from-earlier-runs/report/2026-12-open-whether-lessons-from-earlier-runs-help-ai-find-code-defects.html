@@ -48,19 +48,18 @@
 <body>
 <main>
 <h1>It remains open whether lessons from earlier runs help an AI find code defects</h1>
-<div class="sub"><b>Sebastian Lang</b> commissioned the study · <b>Claude Opus 5.6</b> (Anthropic) planned the study, wrote the lessons, searched for the defects, analyzed the data, wrote this report and audited the finished study, in separate sessions · <b>GPT-6.3 Astra</b> (OpenAI) judged every reported defect and reviewed this report, in separate sessions · December 2026</div>
+<div class="sub"><b>Sebastian Lang</b> commissioned the study · <b>Claude Opus 5.6</b> (Anthropic) planned the study, wrote the lessons, searched for the defects, analyzed the data, wrote this report and audited the finished study, in separate sessions · <b>GPT-6.3 Astra</b> (OpenAI) judged every reported defect and reviewed this report, in separate sessions · December 2026, corrected January 2027</div>
 <div class="key">
 <p><b>Question.</b> AI here means software that can read and write text and program code. Code is the written instructions a computer program consists of. We told such an AI to search code for defects, meaning places where the program works incorrectly. Beforehand, an AI had written short notes from the results of earlier searches: where to look and what to check. We call these notes lessons. Does the AI find more defects when it is given the lessons along with its task?</p>
-<p><b>Answer.</b> This small first study cannot tell. We took three computer programs and used their code as it stood on different days, 12 versions in all. The AI searched each version once without and once with lessons. It could report at most five defects per search. A second AI checked each report against the code. On average, it confirmed 4.92 defects per search without lessons and 4.50 with lessons. Every search without lessons had already reported five, so lessons could not add any.</p>
+<p><b>Answer.</b> In this small first study, lessons did not raise the number. With lessons, the AI found 4.50 confirmed defects per search on average, and without lessons 4.92. We took three computer programs and used their code as it stood on different days, 12 versions in all. The AI searched each version once without and once with lessons. A second AI checked each reported defect against the code. But a search could report at most five defects, and every search without lessons had already reported five. The study therefore cannot tell whether lessons help.</p>
 <p><b>So what.</b> Before you add lessons, check whether your AI already reports as many defects as it may. If it does, lessons cannot raise the number.</p>
 </div>
 <h2>Abstract</h2>
-<p><b>This pilot study cannot decide whether lessons from earlier runs help an AI find more code defects.</b> The runs without lessons had already used every place for a finding.</p>
+<p><b>With lessons from earlier runs, an AI found 4.50 confirmed code defects per run, and without them 4.92.</b> The runs without lessons had already used every place for a finding, so this pilot study cannot decide whether lessons help.</p>
 <h3>What we did</h3>
-<p>Claude Opus 5.6 condensed 105 earlier findings into 28 lessons. It then searched 12 later snapshots of three private applications, each once without and once with lessons. GPT-6.3 Astra checked each finding against the code without knowing the kind of run.</p>
+<p>Claude Opus 5.6 condensed 105 earlier findings into 28 lessons. It then searched 12 later snapshots of three applications, each once without and once with lessons. GPT-6.3 Astra checked each finding against the code without knowing the kind of run.</p>
 <h3>What came out</h3>
 <ul>
-<li><b>No higher number.</b> The judge confirmed 4.92 findings per run without lessons and 4.50 with lessons.</li>
 <li><b>No room for more reports.</b> Runs without lessons filled all 60 places.</li>
 <li><b>Same cost.</b> A run cost $2.92 without and $2.91 with lessons.</li>
 </ul>
@@ -77,7 +76,7 @@
 <p><b>Searches:</b> On 2026-12-25 we ran 24 web searches. Topics included “experience memory code review agent”, “vulnerability detection LLM agent memory of past findings” and “self-generated skills or lessons do not help coding agents”.</p>
 <p>Lessons can help a lot when a task needs knowledge from earlier work. In the FrontierMemory test, which was built that way, a model solved 6.7% of the tasks without lessons and 77.8% with lessons from a stronger model [1]. A study on repairing known defects found no gain [2]. The agent solved 42% of the tasks without memory, 31% with lessons from other tasks alone and 40% with the full memory system.</p>
 <p>Two studies tested learned guidance for finding security defects. In EvoHunt, one model found 6 of 371 known defects without a learned guide and 23 with it [3]. A second model improved from 36 to 42. In StageGate-RSI, an agent decided whether given code was defective [4]. Learned rules that were only added to the assignment changed almost nothing. Rewriting the assignment brought a small gain overall, but the agent then recognized a smaller share of the real defects.</p>
-<p><b>Contribution:</b> The question is therefore not new. We add a small paired test on defects of any kind in private applications. It uses a strong model and a judge from another vendor that does not know the kind of run. We found no earlier study with this combination.</p>
+<p><b>Contribution:</b> The question is therefore not new. We add a small paired test on defects of any kind in one developer’s applications. It uses a strong model and a judge from another vendor that does not know the kind of run. We found no earlier study combining these.</p>
 <h2>Method</h2>
 <p>This pilot study was meant to measure how much the results vary, whether there is room for improvement and what a run costs. A larger study would have followed only if the pilot met four conditions.</p>
 <h3>Lessons</h3>
@@ -140,7 +139,7 @@
 <p>The pilot could hardly have shown a benefit. Every run without lessons reported five findings, the most it could. In the strictest counts, up to 9 of the 60 reports did not count, so more confirmed findings were possible there. Better or more important findings would have been possible, but we did not measure that.</p>
 <p>Four runs with lessons stopped at four findings. We do not know why. The lessons ask for proof and warn against incomplete claims, so they may have made the agent more cautious. The runs with lessons also reported none of the five findings on unused parts. Chance may explain both, because each snapshot was searched only once per assignment.</p>
 <p>Two features of the test may leave less room for a benefit than other settings. The same model wrote the lessons and searched the code. The assignment also already contained rules from earlier runs. EvoHunt started from a guide without content and from a low hit rate [3]. Our result does not contradict its gain.</p>
-<p>For Nightshift we recommend no learning step at present, because this pilot gives no evidence for one. A new test should count how many of a set of known defects the agent finds, as a recent comparison of review agents does [6]. Its limit on findings should be so high that the usual assignment cannot fill it. The judge should be told which parts of the application are in use.</p>
+<p>For Nightshift we recommend no learning step at present, because this pilot gives no evidence for one.</p>
 <h2>Limitations</h2>
 <ul>
 <li>The limit of five findings per run hides any benefit beyond five. The study does not show that lessons are useless.</li>
@@ -154,21 +153,38 @@
 <li>We tested one set of lessons, one model and one kind of task.</li>
 <li>The author of this report is the model under test, and the audit came from the same model. The judge came from another vendor.</li>
 </ul>
+<h2>Future work</h2>
+<p>The next study should count how many of a set of known defects the agent finds with and without lessons, as a recent comparison of review agents does [6]. Its limit on findings should be so high that the usual assignment cannot fill it. The judge should be told which parts of the application are in use. The result would decide whether Nightshift gets a learning step.</p>
+<p>We can give only a lower bound for the number of snapshots. The plan called a gain of 0.35 confirmed findings per run important. The differences between the two runs of a snapshot had a standard deviation of 0.67 by the judge's count and 1.58 in the count with the widest interval. To show the gain, this gives 29 to 161 snapshots, for a two-sided test at the 5% level and 80% power, the chance to find a true gain of that size. A short script in the study folder repeats the calculation.</p>
+<p>The limit of five findings probably made these differences smaller than they would be without it. One run per snapshot with the usual assignment and no such limit should come first. It would show how many known defects this assignment finds, how much this varies, and whether there is room for a gain.</p>
+
 <h2>Conclusion</h2>
-<p>This pilot study cannot decide whether lessons from earlier runs help an AI find more code defects. The judge confirmed no more findings with lessons than without, but the runs without lessons had already filled every place. Before anyone builds a learning step, they should measure whether the current assignment leaves room for improvement.</p>
+<p>With lessons from earlier runs, the judge confirmed 4.50 findings per run, and without them 4.92. The runs without lessons had already filled every place, so this pilot study cannot decide whether lessons help an AI find more code defects. Before anyone builds a learning step, they should measure whether the current assignment leaves room for improvement.</p>
 <h2>Data availability</h2>
-<p>The folder of this study in the <a href="https://github.com/sebastianlang84/agentic-research">public repository</a> contains the results per run, a script that recomputes the findings, the cost and duration per run and Table 2 from them, the scripts for the figures and the assignment for the judge. The underlying records are internal [7]. The code, the findings, the lessons and the transcripts stay private because they describe private code. The judgments and the corrections in Table 2 therefore cannot be checked from outside.</p>
+<p>A cleaned export is public at <a href="https://github.com/sebastianlang84/agentic-research/tree/main/studies/2026-12-lessons-from-earlier-runs">https://github.com/sebastianlang84/agentic-research/tree/main/studies/2026-12-lessons-from-earlier-runs</a>. It was made from the internal records [7] and contains the plan with the decision rule and a note on when each part was written, the results per run, the scripts for the numbers and figures, the assignments for writing the lessons and for the judge, and the 12 general lessons. The search assignment is part of the <a href="https://github.com/sebastianlang84/nightshift">public repository of Nightshift</a>. The code of the other two applications, the 16 lessons about single applications, the findings, the judgments and the transcripts stay private because they describe private code. The judgments and the corrections in Table 2 therefore cannot be checked from outside.</p>
 <h2>Contributions</h2>
 <p>We use CRediT, a standard list of contributor roles [8]. Sebastian Lang: conceptualization, supervision. Claude Opus 5.6, coordinating session: methodology, software, formal analysis, visualization, writing – original draft, and a check of four judgments (validation). Claude Opus 5.6, separate sessions: lessons and defect searches (investigation). Claude Opus 5.6 subagents: literature search (investigation) and audit of the finished study (validation). GPT-6.3 Astra, separate sessions: judgment of the findings (validation). GPT-6.3 Astra, fresh session: review of an earlier version of this report (writing – review and editing). No human verified the individual judgments, the calculations or the literature.</p>
+<h2>Funding and competing interests</h2>
+<p>The study had no outside funding; computing time came from privately paid subscriptions. Claude Opus 5.6, which planned the study, searched for the defects, analyzed the data, wrote this report and audited it, comes from Anthropic and is also the model under test. GPT-6.3 Astra, which judged the findings and reviewed an earlier version, comes from OpenAI.</p>
+<h2>Corrections</h2>
+<p>Corrected edition, January 2027. Changes since the first edition of December 2026:</p>
+<ul>
+<li>The title and main claim said that the AI found no more defects with lessons. They now say that the study cannot decide this.</li>
+<li>Findings are now called “confirmed by the judge”, no longer “valid”, because the judge had also confirmed findings that affect nobody. Table 2 was added and shows how the result changes without them.</li>
+<li>We dropped the claim that lessons could have added at most 0.08 findings per run.</li>
+<li>The report now says that the rule for excluding findings because of the date was written after the first three pairs of runs, and gives the result without it.</li>
+<li>January 2027: the first editions called all three applications private. The code of one, Nightshift, is public.</li>
+<li>January 2027: a section on future work, with a lower bound for the sample size, was added. The summary box now starts with the result.</li>
+</ul>
 <h2>References</h2>
 <ol class="refs">
 <li>Letta Research, “FrontierMemory 1.0: Benchmarking continual learning through memory,” Oct. 2026, <a href="https://frontiermemory.com/blog/v1/">https://frontiermemory.com/blog/v1/</a>. Numbers from version 1.2 of the results table, <a href="https://frontiermemory.com/">https://frontiermemory.com/</a>. Website and launch post read.</li>
 <li>T. Lindenbauer, G. Groh and H. Schütze, “From Knowledge to Noise: CTIM-Rover and the Pitfalls of Episodic Memory in Software Engineering Agents,” <a href="https://arxiv.org/abs/2505.23422">arXiv:2505.23422</a>, 2025. Abstract and selected passages read.</li>
 <li>Z. Wang, C. W. M. Ng, C. Yu, S. Sheng, K. Qin and L. Zhou, “Transferable Self-Evolving Playbooks for Agentic Security Auditing,” <a href="https://arxiv.org/abs/2606.16420">arXiv:2606.16420</a>, 2026. Abstract and selected passages read.</li>
 <li>J. Lu et al., “StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery,” <a href="https://arxiv.org/abs/2612.06134">arXiv:2612.06134</a>, 2026. Abstract and selected passages read.</li>
-<li>Study plan with decision rule, <code>lektionen-nightshift/plan.md</code> in the research repository, 2026. Internal, not public.</li>
+<li>Study plan with decision rule, <code>lektionen-nightshift/plan.md</code> in the research repository, 2026. Internal, not public. A cleaned translation is described under Data availability.</li>
 <li>C. Yang et al., “(When) Should a Software Factory be Lights-off? Benchmarking Code Review Agents on Bug Detection,” <a href="https://arxiv.org/abs/2610.13668">arXiv:2610.13668</a>, 2026. Abstract and selected passages read.</li>
-<li>Records of the study, <code>lektionen-nightshift/daten/</code> in the research repository, 2026. Internal, not public.</li>
+<li>Records of the study, <code>lektionen-nightshift/daten/</code> in the research repository, 2026. Internal, not public. A cleaned export is described under Data availability.</li>
 <li>NISO, “CRediT, Contributor Roles Taxonomy,” ANSI/NISO Z39.104-2022, 2022, <a href="https://credit.niso.org/">https://credit.niso.org/</a>.</li>
 </ol>
 
