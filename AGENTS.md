@@ -18,9 +18,11 @@ source: change it in its working repository and export again.
    - A source read only through another one is marked as such ("cited after [n]").
 3. Reports are written in English, whatever language the session uses, and each is also published
    in a German translation of the same text (Sebastian, 2026-12-13).
-4. A report follows paper style: abstract, introduction, method, results, discussion and
-   limitations. Figures are made with the `diagram-design` skill. The report is reviewed by
-   GPT-6.3 Astra and filed as PDF.
+4. A report follows paper style: abstract, introduction, method, results, discussion,
+   limitations and future work (the next study, the cases it needs, what it would settle).
+   Abstract and short version open with what the study showed or where it points, with the number;
+   the limitation follows once, and the result never sounds stronger than it is. Figures are made
+   with the `diagram-design` skill. The report is reviewed by GPT-6.3 Astra and filed as PDF.
 5. Report files carry descriptive names and live in `reports/`: `<yyyy-mm>-<topic-in-words>.pdf`, for example
    `2026-12-who-should-review-code-written-by-claude-opus.pdf`; the German translation adds `_de`
    (`…-claude-opus_de.pdf`). Never `report.pdf` or similar. The title page carries the label "Technical Report"; reports are
