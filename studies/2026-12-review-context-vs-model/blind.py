@@ -5,6 +5,7 @@
     blind.py import <datum>   -> score-<bewerter>.json zurück in laeufe/<datum>/<fall>/<lauf>/
 """
 import json, random, shutil, sys
+from neutral import neutral
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -22,7 +23,7 @@ def export(datum):
         bid = f"{random.randrange(16**6):06x}"
         ziel = dst / out.parent.parent.name / bid
         ziel.mkdir(parents=True)
-        shutil.copy(out, ziel / "out.md")
+        (ziel / "out.md").write_text(neutral(out.read_text()))  # erst seit 2026-12-08, nachträglich
         key[f"{out.parent.parent.name}/{bid}"] = lauf
     kf.write_text(json.dumps(key, indent=1))
     print(len(key), "Berichte im Schlüssel")

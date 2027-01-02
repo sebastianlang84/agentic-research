@@ -1,0 +1,229 @@
+stage	scorer	quantity	subset	arm_or_contrast	n	sum	sum_sq
+1	-	cost_usd	all runs	fable	6	1.216192	
+1	-	cost_usd	all runs	fable-author-general	6	15.352331	
+1	-	cost_usd	all runs	fable-author-targeted	6	15.472513	
+1	-	cost_usd	all runs	fable-fresh-general	6	0.88216	
+1	-	cost_usd	all runs	gpt	6	0	
+1	-	cost_usd	all runs	gpt-fresh-general	6	0	
+1	-	cost_usd	all runs	opus	6	0.418532	
+1	-	cost_usd	all runs	opus-author-general	6	12.109408	
+1	-	cost_usd	all runs	opus-author-targeted	6	12.164584	
+1	-	cost_usd	all runs	opus-fresh-general	6	0.332532	
+1	opus	points	all planted defects	all arms	80	80	
+1	sonnet	points	all planted defects	all arms	80	80	
+1	opus+sonnet	scorers_agree	planted defects	all arms	80	80	
+1	opus	further_findings_false	all reports	all arms	60	15	
+1	opus	further_findings_debatable	all reports	all arms	60	33	
+1	sonnet	further_findings_false	all reports	all arms	60	1	
+1	sonnet	further_findings_debatable	all reports	all arms	60	46	
+2	-	cost_usd	all runs	fable	12	5.346176	
+2	-	cost_usd	all runs	gpt	12	0	
+2	-	cost_usd	all runs	opus	12	2.132912	
+2	-	cost_usd	all runs	self	12	5.6901556	
+2	opus	points	all cases	fable	12	8	
+2	opus	full_hits	all cases	fable	12	5	
+2	opus	points	all cases	gpt	12	1.5	
+2	opus	full_hits	all cases	gpt	12	0	
+2	opus	points	all cases	opus	12	5.5	
+2	opus	full_hits	all cases	opus	12	3	
+2	opus	points	all cases	self	12	8	
+2	opus	full_hits	all cases	self	12	6	
+2	opus	paired_difference	all cases	self-opus	4	0.83333333	0.916667
+2	opus	paired_difference	all cases	fable-opus	4	0.83333333	0.25
+2	opus	paired_difference	all cases	gpt-opus	4	-1.3333333	0.722222
+2	opus	within_cell_variance	all cases	all arms	16	1	
+2	opus	points_r1_r2	all cases	fable	8	5.5	
+2	opus	spread_r1_r2	all cases	fable	4	0.5	
+2	opus	range_r1_r3	all cases	fable	4	1	
+2	opus	points_r1_r2	all cases	gpt	8	1	
+2	opus	spread_r1_r2	all cases	gpt	4	0	
+2	opus	range_r1_r3	all cases	gpt	4	0	
+2	opus	points_r1_r2	all cases	opus	8	3	
+2	opus	spread_r1_r2	all cases	opus	4	1	
+2	opus	range_r1_r3	all cases	opus	4	1.5	
+2	opus	points_r1_r2	all cases	self	8	5.5	
+2	opus	spread_r1_r2	all cases	self	4	1.5	
+2	opus	range_r1_r3	all cases	self	4	1.5	
+2	opus	cases	with headroom	-	4	4	
+2	sonnet	points	all cases	fable	12	8	
+2	sonnet	full_hits	all cases	fable	12	5	
+2	sonnet	points	all cases	gpt	12	1.5	
+2	sonnet	full_hits	all cases	gpt	12	0	
+2	sonnet	points	all cases	opus	12	5.5	
+2	sonnet	full_hits	all cases	opus	12	3	
+2	sonnet	points	all cases	self	12	8.5	
+2	sonnet	full_hits	all cases	self	12	7	
+2	sonnet	paired_difference	all cases	self-opus	4	1	1.22222
+2	sonnet	paired_difference	all cases	fable-opus	4	0.83333333	0.25
+2	sonnet	paired_difference	all cases	gpt-opus	4	-1.3333333	0.722222
+2	sonnet	within_cell_variance	all cases	all arms	16	0.91666667	
+2	sonnet	points_r1_r2	all cases	fable	8	5.5	
+2	sonnet	spread_r1_r2	all cases	fable	4	0.5	
+2	sonnet	range_r1_r3	all cases	fable	4	1	
+2	sonnet	points_r1_r2	all cases	gpt	8	1	
+2	sonnet	spread_r1_r2	all cases	gpt	4	0	
+2	sonnet	range_r1_r3	all cases	gpt	4	0	
+2	sonnet	points_r1_r2	all cases	opus	8	3	
+2	sonnet	spread_r1_r2	all cases	opus	4	1	
+2	sonnet	range_r1_r3	all cases	opus	4	1.5	
+2	sonnet	points_r1_r2	all cases	self	8	6	
+2	sonnet	spread_r1_r2	all cases	self	4	1	
+2	sonnet	range_r1_r3	all cases	self	4	1	
+2	sonnet	cases	with headroom	-	4	4	
+2	opus+sonnet	scorers_agree	known defects	all arms	48	47	
+2 rescored	opus	points	all cases	fable	12	5.5	
+2 rescored	opus	full_hits	all cases	fable	12	5	
+2 rescored	opus	points	all cases	gpt	12	0	
+2 rescored	opus	full_hits	all cases	gpt	12	0	
+2 rescored	opus	points	all cases	opus	12	3	
+2 rescored	opus	full_hits	all cases	opus	12	3	
+2 rescored	opus	points	all cases	self	12	6.5	
+2 rescored	opus	full_hits	all cases	self	12	6	
+2 rescored	opus	paired_difference	all cases	self-opus	4	1.1666667	1.25
+2 rescored	opus	paired_difference	all cases	fable-opus	4	0.83333333	0.25
+2 rescored	opus	paired_difference	all cases	gpt-opus	4	-1	0.555556
+2 rescored	opus	within_cell_variance	all cases	all arms	16	1.5	
+2 rescored	opus	points_r1_r2	all cases	fable	8	4	
+2 rescored	opus	spread_r1_r2	all cases	fable	4	0	
+2 rescored	opus	range_r1_r3	all cases	fable	4	1.5	
+2 rescored	opus	points_r1_r2	all cases	gpt	8	0	
+2 rescored	opus	spread_r1_r2	all cases	gpt	4	0	
+2 rescored	opus	range_r1_r3	all cases	gpt	4	0	
+2 rescored	opus	points_r1_r2	all cases	opus	8	1	
+2 rescored	opus	spread_r1_r2	all cases	opus	4	1	
+2 rescored	opus	range_r1_r3	all cases	opus	4	2	
+2 rescored	opus	points_r1_r2	all cases	self	8	4.5	
+2 rescored	opus	spread_r1_r2	all cases	self	4	1.5	
+2 rescored	opus	range_r1_r3	all cases	self	4	1.5	
+2 rescored	opus	cases	with headroom	-	4	3	
+2 rescored	sonnet	points	all cases	fable	12	5.5	
+2 rescored	sonnet	full_hits	all cases	fable	12	5	
+2 rescored	sonnet	points	all cases	gpt	12	0	
+2 rescored	sonnet	full_hits	all cases	gpt	12	0	
+2 rescored	sonnet	points	all cases	opus	12	3	
+2 rescored	sonnet	full_hits	all cases	opus	12	3	
+2 rescored	sonnet	points	all cases	self	12	6.5	
+2 rescored	sonnet	full_hits	all cases	self	12	6	
+2 rescored	sonnet	paired_difference	all cases	self-opus	4	1.1666667	1.25
+2 rescored	sonnet	paired_difference	all cases	fable-opus	4	0.83333333	0.25
+2 rescored	sonnet	paired_difference	all cases	gpt-opus	4	-1	0.555556
+2 rescored	sonnet	within_cell_variance	all cases	all arms	16	1.5	
+2 rescored	sonnet	points_r1_r2	all cases	fable	8	4	
+2 rescored	sonnet	spread_r1_r2	all cases	fable	4	0	
+2 rescored	sonnet	range_r1_r3	all cases	fable	4	1.5	
+2 rescored	sonnet	points_r1_r2	all cases	gpt	8	0	
+2 rescored	sonnet	spread_r1_r2	all cases	gpt	4	0	
+2 rescored	sonnet	range_r1_r3	all cases	gpt	4	0	
+2 rescored	sonnet	points_r1_r2	all cases	opus	8	1	
+2 rescored	sonnet	spread_r1_r2	all cases	opus	4	1	
+2 rescored	sonnet	range_r1_r3	all cases	opus	4	2	
+2 rescored	sonnet	points_r1_r2	all cases	self	8	4.5	
+2 rescored	sonnet	spread_r1_r2	all cases	self	4	1.5	
+2 rescored	sonnet	range_r1_r3	all cases	self	4	1.5	
+2 rescored	sonnet	cases	with headroom	-	4	3	
+2 rescored	opus+sonnet	scorers_agree	known defects	all arms	48	48	
+2	opus	further_findings_false	all reports	fable	12	9	
+2	opus	further_findings_debatable	all reports	fable	12	63	
+2	opus	further_findings_false	all reports	gpt	12	2	
+2	opus	further_findings_debatable	all reports	gpt	12	22	
+2	opus	further_findings_false	all reports	opus	12	6	
+2	opus	further_findings_debatable	all reports	opus	12	33	
+2	opus	further_findings_false	all reports	self	12	2	
+2	opus	further_findings_debatable	all reports	self	12	60	
+2	sonnet	further_findings_real	all reports	fable	12	5	
+2	sonnet	further_findings_false	all reports	fable	12	3	
+2	sonnet	further_findings_debatable	all reports	fable	12	63	
+2	sonnet	further_findings_real	all reports	gpt	12	3	
+2	sonnet	further_findings_debatable	all reports	gpt	12	23	
+2	sonnet	further_findings_real	all reports	opus	12	3	
+2	sonnet	further_findings_false	all reports	opus	12	2	
+2	sonnet	further_findings_debatable	all reports	opus	12	36	
+2	sonnet	further_findings_real	all reports	self	12	5	
+2	sonnet	further_findings_debatable	all reports	self	12	53	
+2 pre-screen and test	-	cost_usd	all runs	self	1	1.011072	
+2 pre-screen and test	-	cost_usd	all runs	sonnet-fresh-targeted	6	0.446976	
+3	-	cost_usd	all runs	fable	63	41.913648	
+3	-	cost_usd	all runs	opus	63	17.532736	
+3	-	cost_usd	all runs	self	63	290.49715	
+3	opus	points	all cases	fable	63	40	
+3	opus	full_hits	all cases	fable	63	36	
+3	opus	points	all cases	opus	63	33.5	
+3	opus	full_hits	all cases	opus	63	29	
+3	opus	points	all cases	self	63	39	
+3	opus	full_hits	all cases	self	63	35	
+3	opus	paired_difference	all cases	self-opus	21	1.8333333	2.86111
+3	opus	paired_difference	all cases	fable-opus	21	2.1666667	1.41667
+3	opus	paired_difference	all cases	fable-self	21	0.33333333	2.5
+3	opus	within_cell_variance	all cases	all arms	63	2.1666667	
+3	opus	points	with headroom	fable	33	22	
+3	opus	full_hits	with headroom	fable	33	18	
+3	opus	points	with headroom	opus	33	15.5	
+3	opus	full_hits	with headroom	opus	33	11	
+3	opus	points	with headroom	self	33	21	
+3	opus	full_hits	with headroom	self	33	17	
+3	opus	paired_difference	with headroom	self-opus	11	1.8333333	2.86111
+3	opus	paired_difference	with headroom	fable-opus	11	2.1666667	1.41667
+3	opus	paired_difference	with headroom	fable-self	11	0.33333333	2.5
+3	opus	within_cell_variance	with headroom	all arms	33	2.1666667	
+3	opus+sonnet	scorers_agree	known defects	all arms	189	183	
+4	-	cost_usd	all runs	fable	25	11.09072	
+4	-	cost_usd	all runs	opus	25	4.543116	
+4	opus	judge_cost_usd	all commits	-	25	17.453199	
+4	opus	findings_found_by_both	all commits	both	25	33	
+4	opus	findings_found_by_one	all commits	fable	25	32	
+4	opus	findings_found_by_one	all commits	opus	25	5	
+4	opus	findings_not_real	all commits	fable	25	57	
+4	opus	findings_not_real	all commits	opus	25	35	
+4	opus	findings_real	all commits	fable	25	65	
+4	opus	findings_real	all commits	opus	25	38	
+4	opus	findings_real_flagged_later_fix	all commits	fable	25	30	
+4	opus	findings_real_flagged_later_fix	all commits	opus	25	17	
+4	opus	findings_real_high_severity	all commits	fable	25	30	
+4	opus	findings_real_high_severity	all commits	opus	25	18	
+4	opus	findings_unclear	all commits	fable	25	6	
+4	opus	findings_unclear	all commits	opus	25	5	
+4	opus	paired_difference	all commits	fable-opus	25	27	65
+4	opus	paired_difference_unflagged	all commits	fable-opus	25	14	30
+4	opus	paired_difference	without the five planning commits	fable-opus	20	21	53
+4	opus	paired_difference_unflagged	without the five planning commits	fable-opus	20	12	26
+4	opus	paired_difference	authorship label opus	fable-opus	10	15	35
+4	opus	paired_difference_unflagged	authorship label opus	fable-opus	10	6	10
+4	opus	paired_difference	authorship label codex	fable-opus	8	7	19
+4	opus	paired_difference_unflagged	authorship label codex	fable-opus	8	5	15
+4	opus	paired_difference	authorship label unresolved	fable-opus	7	5	11
+4	opus	paired_difference_unflagged	authorship label unresolved	fable-opus	7	3	5
+4	opus	paired_difference	repository 1	fable-opus	23	26	
+4	opus	paired_difference_unflagged	repository 1	fable-opus	23	13	
+4	opus	paired_difference	repository 2	fable-opus	2	1	
+4	opus	paired_difference_unflagged	repository 2	fable-opus	2	1	
+4	fable	judge_cost_usd	all commits	-	25	33.711309	
+4	fable	findings_found_by_both	all commits	both	25	35	
+4	fable	findings_found_by_one	all commits	fable	25	35	
+4	fable	findings_found_by_one	all commits	opus	25	5	
+4	fable	findings_not_real	all commits	fable	25	67	
+4	fable	findings_not_real	all commits	opus	25	37	
+4	fable	findings_real	all commits	fable	25	70	
+4	fable	findings_real	all commits	opus	25	40	
+4	fable	findings_real_flagged_later_fix	all commits	fable	25	33	
+4	fable	findings_real_flagged_later_fix	all commits	opus	25	19	
+4	fable	findings_real_high_severity	all commits	fable	25	29	
+4	fable	findings_real_high_severity	all commits	opus	25	18	
+4	fable	findings_unclear	all commits	fable	25	1	
+4	fable	findings_unclear	all commits	opus	25	3	
+4	fable	paired_difference	all commits	fable-opus	25	30	82
+4	fable	paired_difference_unflagged	all commits	fable-opus	25	16	36
+4	fable	paired_difference	without the five planning commits	fable-opus	20	22	60
+4	fable	paired_difference_unflagged	without the five planning commits	fable-opus	20	13	31
+4	fable	paired_difference	authorship label opus	fable-opus	10	17	49
+4	fable	paired_difference_unflagged	authorship label opus	fable-opus	10	8	18
+4	fable	paired_difference	authorship label codex	fable-opus	8	7	21
+4	fable	paired_difference_unflagged	authorship label codex	fable-opus	8	4	12
+4	fable	paired_difference	authorship label unresolved	fable-opus	7	6	12
+4	fable	paired_difference_unflagged	authorship label unresolved	fable-opus	7	4	6
+4	fable	paired_difference	repository 1	fable-opus	23	29	
+4	fable	paired_difference_unflagged	repository 1	fable-opus	23	15	
+4	fable	paired_difference	repository 2	fable-opus	2	1	
+4	fable	paired_difference_unflagged	repository 2	fable-opus	2	1	
+4	opus+fable	product_of_differences	all commits	fable-opus	25	68	
+4	opus+fable	same_direction	all commits	fable-opus	25	24	
+4	fable-opus	judge_gap	all commits	fable-opus	25	3	11

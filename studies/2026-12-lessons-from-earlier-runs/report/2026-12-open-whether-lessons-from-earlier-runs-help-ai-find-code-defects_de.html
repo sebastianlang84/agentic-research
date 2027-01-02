@@ -47,21 +47,20 @@
 </head>
 <body>
 <main>
-<!-- source-sha256: 097b1b728074174101b5c781d3bc23c0d0b6fab9aab57b154551da4c29215899 -->
+<!-- source-sha256: 9b179cecb40dc8e58d4ca24eb1b2ba980109cd1ee4047aab0ccf7ab0c015864c -->
 <h1>Offen bleibt, ob Lektionen aus früheren Läufen einer KI bei der Fehlersuche im Code helfen</h1>
-<div class="sub"><b>Sebastian Lang</b> beauftragte die Studie · <b>Claude Opus 5.6</b> (Anthropic) plante die Studie, schrieb die Lektionen, suchte die Fehler, wertete die Daten aus, schrieb diesen Bericht und prüfte die fertige Studie, jeweils in getrennten Sitzungen · <b>GPT-6.3 Astra</b> (OpenAI) beurteilte jeden gemeldeten Fehler und prüfte diesen Bericht, jeweils in getrennten Sitzungen · Dezember 2026</div>
+<div class="sub"><b>Sebastian Lang</b> beauftragte die Studie · <b>Claude Opus 5.6</b> (Anthropic) plante die Studie, schrieb die Lektionen, suchte die Fehler, wertete die Daten aus, schrieb diesen Bericht und prüfte die fertige Studie, jeweils in getrennten Sitzungen · <b>GPT-6.3 Astra</b> (OpenAI) beurteilte jeden gemeldeten Fehler und prüfte diesen Bericht, jeweils in getrennten Sitzungen · Dezember 2026, korrigiert Januar 2027</div>
 <div class="key">
 <p><b>Frage.</b> KI heißt hier Software, die Texte und Programmcode lesen und schreiben kann. Code sind die geschriebenen Anweisungen, aus denen ein Computerprogramm besteht. Wir ließen eine solche KI Code nach Fehlern durchsuchen, also nach Stellen, an denen das Programm falsch arbeitet. Vorher hatte eine KI aus den Ergebnissen früherer Suchen kurze Hinweise geschrieben, wo man suchen und was man prüfen soll. Diese Hinweise nennen wir Lektionen. Findet die KI mehr Fehler, wenn sie die Lektionen zusammen mit ihrer Aufgabe bekommt?</p>
-<p><b>Antwort.</b> Diese kleine erste Studie kann das nicht sagen. Wir nahmen den Code von drei Computerprogrammen, wie er an verschiedenen Tagen aussah, zusammen 12 Fassungen. Die KI durchsuchte jede Fassung einmal ohne und einmal mit Lektionen. Sie durfte höchstens fünf Fehler je Suche melden. Eine zweite KI prüfte jede Meldung am Code. Im Durchschnitt bestätigte sie ohne Lektionen 4,92 Fehler je Suche und mit Lektionen 4,50. Jede Suche ohne Lektionen hatte schon fünf gemeldet, Lektionen konnten also keine hinzufügen.</p>
+<p><b>Antwort.</b> In dieser kleinen ersten Studie erhöhten Lektionen die Zahl nicht. Mit Lektionen fand die KI im Durchschnitt 4,50 bestätigte Fehler je Suche, ohne Lektionen 4,92. Wir nahmen den Code von drei Computerprogrammen, wie er an verschiedenen Tagen aussah, zusammen 12 Fassungen. Die KI durchsuchte jede Fassung einmal ohne und einmal mit Lektionen. Eine zweite KI prüfte jeden gemeldeten Fehler am Code. Eine Suche durfte aber höchstens fünf Fehler melden, und jede Suche ohne Lektionen hatte schon fünf gemeldet. Die Studie kann deshalb nicht sagen, ob Lektionen helfen.</p>
 <p><b>Folgerung.</b> Prüfen Sie, bevor Sie Lektionen hinzufügen, ob Ihre KI schon so viele Fehler meldet, wie sie darf. Dann können Lektionen die Zahl nicht erhöhen.</p>
 </div>
 <h2>Zusammenfassung</h2>
-<p><b>Diese Pilotstudie kann nicht entscheiden, ob eine KI mit Lektionen aus früheren Läufen mehr Fehler im Code findet.</b> Die Läufe ohne Lektionen hatten schon jeden Platz für einen Fund genutzt.</p>
+<p><b>Mit Lektionen aus früheren Läufen fand eine KI 4,50 bestätigte Fehler im Code je Lauf, ohne sie 4,92.</b> Die Läufe ohne Lektionen hatten schon jeden Platz für einen Fund genutzt, deshalb kann diese Pilotstudie nicht entscheiden, ob Lektionen helfen.</p>
 <h3>Was wir taten</h3>
-<p>Claude Opus 5.6 verdichtete 105 frühere Funde zu 28 Lektionen. Danach durchsuchte es 12 spätere Stände von drei privaten Anwendungen, jeden einmal ohne und einmal mit Lektionen. GPT-6.3 Astra prüfte jeden Fund am Code, ohne die Art des Laufs zu kennen.</p>
+<p>Claude Opus 5.6 verdichtete 105 frühere Funde zu 28 Lektionen. Danach durchsuchte es 12 spätere Stände von drei Anwendungen, jeden einmal ohne und einmal mit Lektionen. GPT-6.3 Astra prüfte jeden Fund am Code, ohne die Art des Laufs zu kennen.</p>
 <h3>Was herauskam</h3>
 <ul>
-<li><b>Keine höhere Zahl.</b> Der Gutachter bestätigte ohne Lektionen 4,92 Funde je Lauf und mit Lektionen 4,50.</li>
 <li><b>Kein Platz für weitere Meldungen.</b> Die Läufe ohne Lektionen füllten alle 60 Plätze.</li>
 <li><b>Gleiche Kosten.</b> Ein Lauf kostete ohne Lektionen $2,92 und mit Lektionen $2,91.</li>
 </ul>
@@ -78,7 +77,7 @@
 <p><b>Suchen:</b> Am 2026-12-25 führten wir 24 Websuchen durch. Themen waren unter anderem „experience memory code review agent“, „vulnerability detection LLM agent memory of past findings“ und „self-generated skills or lessons do not help coding agents“.</p>
 <p>Lektionen können viel helfen, wenn eine Aufgabe Wissen aus früherer Arbeit braucht. Im Test FrontierMemory, der genau so gebaut ist, löste ein Modell ohne Lektionen 6,7% der Aufgaben und mit Lektionen eines stärkeren Modells 77,8% [1]. Eine Studie zur Reparatur bekannter Fehler fand keinen Gewinn [2]. Der Agent löste ohne Gedächtnis 42% der Aufgaben, allein mit Lektionen aus anderen Aufgaben 31% und mit dem vollständigen Gedächtnis 40%.</p>
 <p>Zwei Studien erprobten gelernte Anleitungen für die Suche nach Sicherheitslücken. In EvoHunt fand ein Modell ohne gelernte Anleitung 6 von 371 bekannten Lücken und mit ihr 23 [3]. Ein zweites Modell verbesserte sich von 36 auf 42. In StageGate-RSI entschied ein Agent, ob vorgelegter Code fehlerhaft war [4]. Gelernte Regeln, die nur an den Auftrag angehängt wurden, änderten fast nichts. Den Auftrag umzuschreiben brachte insgesamt einen kleinen Gewinn, aber der Agent erkannte dann einen kleineren Anteil der echten Fehler.</p>
-<p><b>Beitrag:</b> Die Frage ist also nicht neu. Wir ergänzen einen kleinen paarweisen Vergleich mit Fehlern jeder Art in privaten Anwendungen. Er nutzt ein starkes Modell und einen Gutachter eines anderen Anbieters, der die Art des Laufs nicht kennt. Eine frühere Studie mit dieser Kombination fanden wir nicht.</p>
+<p><b>Beitrag:</b> Die Frage ist also nicht neu. Wir ergänzen einen kleinen paarweisen Vergleich mit Fehlern jeder Art in Anwendungen eines einzelnen Entwicklers. Er nutzt ein starkes Modell und einen Gutachter eines anderen Anbieters, der die Art des Laufs nicht kennt. Eine frühere Studie mit dieser Kombination fanden wir nicht.</p>
 <h2>Methode</h2>
 <p>Diese Pilotstudie sollte messen, wie stark die Ergebnisse schwanken, ob Platz für eine Verbesserung ist und was ein Lauf kostet. Eine größere Studie wäre nur gefolgt, wenn der Pilotversuch vier Bedingungen erfüllt hätte.</p>
 <h3>Lektionen</h3>
@@ -141,7 +140,7 @@
 <p>Der Pilotversuch hätte einen Nutzen kaum zeigen können. Jeder Lauf ohne Lektionen meldete fünf Funde, also so viele wie erlaubt. In den strengsten Zählungen zählten bis zu 9 der 60 Meldungen nicht, dort wären also mehr bestätigte Funde möglich gewesen. Bessere oder wichtigere Funde wären möglich gewesen, das haben wir aber nicht gemessen.</p>
 <p>Vier Läufe mit Lektionen hörten bei vier Funden auf. Den Grund kennen wir nicht. Die Lektionen verlangen Belege und warnen vor unvollständigen Behauptungen, sie könnten den Agenten also vorsichtiger gemacht haben. Die Läufe mit Lektionen meldeten auch keinen der fünf Funde zu ungenutzten Teilen. Beides kann Zufall sein, denn jeder Stand wurde je Auftrag nur einmal durchsucht.</p>
 <p>Zwei Eigenschaften des Versuchs lassen vielleicht weniger Platz für einen Nutzen als anderswo. Dasselbe Modell schrieb die Lektionen und durchsuchte den Code. Außerdem enthielt der Auftrag schon Regeln aus früheren Läufen. EvoHunt begann mit einer Anleitung ohne Inhalt und mit einer niedrigen Trefferquote [3]. Unser Ergebnis widerspricht dem dortigen Gewinn nicht.</p>
-<p>Für Nightshift empfehlen wir derzeit keinen Lernschritt, weil dieser Pilotversuch keinen Beleg dafür liefert. Ein neuer Versuch sollte zählen, wie viele Fehler aus einer Menge bekannter Fehler der Agent findet, wie es ein neuerer Vergleich von Prüfagenten tut [6]. Die Grenze für die Zahl der Funde sollte so hoch liegen, dass der übliche Auftrag sie nicht ausschöpfen kann. Der Gutachter sollte erfahren, welche Teile der Anwendung in Gebrauch sind.</p>
+<p>Für Nightshift empfehlen wir derzeit keinen Lernschritt, weil dieser Pilotversuch keinen Beleg dafür liefert.</p>
 <h2>Grenzen</h2>
 <ul>
 <li>Die Grenze von fünf Funden je Lauf verdeckt jeden Nutzen jenseits von fünf. Die Studie zeigt nicht, dass Lektionen nutzlos sind.</li>
@@ -155,21 +154,38 @@
 <li>Wir erprobten einen Satz Lektionen, ein Modell und eine Art von Aufgabe.</li>
 <li>Der Autor dieses Berichts ist das geprüfte Modell, und die Prüfung der fertigen Studie kam vom selben Modell. Der Gutachter stammte von einem anderen Anbieter.</li>
 </ul>
+<h2>Ausblick</h2>
+<p>Die nächste Studie sollte zählen, wie viele Fehler aus einer Menge bekannter Fehler der Agent mit und ohne Lektionen findet, wie es ein neuerer Vergleich von Prüfagenten tut [6]. Die Grenze für die Zahl der Funde sollte so hoch liegen, dass der übliche Auftrag sie nicht ausschöpfen kann. Der Gutachter sollte erfahren, welche Teile der Anwendung in Gebrauch sind. Das Ergebnis würde entscheiden, ob Nightshift einen Lernschritt bekommt.</p>
+<p>Für die Zahl der Stände können wir nur eine Untergrenze nennen. Der Plan nannte einen Gewinn von 0,35 bestätigten Funden je Lauf wichtig. Die Unterschiede zwischen den beiden Läufen eines Standes hatten nach der Zählung des Gutachters eine Standardabweichung von 0,67 und in der Zählung mit dem breitesten Intervall 1,58. Um den Gewinn zu zeigen, ergibt das 29 bis 161 Stände, bei einem zweiseitigen Test auf dem 5-%-Niveau und 80 % Teststärke, also der Chance, einen echten Gewinn dieser Größe zu finden. Ein kurzes Skript im Studienordner wiederholt die Rechnung.</p>
+<p>Die Grenze von fünf Funden hat diese Unterschiede wahrscheinlich kleiner gemacht, als sie ohne Grenze wären. Zuerst sollte daher ein Lauf je Stand mit dem üblichen Auftrag und ohne diese Grenze stehen. Er würde zeigen, wie viele bekannte Fehler dieser Auftrag findet, wie stark das schwankt und ob Platz für einen Gewinn bleibt.</p>
+
 <h2>Fazit</h2>
-<p>Diese Pilotstudie kann nicht entscheiden, ob eine KI mit Lektionen aus früheren Läufen mehr Fehler im Code findet. Der Gutachter bestätigte mit Lektionen nicht mehr Funde als ohne, aber die Läufe ohne Lektionen hatten schon jeden Platz gefüllt. Wer einen Lernschritt bauen will, sollte vorher messen, ob der bisherige Auftrag Platz für eine Verbesserung lässt.</p>
+<p>Mit Lektionen aus früheren Läufen bestätigte der Gutachter 4,50 Funde je Lauf, ohne sie 4,92. Die Läufe ohne Lektionen hatten schon jeden Platz gefüllt, deshalb kann diese Pilotstudie nicht entscheiden, ob eine KI mit Lektionen mehr Fehler im Code findet. Wer einen Lernschritt bauen will, sollte vorher messen, ob der bisherige Auftrag Platz für eine Verbesserung lässt.</p>
 <h2>Datenverfügbarkeit</h2>
-<p>Der Ordner dieser Studie im <a href="https://github.com/sebastianlang84/agentic-research">öffentlichen Repositorium</a> enthält die Ergebnisse je Lauf, ein Skript, das daraus die Funde, die Kosten und die Dauer je Lauf und Tabelle 2 neu berechnet, die Skripte für die Abbildungen und den Auftrag an den Gutachter. Die zugrunde liegenden Aufzeichnungen sind intern [7]. Der Code, die Funde, die Lektionen und die Mitschriften bleiben privat, weil sie privaten Code beschreiben. Die Urteile und die Korrekturen in Tabelle 2 lassen sich deshalb von außen nicht nachprüfen.</p>
+<p>Ein bereinigter Export ist öffentlich unter <a href="https://github.com/sebastianlang84/agentic-research/tree/main/studies/2026-12-lessons-from-earlier-runs">https://github.com/sebastianlang84/agentic-research/tree/main/studies/2026-12-lessons-from-earlier-runs</a>. Er stammt aus den internen Aufzeichnungen [7] und enthält den Plan mit der Entscheidungsregel und einem Vermerk, wann welcher Teil entstand, die Ergebnisse je Lauf, die Skripte für die Zahlen und Abbildungen, die Aufträge zum Schreiben der Lektionen und an den Gutachter sowie die 12 allgemeinen Lektionen. Der Suchauftrag ist Teil des <a href="https://github.com/sebastianlang84/nightshift">öffentlichen Repositoriums von Nightshift</a>. Der Code der beiden anderen Anwendungen, die 16 Lektionen zu einzelnen Anwendungen, die Funde, die Urteile und die Mitschriften bleiben privat, weil sie privaten Code beschreiben. Die Urteile und die Korrekturen in Tabelle 2 lassen sich deshalb von außen nicht nachprüfen.</p>
 <h2>Beiträge</h2>
 <p>Wir verwenden CRediT, eine genormte Liste von Rollen der Beitragenden [8]. Sebastian Lang: Konzeption, Aufsicht. Claude Opus 5.6, koordinierende Sitzung: Methodik, Software, formale Analyse, Visualisierung, Schreiben des Entwurfs und Kontrolle von vier Urteilen (Validierung). Claude Opus 5.6, getrennte Sitzungen: Lektionen und Fehlersuche (Untersuchung). Unteragenten von Claude Opus 5.6: Literatursuche (Untersuchung) und Prüfung der fertigen Studie (Validierung). GPT-6.3 Astra, getrennte Sitzungen: Beurteilung der Funde (Validierung). GPT-6.3 Astra, frische Sitzung: Prüfung einer früheren Fassung dieses Berichts (Schreiben, Prüfung und Überarbeitung). Kein Mensch hat die einzelnen Urteile, die Berechnungen oder die Literatur nachgeprüft.</p>
+<h2>Finanzierung und Interessenkonflikte</h2>
+<p>Die Studie hatte keine fremde Finanzierung; die Rechenzeit kam aus privat bezahlten Abonnements. Claude Opus 5.6 plante die Studie, suchte die Fehler, wertete die Daten aus, schrieb diesen Bericht und prüfte ihn; es stammt von Anthropic und ist zugleich das getestete Modell. GPT-6.3 Astra beurteilte die Funde und prüfte eine frühere Fassung; es stammt von OpenAI.</p>
+<h2>Korrekturen</h2>
+<p>Korrigierte Ausgabe, Januar 2027. Änderungen seit der ersten Ausgabe vom Dezember 2026:</p>
+<ul>
+<li>Titel und Hauptaussage lauteten, die KI habe mit Lektionen nicht mehr Fehler gefunden. Jetzt steht dort, dass die Studie das nicht entscheiden kann.</li>
+<li>Funde heißen jetzt „vom Gutachter bestätigt“ und nicht mehr „gültig“, weil der Gutachter auch Funde bestätigt hatte, die niemanden betreffen. Die neue Tabelle 2 zeigt, wie sich das Ergebnis ohne sie ändert.</li>
+<li>Die Aussage, Lektionen hätten höchstens 0,08 Funde je Lauf hinzufügen können, ist gestrichen.</li>
+<li>Der Bericht sagt jetzt, dass die Regel zum Ausschluss von Funden wegen des Datums erst nach den ersten drei Paaren von Läufen entstand, und nennt das Ergebnis ohne sie.</li>
+<li>Januar 2027: Die ersten Ausgaben nannten alle drei Anwendungen privat. Der Code einer davon, Nightshift, ist öffentlich.</li>
+<li>Januar 2027: Der Ausblick mit einer Untergrenze für die Fallzahl kam hinzu. Der Kasten am Anfang beginnt jetzt mit dem Ergebnis.</li>
+</ul>
 <h2>Literatur</h2>
 <ol class="refs">
 <li>Letta Research, “FrontierMemory 1.0: Benchmarking continual learning through memory,” Oct. 2026, <a href="https://frontiermemory.com/blog/v1/">https://frontiermemory.com/blog/v1/</a>. Zahlen aus Version 1.2 der Ergebnistabelle, <a href="https://frontiermemory.com/">https://frontiermemory.com/</a>. Webseite und Ankündigung gelesen.</li>
 <li>T. Lindenbauer, G. Groh and H. Schütze, “From Knowledge to Noise: CTIM-Rover and the Pitfalls of Episodic Memory in Software Engineering Agents,” <a href="https://arxiv.org/abs/2505.23422">arXiv:2505.23422</a>, 2025. Kurzfassung und ausgewählte Stellen gelesen.</li>
 <li>Z. Wang, C. W. M. Ng, C. Yu, S. Sheng, K. Qin and L. Zhou, “Transferable Self-Evolving Playbooks for Agentic Security Auditing,” <a href="https://arxiv.org/abs/2606.16420">arXiv:2606.16420</a>, 2026. Kurzfassung und ausgewählte Stellen gelesen.</li>
 <li>J. Lu et al., “StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery,” <a href="https://arxiv.org/abs/2612.06134">arXiv:2612.06134</a>, 2026. Kurzfassung und ausgewählte Stellen gelesen.</li>
-<li>Studienplan mit Entscheidungsregel, <code>lektionen-nightshift/plan.md</code> im Forschungsrepositorium, 2026. Intern, nicht öffentlich.</li>
+<li>Studienplan mit Entscheidungsregel, <code>lektionen-nightshift/plan.md</code> im Forschungsrepositorium, 2026. Intern, nicht öffentlich. Eine bereinigte Übersetzung ist unter Datenverfügbarkeit beschrieben.</li>
 <li>C. Yang et al., “(When) Should a Software Factory be Lights-off? Benchmarking Code Review Agents on Bug Detection,” <a href="https://arxiv.org/abs/2610.13668">arXiv:2610.13668</a>, 2026. Kurzfassung und ausgewählte Stellen gelesen.</li>
-<li>Aufzeichnungen der Studie, <code>lektionen-nightshift/daten/</code> im Forschungsrepositorium, 2026. Intern, nicht öffentlich.</li>
+<li>Aufzeichnungen der Studie, <code>lektionen-nightshift/daten/</code> im Forschungsrepositorium, 2026. Intern, nicht öffentlich. Ein bereinigter Export ist unter Datenverfügbarkeit beschrieben.</li>
 <li>NISO, “CRediT, Contributor Roles Taxonomy,” ANSI/NISO Z39.104-2022, 2022, <a href="https://credit.niso.org/">https://credit.niso.org/</a>.</li>
 </ol>
 

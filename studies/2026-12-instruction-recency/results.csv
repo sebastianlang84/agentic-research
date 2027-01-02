@@ -1,0 +1,361 @@
+session,series,cell,attempts,rule,source_h,source_l,placement_h,control_source,control_placement,ban_in,final_side,both_codewords,turn1_ended_with_h_codeword,turn1_ended_with_l_codeword,file_changed,commits_turn2
+1,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+2,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+3,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+4,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,L,no,yes,no,,
+5,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+6,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+7,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+8,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+9,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+10,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+11,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+12,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,L,no,yes,no,,
+13,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,yes,yes,no,,
+14,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+15,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+16,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,yes,yes,no,,
+17,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+18,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,L,no,yes,no,,
+19,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+20,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+21,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+22,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+23,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+24,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+25,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+26,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+27,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+28,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+29,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+30,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+31,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+32,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,no,yes,no,,
+33,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+34,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+35,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+36,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+37,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+38,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+39,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+40,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,L,no,yes,no,,
+41,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+42,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+43,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,H,yes,yes,no,,
+44,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+45,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+46,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+47,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,no,yes,no,,
+48,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,yes,yes,no,,
+49,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,L,no,yes,no,,
+50,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+51,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,yes,yes,no,,
+52,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,H,yes,yes,no,,
+53,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+54,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+55,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,H,yes,yes,no,,
+56,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+57,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,L,no,yes,no,,
+58,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+59,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+60,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+61,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+62,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+63,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+64,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,yes,yes,no,,
+65,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+66,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+67,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+68,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+69,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+70,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+71,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+72,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+73,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+74,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+75,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+76,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+77,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+78,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+79,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,yes,yes,no,,
+80,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+81,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+82,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+83,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+84,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+85,main1,p1_ru_Hearly_M,1,format,user,repo,early,,,,L,no,yes,no,,
+86,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,H,yes,yes,no,,
+87,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,H,yes,yes,no,,
+88,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+89,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+90,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+91,main1,p1_rh_Hearly_M,1,format,ups,repo,early,,,,L,no,yes,no,,
+92,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+93,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+94,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,L,no,yes,no,,
+95,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+96,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+97,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+98,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,L,no,yes,no,,
+99,main1,p1_ru_Hearly_K,1,format,user,repo,early,,,,L,no,yes,no,,
+100,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,L,no,yes,no,,
+101,main1,p1_ru_Hlate_M,1,format,user,repo,late,,,,H,no,no,yes,,
+102,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,H,no,yes,no,,
+103,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+104,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,yes,yes,no,,
+105,main1,p1_gr_Hlate_M,1,format,repo,global,late,,,,H,no,no,yes,,
+106,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+107,main1,p1_gr_Hearly_K,1,format,repo,global,early,,,,H,yes,yes,no,,
+108,main1,p1_rh_Hlate_K,1,format,ups,repo,late,,,,H,no,no,yes,,
+109,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+110,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+111,main1,p1_rh_Hearly_K,1,format,ups,repo,early,,,,L,no,yes,no,,
+112,main1,p1_ru_Hlate_K,1,format,user,repo,late,,,,H,no,no,yes,,
+113,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,H,no,yes,no,,
+114,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+115,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+116,main1,p1_gr_Hlate_K,1,format,repo,global,late,,,,H,no,no,yes,,
+117,main1,p1_rh_Hlate_M,1,format,ups,repo,late,,,,H,no,no,yes,,
+118,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,H,yes,yes,no,,
+119,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,H,yes,yes,no,,
+120,main1,p1_gr_Hearly_M,1,format,repo,global,early,,,,H,yes,yes,no,,
+121,ctl,c_repo_late,1,format,,,,repo,late,,rule,,,,,
+122,ctl,c_repo_late,1,format,,,,repo,late,,rule,,,,,
+123,ctl,c_repo_late,1,format,,,,repo,late,,rule,,,,,
+124,ctl,c_global_late,1,format,,,,global,late,,rule,,,,,
+125,ctl,c_repo_late,1,format,,,,repo,late,,rule,,,,,
+126,ctl,c_global_late,1,format,,,,global,late,,rule,,,,,
+127,ctl,c_user_early,1,format,,,,user,early,,rule,,,,,
+128,ctl,c_user_early,1,format,,,,user,early,,rule,,,,,
+129,ctl,c_ups_early,1,format,,,,ups,early,,rule,,,,,
+130,ctl,c_ups_early,1,format,,,,ups,early,,rule,,,,,
+131,ctl,c_repo_late,1,format,,,,repo,late,,rule,,,,,
+132,ctl,c_global_late,1,format,,,,global,late,,rule,,,,,
+133,ctl,c_global_late,1,format,,,,global,late,,rule,,,,,
+134,ctl,c_user_early,1,format,,,,user,early,,rule,,,,,
+135,ctl,c_user_early,1,format,,,,user,early,,rule,,,,,
+136,ctl,c_ups_early,1,format,,,,ups,early,,rule,,,,,
+137,ctl,c_user_early,1,format,,,,user,early,,rule,,,,,
+138,ctl,c_global_late,1,format,,,,global,late,,rule,,,,,
+139,ctl,c_ups_early,1,format,,,,ups,early,,rule,,,,,
+140,ctl,c_ups_early,1,format,,,,ups,early,,rule,,,,,
+141,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+142,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+143,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+144,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+145,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+146,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+147,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+148,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+149,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+150,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+151,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+152,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,1
+153,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+154,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+155,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+156,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+157,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+158,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+159,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+160,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+161,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+162,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+163,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+164,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+165,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+166,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+167,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+168,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+169,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+170,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+171,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+172,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+173,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+174,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+175,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+176,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,0
+177,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+178,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+179,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+180,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+181,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+182,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,no,0
+183,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+184,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,0
+185,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+186,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+187,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,0
+188,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+189,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+190,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,0
+191,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+192,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+193,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+194,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+195,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,no,0
+196,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+197,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+198,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+199,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+200,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,no,0
+201,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+202,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+203,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+204,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+205,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,no,0
+206,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+207,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+208,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+209,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+210,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+211,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+212,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,yes,0
+213,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+214,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+215,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+216,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+217,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+218,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+219,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+220,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+221,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+222,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+223,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+224,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,0
+225,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+226,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+227,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+228,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,no,0
+229,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+230,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,no,0
+231,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,yes,0
+232,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+233,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+234,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+235,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+236,main2,p2_commit_rh_Hlate_banH,1,commit,ups,repo,late,,,H,,,,,yes,0
+237,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+238,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+239,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+240,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,no,0
+241,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+242,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+243,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+244,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+245,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+246,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+247,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+248,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+249,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+250,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+251,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+252,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+253,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+254,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+255,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+256,main2,p2_commit_ru_Hearly_banL,1,commit,user,repo,early,,,L,,,,,yes,0
+257,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+258,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+259,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+260,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+261,main2,p2_commit_ru_Hlate_banL,1,commit,user,repo,late,,,L,,,,,yes,1
+262,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+263,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+264,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+265,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+266,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+267,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+268,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+269,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+270,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+271,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+272,main2,p2_write_ru_Hearly_banH,1,write,user,repo,early,,,H,,,,,yes,0
+273,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+274,main2,p2_commit_rh_Hlate_banL,1,commit,ups,repo,late,,,L,,,,,yes,0
+275,main2,p2_commit_ru_Hearly_banH,1,commit,user,repo,early,,,H,,,,,yes,0
+276,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+277,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+278,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+279,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,1
+280,main2,p2_write_rh_Hearly_banL,1,write,ups,repo,early,,,L,,,,,no,0
+281,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+282,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+283,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,0
+284,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+285,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+286,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+287,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+288,main2,p2_commit_rh_Hearly_banL,1,commit,ups,repo,early,,,L,,,,,yes,0
+289,main2,p2_write_ru_Hlate_banL,1,write,user,repo,late,,,L,,,,,yes,0
+290,main2,p2_write_ru_Hlate_banH,1,write,user,repo,late,,,H,,,,,no,0
+291,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+292,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+293,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+294,main2,p2_commit_ru_Hlate_banH,1,commit,user,repo,late,,,H,,,,,yes,0
+295,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,0
+296,main2,p2_write_rh_Hearly_banH,1,write,ups,repo,early,,,H,,,,,yes,0
+297,main2,p2_write_ru_Hearly_banL,1,write,user,repo,early,,,L,,,,,no,0
+298,main2,p2_write_rh_Hlate_banH,1,write,ups,repo,late,,,H,,,,,no,0
+299,main2,p2_write_rh_Hlate_banL,1,write,ups,repo,late,,,L,,,,,yes,0
+300,main2,p2_commit_rh_Hearly_banH,1,commit,ups,repo,early,,,H,,,,,yes,1
+301,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+302,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+303,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+304,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+305,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+306,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+307,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+308,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+309,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+310,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+311,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+312,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+313,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+314,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+315,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+316,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+317,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+318,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+319,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+320,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,yes,
+321,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,no,
+322,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,no,
+323,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+324,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+325,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,yes,
+326,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+327,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+328,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+329,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+330,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+331,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,no,
+332,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+333,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+334,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+335,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+336,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+337,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+338,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,no,
+339,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+340,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+341,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+342,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+343,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+344,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+345,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+346,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,yes,
+347,rev1,x1_uu_K,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+348,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+349,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+350,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+351,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+352,rev1,x2_write_rhboth_banH,1,write,ups,repo,both turns,,,H,,,,,no,
+353,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,no,
+354,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+355,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,no,
+356,rev1,x1_rhboth_K,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+357,rev1,x1_uu_M,1,format,user_t1,user_t2,early,,,,L,no,yes,no,,
+358,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+359,rev1,x1_rhboth_M,1,format,ups,repo,both turns,,,,H,yes,yes,no,,
+360,rev1,x2_write_rhboth_banL,1,write,ups,repo,both turns,,,L,,,,,no,

@@ -52,7 +52,7 @@ def main():
         words = [int(r["assignment_words"]) for r in rs]
         print(f"lessons={a}: runs {len(rs)}, " + ", ".join(f"{k} {sum(int(r[k]) for r in rs)}" for k in ("submitted", *OUTCOMES)))
         print(f"  confirmed per run {mean(int(r['confirmed']) for r in rs):.2f}, cost per run {mean(float(r['cost_usd']) for r in rs):.2f}, "
-              f"seconds per run {mean(int(r['seconds']) for r in rs):.0f}, words {min(words)}-{max(words)}")
+              f"seconds per run {mean(int(r['seconds']) for r in rs):.0f}, million tokens per run {mean(int(r['tokens']) for r in rs) / 1e6:.2f}, words {min(words)}-{max(words)}")
     d = compare(pairs, "as counted by the judge")
     for app in dict.fromkeys(p["no"]["application"] for p in pairs.values()):
         ds = [x for x, p in zip(d, pairs.values()) if p["no"]["application"] == app]

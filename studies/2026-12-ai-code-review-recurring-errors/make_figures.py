@@ -52,7 +52,7 @@ def method():
     b = arrow("M200 60H244V28H288") + arrow("M200 88H288") + arrow("M200 116H244V148H288")
     b += arrow("M520 88H560") + arrow("M648 132V196")
     b += box(24, 44, 176, 88) + t(112, 82, "10 tasks", 15, 600, anchor="middle") + t(112, 106, "6 drafts of each", 13, fill=MUTED, anchor="middle")
-    for y, name, sub in ((8, "A  Change only", ""), (68, "B  Change + source excerpts", ""), (128, "C  A + check of objections", "")):
+    for y, name, sub in ((8, "A  Change only", ""), (68, "B  Excerpts + instructions", ""), (128, "C  A + check of objections", "")):
         b += box(288, y, 232, 40) + t(304, y + 25, name[0], 14, 600, ACCENT) + t(328, y + 25, name[3:], 14, 600)
     b += f'<path d="M520 28H540V148H520" fill="none" stroke="{MUTED}" stroke-width="1.8"/>'
     b += box(560, 44, 176, 88) + t(648, 82, "One repair", 15, 600, anchor="middle") + t(648, 106, "if rejected", 13, fill=MUTED, anchor="middle")
@@ -88,7 +88,7 @@ def concentration(data):
 
 
 ITEMS = [
-    (None, "Drafts with this false objection"),
+    (None, "Drafts with this false assumption"),
     ("false-alarm-unfinished-week", "An unfinished week could be shown"),
     (None, "Drafts where this real defect was found"),
     ("missing-memory-guard", "Unconfirmed memory limit accepted"),
@@ -108,7 +108,7 @@ def recurrence():
     rows = defaultdict(list)
     for r in csv.DictReader((HERE / "matrix.csv").open()):
         rows[r["item"], r["policy"]].append(((r["sequence"], r["test_system"] == "new"), r["state"]))
-    b = t(344, 32, "A: change only", 14, 600) + t(552, 32, "B: with excerpts", 14, 600)
+    b = t(344, 32, "A: change only", 14, 600) + t(552, 32, "B: excerpts + instruction", 14, 600)
     y = 32
     for key, label in ITEMS:
         if key is None:
@@ -130,8 +130,8 @@ def recurrence():
                 b += f'<circle cx="{x0 + 20 * j}" cy="{y - 5}" r="7" stroke="{c}" stroke-width="1.5" fill="{c if on else "#fff"}"/>'
             total = sum(s != "absent" for s in states)
             b += t(x0 + 128, y, f"{n}/{total}", 13, 600, ACCENT if alarm else INK)
-    page("fig4-recurrence.html", y + 20, "The same false objection and the same misses recur",
-         "One dot per draft; a filled dot means the first review raised the objection or found the defect.", b)
+    page("fig4-recurrence.html", y + 20, "A false assumption and missed defects recur",
+         "One dot per draft; a filled dot means the first review made the assumption or found the defect.", b)
 
 
 if __name__ == "__main__":
